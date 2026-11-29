@@ -23,26 +23,29 @@ def _notify(PHONE, TEL):
     f'<div class="shop-cta" id="notify">'
     f'<p class="eyebrow">Get notified</p>'
     f'<h2>Pricing and online ordering are not available yet</h2>'
-    f'<p>We are still setting up wholesale supply of the 64 oz jug. There is no price on this page and no way to buy it here yet. '
+    f'<p>We are still setting up wholesale supply of the 64 oz jug. There is no price or online checkout on this page yet. '
     f'Call <a href="tel:{TEL}">{PHONE}</a> if you want to be notified when it is in stock, or if you have a question about using it after a pump-out.</p>'
     f'<p class="cta"><a class="btn primary" href="tel:{TEL}">Get notified / call {PHONE}</a></p>'
     f'</div>'
   )
 
 def _placeholder():
+  # Official manufacturer product image, downloaded from bioonesolutions.com (BioOne-64oz-Front-SIMP.png).
   return (
-    '<figure class="hphoto shop-ph">'
-    '<img src="/assets/img/shop/bioone-64oz-placeholder.svg" width="1200" height="1500" '
-    'alt="Placeholder for a BioOne 64 ounce jug. Official product photography has not been licensed yet.">'
-    '<figcaption>Product photo needed. This is a labeled placeholder, not a photograph of the bottle. '
-    'An official image will be added once a licensable photo is available.</figcaption>'
+    '<figure class="hphoto shop-ph shop-photo">'
+    '<picture>'
+    '<source srcset="/assets/img/shop/bioone-64oz.webp" type="image/webp">'
+    '<img src="/assets/img/shop/bioone-64oz.png" width="240" height="258" fetchpriority="high" '
+    'alt="BioOne Drain and Septic System Maintainer, 64 fl oz jug with tip-and-pour measuring cup">'
+    '</picture>'
+    '<figcaption>Product photo: BioOne / <a href="https://bioonesolutions.com/" rel="noopener">bioonesolutions.com</a></figcaption>'
     '</figure>'
   )
 
 def _sources_product():
   return (
     '<h2 id="sources">Sources</h2>'
-    '<p>Product claims on this page come from BioOne\'s own documents, and they are labeled as the manufacturer\'s. Agency positions, retailer reviews, and resellers are linked where they are used. We have not added performance claims, test results, or reviews of our own. Sources were read on November 29, 2026.</p>'
+    '<p>Product claims on this page come from BioOne\'s own documents, and they are labeled as the manufacturer\'s. Agency positions are linked where they are used. Retailer reviews and reseller pages are listed below. We have not added performance claims, test results, or reviews of our own. Sources were read on November 29, 2026.</p>'
     '<ul class="srcs">'
     '<li><a href="https://bioonesolutions.com/faq" rel="noopener">BioOne, Frequently Asked Questions</a></li>'
     '<li><a href="https://bioonesolutions.com/BioOne%20Label_64oz_Jug_no%20bleed.pdf" rel="noopener">BioOne, 64 oz label (PDF)</a></li>'
@@ -162,31 +165,7 @@ def product_body(PHONE, TEL):
 <p>University extension services in Florida, North Carolina, and elsewhere give the same basic advice: additives are not a substitute for pumping, and a state listing or a Safer Choice label is not a finding that every home needs an additive. We agree with that framing. BioOne is offered here as an optional maintainer, described in the manufacturer’s terms, not as something that takes the place of a pump-out.</p>
 <p class="srcs">Sources: <a href="https://www.epa.gov/system/files/documents/2024-09/septictankadditivesfactsheet.pdf" rel="noopener">EPA, Septic Tank Additives Fact Sheet (PDF, 2024)</a>; <a href="https://www.epa.gov/septic/frequent-questions-septic-systems" rel="noopener">EPA, Frequent Questions on Septic Systems</a>; <a href="https://programs.ifas.ufl.edu/septic-systems/your-septic-system/" rel="noopener">UF/IFAS, Your Septic System</a>.</p>
 
-<h2 id="buyers">What buyers say</h2>
-<p>These are not Express customers. The ratings below were read from public retailer pages on November 29, 2026 (America/New_York). They are included so you can see how other buyers describe the 64 oz liquid jug, including the complaints.</p>
-<ul class="ratings">
-<li><a href="https://www.walmart.com/reviews/product/5397410868" rel="noopener">Walmart</a>: 4.5 out of 5 stars from 195 ratings (61 written reviews), including global ratings. 17 of those ratings (9%) are one star.</li>
-<li><a href="https://www.aquaprosolutions.com/products/bioone-64-oz-liquid-drain-septic-treatment/" rel="noopener">Aqua Pro Solutions</a> (a reseller): 4.92 out of 5 from 102 customer reviews for the single 64 oz bottle. Reseller review averages can run high.</li>
-<li><a href="https://www.ebay.com/itm/256777845917" rel="noopener">eBay</a>: 4.8 out of 5 from 6 product ratings (a small sample; the same six reviews appear on more than one listing).</li>
-</ul>
-<p>A readable Amazon listing found the same day was for BioOne’s <em>dry</em> powder, not this 64 oz liquid, so those ratings are not included here.</p>
-<p><strong>Common praise, in our words:</strong> People who like it usually use it every month, often after a plumber recommended it. They report freer-flowing sinks and showers, less odor, and fewer return visits for snaking. Many prefer it to a caustic cleaner on a septic system, and they like the measuring bottle.</p>
-<p><strong>Common complaints, in our words:</strong> It is often called expensive. It works slowly, and some buyers cannot tell whether it is doing anything. It has not cleared every slow drain, and some people used a lot of product. Bottles have leaked in shipping or at the foil seal. A 9% share of Walmart ratings are one star.</p>
-<figure class="quotes">
-<blockquote>
-<p>“This product has solved a problem drain I have dealt with for years.”</p>
-<footer>— A verified eBay buyer, May 7, 2020, on an <a href="https://www.ebay.com/itm/256777845917" rel="noopener">eBay listing</a>. Not an Express customer.</footer>
-</blockquote>
-<blockquote>
-<p>“It is pricey and a little messy, but gets the job done.”</p>
-<footer>— A verified Walmart buyer, November 20, 2026, on <a href="https://www.walmart.com/reviews/product/5397410868" rel="noopener">Walmart’s review page</a>. Not an Express customer.</footer>
-</blockquote>
-<blockquote>
-<p>“Worked great on the shower but somehow wasn’t enough for the sink.”</p>
-<footer>— Natalie D, August 29, 2023, on the <a href="https://www.aquaprosolutions.com/products/bioone-64-oz-liquid-drain-septic-treatment/" rel="noopener">Aqua Pro Solutions product page</a>. Not an Express customer.</footer>
-</blockquote>
-</figure>
-{R.more_buyer_quotes()}
+{R.buyers_section(PHONE, TEL)}
 {R.faq_html(product_faq(PHONE))}
 <h2>Who this page is for</h2>
 <p>This is a national product section on the Express Septic Tank Pumping website. Express is a pumping company based in Estero, Florida. The shop is being built so homeowners can order the 64 oz jug once wholesale supply is in place. Pumping, inspections, and other field work remain local to our Southwest Florida service area.</p>

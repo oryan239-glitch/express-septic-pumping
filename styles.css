@@ -338,3 +338,22 @@ p{margin:0 0 1em}
 .shop-faq details>div p{margin:0}
 .shop-faq details>div a{font-size:.92rem}
 @media (max-width:640px){.shop-toc ol{columns:1}.spec tbody th{width:34%}.dose th,.dose td{padding:10px 10px}}
+.shop-hero .shop-photo img{width:min(100%,300px);max-height:none}
+.shop-hero .shop-photo figcaption{font-size:.8rem}
+@media (max-width:900px){.shop-hero .shop-photo img{width:min(70%,240px)}}
+/* Reviews + why buy (preview) */
+.buy-wrap{position:relative;left:50%;transform:translateX(-50%);width:min(1120px,calc(100vw - 48px));display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start;margin:24px 0}
+.buy-quotes{margin:0;grid-template-columns:1fr 1fr}
+.why-buy{position:sticky;top:84px;background:var(--accent-tint);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.why-buy .eyebrow{margin:0 0 4px}
+.why-buy h3{margin:0 0 14px;font-size:1.35rem}
+.wb-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wb-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column}
+.wb-tag{margin:0 0 6px;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent-d)}
+.wb-card ul{margin:0 0 14px;padding-left:1.1em;font-size:1rem;flex:1}
+.wb-card li{margin:.3em 0}
+.wb-card .btn{text-align:center;white-space:nowrap}
+.wb-alt{margin:8px 0 0;font-size:.92rem;text-align:center}
+@media (max-width:1100px){.buy-quotes{grid-template-columns:1fr}}
+@media (max-width:860px){.buy-wrap{left:auto;transform:none;width:auto;grid-template-columns:1fr}.why-buy{position:static}}
+@media (max-width:520px){.wb-cards{grid-template-columns:1fr}}

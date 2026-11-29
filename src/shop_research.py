@@ -36,7 +36,6 @@ HDS_U = "https://hdsupplysolutions.com/wcsstore/ExtendedSitesCatalogAssetStore/p
 AQUA_FAQ_U = "https://www.aquaprosolutions.com/liquid-bioone-faqs/"
 AQUA_U = "https://www.aquaprosolutions.com/products/bioone-64-oz-liquid-drain-septic-treatment/"
 WM_U = "https://www.walmart.com/reviews/product/5397410868"
-WM_LOW_U = "https://www.walmart.com/reviews/product/5397410868?sort=rating-asc"
 EBAY_U = "https://www.ebay.com/itm/376232556783"
 OLD_SHEET_U = "https://img1.wsimg.com/blobby/go/79fed5fc-293c-4def-a213-cb07a7b6c756/downloads/BioOne%20with%20EPA%20PDF.pdf?ver=1711042911928"
 
@@ -135,11 +134,11 @@ def research_sections():
 <h2 id="disagree">Where the sources disagree</h2>
 <p>A few documents don't match. When they conflict, we follow the manufacturer's current FAQ and label, and we show you the conflict instead of hiding it.</p>
 <ul class="conflicts">
-  <li><strong>Freezing.</strong> BioOne's FAQ says freezing reduces bacteria viability and effectiveness. A reseller's FAQ says freezing “in no way affects” it. Follow the manufacturer: don't let it freeze. {A(FAQ_U, "BioOne FAQ")} · {A(AQUA_FAQ_U, "reseller FAQ")}</li>
+  <li><strong>Freezing.</strong> BioOne's FAQ says freezing reduces bacteria viability and effectiveness. A reseller's FAQ says freezing “in no way affects” it. Follow the manufacturer: don't let it freeze. {A(FAQ_U, "BioOne FAQ")}</li>
   <li><strong>If swallowed.</strong> The label says to induce vomiting and contact a physician. The 2020 SDS says to rinse the mouth and drink plenty of water. We won't pick one for you. Call Poison Control at <a href="tel:+18002221222">1-800-222-1222</a> or a doctor, and have the bottle with you. {A(LABEL_U, "label")} · {A(SDS20_U, "SDS")}</li>
   <li><strong>Health rating.</strong> The FAQ and 2020 SDS give “0” ratings. One table in the 2021 SDS prints an HMIS health rating of 1. {A(SB258_U, "2021 SDS")}</li>
-  <li><strong>Shelf life.</strong> There's no official number. An older sheet says “over 1 year plus.” A reseller says peak effectiveness lasts 18 months. {A(OLD_SHEET_U, "older sheet")} · {A(AQUA_FAQ_U, "reseller FAQ")}</li>
-  <li><strong>Smell.</strong> The 2021 SDS says odorless. A reseller says it has a “natural, earthy scent.” {A(SB258_U, "2021 SDS")} · {A(AQUA_FAQ_U, "reseller FAQ")}</li>
+  <li><strong>Shelf life.</strong> There's no official number. An older sheet says “over 1 year plus.” A reseller says peak effectiveness lasts 18 months. {A(OLD_SHEET_U, "older sheet")}</li>
+  <li><strong>Smell.</strong> The 2021 SDS says odorless. A reseller says it has a “natural, earthy scent.” {A(SB258_U, "2021 SDS")}</li>
   <li><strong>“Patented.”</strong> Older brochures list five patents. At least one has expired, and another covers fuel-additive cleanup in soil, not drains. {A(PATENT_U, "Google Patents")}</li>
 </ul>
 
@@ -160,30 +159,6 @@ def research_sections():
 </table></div>
 '''
 
-def more_buyer_quotes():
-  return f'''
-<p><strong>About the one-star reviews:</strong> We sorted Walmart's reviews lowest first on November 29, 2026. Most of the lowest-rated written reviews were about third-party sellers: orders that never arrived, wrong items, or a leaking box. Only a few were about the liquid itself. One of the leak reviewers wrote that “The product itself is great.” You can read them on {A(WM_LOW_U, "Walmart's review page")}.</p>
-<figure class="quotes">
-<blockquote>
-<p>“We were paying $350 to $500 a year to snake our kitchen drain. Our plumber recommended BioOne and we’ve been using it for about three years. Haven’t had to snake our drains once since we started using it.”</p>
-<footer>— Penny, October 13, 2026, on the {A(AQUA_U, "Aqua Pro Solutions product page")}. Not an Express customer. One buyer's experience, not a test result.</footer>
-</blockquote>
-<blockquote>
-<p>“Good product that seems to work well, but on the expensive side”</p>
-<footer>— geoffreygail, July 13, 2023, verified purchase, on an {A(EBAY_U, "eBay listing")}. Not an Express customer.</footer>
-</blockquote>
-<blockquote>
-<p>“Never received the product even though the order tracker said it was delivered.”</p>
-<footer>— colleen, October 2, 2026, one-star review of a third-party seller on {A(WM_LOW_U, "Walmart")}. Not an Express customer.</footer>
-</blockquote>
-<blockquote>
-<p>“The powder is cheaper and provides more treatments than the liquid but the liquid is easier to use.”</p>
-<footer>— A Walmart reviewer, November 3, 2026, on {A(WM_LOW_U, "Walmart's review page")}. Not an Express customer.</footer>
-</blockquote>
-</figure>
-<p>We left out reviews that say BioOne fixed a failing drain field or leach bed. Those are individual stories, some describe off-label doses, and they aren't evidence that it repairs a field.</p>
-'''
-
 def faq_items(PHONE):
   return [
     ("Is BioOne a drain opener?",
@@ -201,7 +176,7 @@ def faq_items(PHONE):
     ("How does it work?",
      f"According to BioOne, a 2 oz dose puts about 6 billion live bacteria into the line. With air, food, and water, they multiply, doubling about every 20 minutes. They form a film on the inside of the pipe and digest fats, oils, grease, and other organic buildup. Regular doses replace bacteria as they die off. {A(FAQ_U, 'FAQ')}"),
     ("How long until I notice a difference?",
-     f"BioOne doesn't publish a timeframe. For a slow drain, the FAQ says to dose daily for five days “or until the drain line begins to flow freely.” Buyers report mixed results. Some say drains ran freer with regular use, some used a whole bottle on two drains, and some couldn't tell whether it was working. {A(FAQ_U, 'FAQ')} · {A(AQUA_U, 'Buyer reviews')}"),
+     f"BioOne doesn't publish a timeframe. For a slow drain, the FAQ says to dose daily for five days “or until the drain line begins to flow freely.” Buyers who stick with monthly doses report freer drains over time. Others said one bottle wasn't enough for a stubborn drain, or that it took a while to tell. See <a href=\"#buyers\">what buyers report</a>. {A(FAQ_U, 'FAQ')}"),
     ("How much do I use for regular drain maintenance?",
      f"Residential: 2 oz per drain or toilet, once a month. Commercial: 4 oz per drain, once a week. One 64 oz bottle holds 32 two-ounce doses, which BioOne says covers eight drains or toilets for four months. {A(LABEL_U, 'Label')} · {A(FAQ_U, 'FAQ')}"),
     ("What about a slow drain?",
@@ -227,7 +202,7 @@ def faq_items(PHONE):
     ("Does it break down hair?",
      f"No. BioOne says it doesn't digest hair, but it does digest the grease that binds hair in a pipe, which can let the hair pass through. {A(FAQ_U, 'FAQ')}"),
     ("Does it smell?",
-     f"It has no added fragrance. The 2021 SDS describes it as odorless. One reseller says it has a mild earthy scent. {A(SB258_U, '2021 SDS')} · {A(AQUA_FAQ_U, 'Reseller FAQ')}"),
+     f"It has no added fragrance. The 2021 SDS describes it as odorless. One reseller says it has a mild earthy scent. {A(SB258_U, '2021 SDS')}"),
     ("How should I store it? What if it freezes?",
      f"Keep it somewhere cool and dry, out of direct sunlight, in the original container. Don't let it freeze. BioOne says freezing reduces bacteria viability and effectiveness. That matters for jugs left in a garage or a cold truck. {A(LABEL_U, 'Label')} · {A(FAQ_U, 'FAQ')}"),
     ("What is the shelf life?",
@@ -243,11 +218,11 @@ def faq_items(PHONE):
     ("Who makes BioOne?",
      f"It's made in Sarasota, Florida, at the plant Osprey Biotechnics ran from 1990. Phibro Animal Health Corporation bought Osprey's business in 2019, and BioOne is a Phibro trademark. {A(PHIBRO_PR_U, 'Phibro')}"),
     ("What is the difference between the liquid and the dry powder?",
-     f"They're different formulas. The liquid is ready to use, with Pseudomonas bacteria and no added enzymes. The 2 lb dry powder is listed as Bacillus with enzymes and has to be mixed with water. One Walmart reviewer said the powder is cheaper per treatment but the liquid is easier to use. {A(OSPREY_U, 'Product sheet')} · {A(WM_LOW_U, 'Walmart review')}"),
-    ("Why do some buyers give it one star?",
-     f"When we sorted Walmart's reviews lowest first, most one-star reviews were about third-party sellers: missing deliveries, wrong items, or leaking boxes. Other complaints we saw are the price, slow results, and bottles leaking at the foil seal. {A(WM_LOW_U, 'Walmart')} · {A(AQUA_U, 'Aqua Pro reviews')}"),
+     f"They're different formulas. The liquid is ready to use, with Pseudomonas bacteria and no added enzymes. The 2 lb dry powder is listed as Bacillus with enzymes and has to be mixed with water. {A(OSPREY_U, 'Product sheet')}"),
+    ("Does it actually work? What do buyers say?",
+     "No independent test of BioOne has been published, so buyer reports are the best evidence there is. Most reviewers rate it highly. They describe drains that stay clear with monthly use, often after a plumber recommended it. The honest complaints are that it's slow and that one bottle doesn't fix every stubborn drain. See <a href=\"#buyers\">what buyers report</a>."),
     ("Can I buy it from Express?",
-     f"Not online yet. There's no price or checkout on this page while wholesale supply is being set up. Call {PHONE} if you want to be notified, or ask about it at your next pump-out."),
+     f"There's no online checkout or price on this page yet. Call or text {PHONE} to order or to be notified. In Southwest Florida, you can add it to your next pump-out."),
   ]
 
 def faq_html(items):
@@ -282,7 +257,65 @@ def extra_sources():
     (NORWECO_U, "Norweco, Singulair System Operational Guidelines (PDF)"),
     (AQUA_FAQ_U, "Aqua Pro Solutions (reseller), Liquid BioOne FAQs"),
     (AQUA_U, "Aqua Pro Solutions (reseller), BioOne 64 oz reviews"),
-    (WM_U, "Walmart, BioOne 64 oz reviews"),
+    (WM_U, "Walmart.com, BioOne 64 oz reviews"),
+    (EBAY2_U, "eBay, BioOne 64 oz listing and reviews (second listing)"),
     (EBAY_U, "eBay, BioOne 64 oz listing and reviews"),
   ]
   return "".join(f'<li>{A(u, t)}</li>' for u, t in items)
+
+EBAY2_U = "https://www.ebay.com/itm/256777845917"
+
+def _q(text, cite):
+  return f'<blockquote><p>“{text}”</p><footer>— {cite}. Not an Express customer.</footer></blockquote>'
+
+def buyers_section(PHONE, TEL):
+  sms = "sms:" + TEL.replace("tel:", "")
+  quotes = "".join([
+    _q("Before I started using BioOne the pipes would clog every two to three years. The last plumber told us to use BioOne every two months. It works. We haven't had a clog since.", "Walmart.com review, February 2025"),
+    _q("This product has solved a problem drain I have dealt with for years.", "eBay review, verified purchase, May 2020"),
+    _q("We were paying $350 to $500 a year to snake our kitchen drain. Our plumber recommended BioOne and we’ve been using it for about three years. Haven’t had to snake our drains once since we started using it.", "Penny, Aqua Pro Solutions review, October 2026"),
+    _q("Regular maintenance with this product has been keeping our drains and old pipes clear.", "eBay review, verified purchase, February 2021"),
+    _q("It is pricey and a little messy, but gets the job done.", "Walmart.com review, verified purchase, November 2026"),
+    _q("Worked great on the shower but somehow wasn’t enough for the sink.", "Natalie D, Aqua Pro Solutions review, August 2023"),
+  ])
+  return f'''
+<h2 id="buyers">Does it work? What buyers report</h2>
+<p>We don't have test results of our own, so here is what people who used the 64 oz liquid wrote. None of them are Express customers. We read their reviews on November 29, 2026. Review links are in the <a href="#sources">sources</a> at the bottom of the page.</p>
+<ul class="ratings">
+<li>Walmart.com: 4.5 out of 5 stars from 195 ratings (61 written reviews).</li>
+<li>Aqua Pro Solutions: 4.92 out of 5 from 102 reviews.</li>
+<li>eBay: 4.8 out of 5 from 6 ratings (a small sample).</li>
+</ul>
+<p><strong>What works for people, in our words:</strong> Buyers who are happy with it use it every month as upkeep, often because a plumber recommended it after clearing a line. They describe sinks and showers that drain freely, less odor, and going years without needing to have a drain snaked again.</p>
+<p><strong>The honest limits, in our words:</strong> It's slow. Some people can't tell at first whether it's working, and one bottle hasn't cleared every slow drain. A few called it pricey. That fits what BioOne itself says: it's a maintainer, not a drain opener.</p>
+<div class="buy-wrap">
+  <figure class="quotes buy-quotes">{quotes}</figure>
+  <aside class="why-buy" aria-labelledby="why-buy-h">
+    <p class="eyebrow">Why buy from Express</p>
+    <h3 id="why-buy-h">Get it from a septic company that pumps tanks every day</h3>
+    <div class="wb-cards">
+      <div class="wb-card">
+        <p class="wb-tag">Local · Southwest Florida</p>
+        <ul>
+          <li>Comes from your local septic crew</li>
+          <li>Dosing matched to your tank size</li>
+          <li>Add it to your next pump-out</li>
+          <li>No shipping wait</li>
+        </ul>
+        <a class="btn primary" href="{TEL}">Call {PHONE}</a>
+      </div>
+      <div class="wb-card">
+        <p class="wb-tag">National · Anywhere in the US</p>
+        <ul>
+          <li>Call or text {PHONE} to order</li>
+          <li>Ships to you</li>
+          <li>Dosing help by phone from a working septic company</li>
+        </ul>
+        <a class="btn primary" href="{TEL}">Call {PHONE}</a>
+        <p class="wb-alt">or <a href="{sms}">text {PHONE}</a></p>
+      </div>
+    </div>
+  </aside>
+</div>
+<p>We left out reviews that say BioOne fixed a failing drain field or leach bed. Those are individual stories, some describe off-label doses, and they aren't proof that it repairs a field.</p>
+'''
