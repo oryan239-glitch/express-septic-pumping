@@ -303,3 +303,38 @@ def buyers_section(PHONE, TEL):
 </div>
 <p>We left out reviews that say BioOne fixed a failing drain field or leach bed. Those are individual stories, some describe off-label doses, and they aren't proof that it repairs a field.</p>
 '''
+
+SS693_U = "https://ask.ifas.ufl.edu/publication/SS693"
+AE591_U = "https://ask.ifas.ufl.edu/publication/AE591"
+SS739_U = "https://ask.ifas.ufl.edu/publication/SS739"
+
+def florida_faq(PHONE):
+  """Florida-only Q&A. Worded so no question or answer repeats the product page."""
+  return [
+    ("Can BioOne legally be used in a Florida septic system?",
+     f"Yes. Florida only allows additives that DEP has reviewed, and BioOne® (Osprey Biotechnics, Sarasota) is on DEP's no-objection list, with an August 23, 2001 date on the April 27, 2026 list. In Florida terms, it's listed, not “approved.” {A(FL_LIST_U, 'DEP no-objection list (PDF)')}"),
+    ("Which Florida agency reviews septic additives, and under what law?",
+     f"The Florida Department of Environmental Protection's Onsite Sewage Program. It checks products against section 381.0065(4)(m) of the Florida Statutes and Rule 62-6.0151 of the Florida Administrative Code. {A(FL_PAGE_U, 'Florida DEP')}"),
+    ("Does being on Florida's list prove BioOne works?",
+     f"No. DEP says it doesn't evaluate manufacturers' performance claims. A no-objection letter isn't an endorsement, and it doesn't certify effectiveness. UF/IFAS makes the same point. {A(FL_PAGE_U, 'Florida DEP')} · {A(IFAS_U, 'UF/IFAS')}"),
+    ("Could Florida take BioOne off the list?",
+     f"Yes. DEP can withdraw a listing if a product's formula changes or if it's later found out of compliance. It can then stop the product's sale and use in Florida. {A(FL_PAGE_U, 'Florida DEP')}"),
+    ("How often should a Florida household have its tank pumped?",
+     f"UF/IFAS says every three to five years. The right interval depends on tank size, how many people live in the home, and how the system is used. A licensed professional should do the pumping. {A(IFAS_U, 'UF/IFAS')}"),
+    ("I'm on the Gulf Coast with a shallow water table. Will BioOne help my drain field?",
+     f"It can't fix a water-table problem. Florida requires at least 24 inches between the bottom of a drain field and the wet-season high water table, so the soil can treat wastewater. If groundwater rises into that zone, no additive can bring that treatment back. {A(SS693_U, 'UF/IFAS SS693')}"),
+    ("My yard flooded in a storm. Should I pour BioOne in or have the tank pumped right away?",
+     f"Neither, yet. UF/IFAS advises against opening or pumping a tank while the ground is saturated, because mud can get in and the tank can float. Cut back on water use, wait for the water to recede, then have the system checked. An additive won't restore a waterlogged drain field. {A(AE591_U, 'UF/IFAS AE591')} · {A(SS739_U, 'UF/IFAS SS739')}"),
+    ("I'm getting my tank pumped in Southwest Florida. Can BioOne go in at the same visit?",
+     f"Call Express at {PHONE} and ask to add it to your next pump-out. The label dose right after pumping is half a gallon, poured into the clean tank or flushed down a toilet. After that, it's 4 ounces a month. {A(LABEL_U, 'BioOne label')}"),
+    ("Can you send BioOne to a Florida address outside your service area?",
+     f"Call or text {PHONE} to order. We're not quoting shipping charges, delivery times, or a ship-from location for Florida addresses yet."),
+    ("Where should I keep the jug in a Florida home?",
+     f"Somewhere cool and dry, out of direct sun, with the cap tight. That means not on a sunny lanai or in a truck bed. BioOne says its bacteria survive up to 105°F. Keep the jug out of reach of children and pets. {A(LABEL_U, 'Label')} · {A(FAQ_U, 'BioOne FAQ')}"),
+  ]
+
+def state_faq_html(items, state):
+  rows = "".join(f'<details><summary>{q}</summary><div><p>{a}</p></div></details>' for q, a in items)
+  return (f'<h2 id="questions">{state} questions and answers</h2>'
+          f'<p>These cover {state} rules, conditions, and ordering. For general dosing and safety, see the <a href="/shop/bioone-drain-septic-maintainer/#questions">product page Q&amp;A</a>.</p>'
+          f'<div class="faq shop-faq">{rows}</div>')

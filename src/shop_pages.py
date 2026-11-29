@@ -212,8 +212,9 @@ def florida_body(PHONE, TEL):
   <li>Wait until the water has receded, then look for damage and call a professional if needed.</li>
 </ul>
 <p>A maintainer added to the tank does not make it safe to pump during a flood, and it does not restore a waterlogged drain field.</p>
+{R.state_faq_html(R.florida_faq(PHONE), "Florida")}
 <h2>Shipping to Florida</h2>
-<p>Shipping details coming soon. Express is based in Estero and is still setting up wholesale supply, so we are not quoting delivery times, shipping charges, or a ship-from location for Florida addresses yet.</p>
+<p>Call or text <a href="{TEL}">{PHONE}</a> to order. Express is based in Estero. We are not quoting delivery times, shipping charges, or a ship-from location for Florida addresses yet.</p>
 {_notify(PHONE, TEL)}
 <h2 id="sources">Sources</h2>
 <ul class="srcs">
@@ -272,6 +273,7 @@ def build(page, crumbs_html, crumbs_ld, faq_ld, BASE, PHONE, TEL):
     crumbs_ld([(n, BASE+u) for n,u in trail_s]),
   ]
   fl_extra = [
+    faq_ld([(q, __import__("html").unescape(a)) for q, a in R.florida_faq(PHONE)]),
     crumbs_ld([(n, BASE+u) for n,u in trail_fl]),
   ]
 
