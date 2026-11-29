@@ -12,6 +12,8 @@ HI_IWS = "https://health.hawaii.gov/wastewater/home/iws/"
 ID_S = "https://www.deq.idaho.gov/water-quality/wastewater/septic-and-septage/"
 ID_N = "https://www.deq.idaho.gov/proper-septic-system-operation-and-maintenance-protect-human-health-and-idahos-water-quality/"
 ID_G = "https://www2.deq.idaho.gov/admin/LEIA/api/document/download/15300"
+ID_R = "https://files.dfm.idaho.gov/dfm-admin-website/rules/current/58/580103.pdf"
+ID_D = "https://legislature.idaho.gov/statutesrules/idstat/title39/t39ch4/sect39-408/"
 IL_C = "https://www.ilga.gov/agencies/JCAR/EntirePart?titlepart=07700905"
 IL_E = "https://epa.illinois.gov/topics/drinking-water/private-well-users/septic-system-maintenance.html"
 IN_P = "https://www.extension.purdue.edu/extmedia/AY/AY-377-W.pdf"
@@ -99,20 +101,23 @@ dict(slug="idaho", name="Idaho", abbr="ID",
  status="<strong>Idaho status:</strong> we found no Idaho rule against selling a bacterial septic additive, based on a search rather than a legal review. Idaho DEQ guidance calls additives unnecessary. Check with your public health district before using one.",
  sections=[
   ("DEQ's maintenance advice", f"<p>DEQ recommends pumping a septic tank every three to five years, depending on use and sludge buildup, and an annual inspection, especially for systems with electrical parts. {a(ID_N, 'Idaho DEQ')} · {a(ID_S, 'DEQ, Septic and Septage')}</p><p>DEQ's homeowner guide says additives are not needed and don't reduce the need for pumping. {a(ID_G, 'DEQ, A Homeowner’s Guide to Septic Systems (PDF)')}</p>"),
+  ("Seven public health districts run permits", f"<p>Idaho's Individual/Subsurface Sewage Disposal Rules, IDAPA 58.01.03, set minimum standards for designing, siting, building, and using onsite systems, and for pumping and disposing of septage. Idaho's seven public health districts administer those rules under an agreement with DEQ: they do site evaluations, issue permits, inspect installations, and keep permit records. {a(ID_S, 'DEQ, Septic and Septage')}</p><p>Under the rules, installing, modifying, repairing, or expanding a system generally needs a valid installation permit, with limited exceptions. DEQ advises having a site evaluation done by the district and a licensed installer before you buy property. Idaho Code 39-408 sets which counties belong to each district; Ada County, for example, is in District 4 and Kootenai County in District 1. {a(ID_R, 'IDAPA 58.01.03 (PDF)')} · {a(ID_D, 'Idaho Code 39-408')}</p>"),
+  ("Shallow groundwater and aerobic units", f"<p>DEQ or a health district may require a nutrient-pathogen evaluation, a review of how a system could affect water quality, where soil is shallow, where coarse gravel dominates, or where groundwater or fractured bedrock is within 10 feet of the surface. On sites like these, DEQ says an extended treatment package system (an aerobic treatment unit) may be required. {a(ID_S, 'DEQ')}</p><p>Those units need constant electricity. DEQ requires at least one operation and maintenance visit and effluent monitoring each year by a certified service provider, and an annual report to the health district by July 31. The owner is responsible for meeting those permit terms. {a(ID_S, 'DEQ, Extended treatment package systems')}</p>"),
  ],
  faq_intro="Idaho-specific questions. See the BioOne product page for doses and ingredients.",
  faq=[
   ("What does Idaho DEQ say about septic additives?", f"Its homeowner guide says they're unnecessary and don't reduce pumping. {a(ID_G, 'DEQ guide')}"),
   ("Can BioOne be used legally in Idaho?", "We didn't find a rule against it, though we haven't reviewed all Idaho regulations. Your public health district can confirm."),
   ("How often should an Idaho tank be pumped?", f"DEQ says every three to five years based on use and sludge, with a yearly inspection. {a(ID_N, 'DEQ')}"),
-  ("Who issues septic permits in Idaho?", f"Idaho's public health districts issue permits under DEQ rules. {a(ID_S, 'DEQ')}"),
+  ("Who issues septic permits in Idaho?", f"One of Idaho's seven public health districts, depending on your county. They administer IDAPA 58.01.03 for DEQ. {a(ID_S, 'DEQ')}"),
   ("Can I keep BioOne in an unheated Idaho shop over winter?", f"No. BioOne warns that freezing lowers the bacteria's viability, so store it in a heated space, capped and out of the sun. {a(FAQ, 'BioOne FAQ')}"),
-  ("My Idaho system has a pump and alarm. Anything special?", "Keep up the annual inspection DEQ recommends. If it's an aerobic or advanced unit, add BioOne only if the maker allows it."),
+  ("My Idaho home has an aerobic treatment unit. What does DEQ require?", f"A yearly maintenance visit and effluent sample by a certified service provider, plus a report to your health district by July 31. Ask that provider before adding BioOne. {a(ID_S, 'DEQ')}"),
+  ("Do I need a permit to repair an Idaho septic system?", f"Usually. IDAPA 58.01.03 requires an installation permit to install, modify, repair, or expand a system, with a few listed exceptions. Your health district can tell you which applies. {a(ID_R, 'IDAPA 58.01.03')}"),
   ("What's the first aid for eye contact?", f"Rinse with plenty of water for at least 15 minutes. If swallowed, rinse the mouth, don't induce vomiting, and call {POISON}. {a(SDS, 'SDS')}"),
   ("How do I order for Idaho?", "Call or text @PHONE. We are not quoting Idaho shipping charges or delivery times."),
  ],
  order="Call or text <a href=\"tel:@TEL\">@PHONE</a> to ask about an Idaho order. Delivery times and shipping costs for Idaho aren't set.",
- sources=[(ID_S, "Idaho DEQ, Septic and Septage"), (ID_N, "Idaho DEQ, Proper septic system operation and maintenance"), (ID_G, "Idaho DEQ, A Homeowner's Guide to Septic Systems (PDF)")],
+ sources=[(ID_S, "Idaho DEQ, Septic and Septage"), (ID_R, "IDAPA 58.01.03, Individual/Subsurface Sewage Disposal Rules (PDF)"), (ID_D, "Idaho Code 39-408, public health districts"), (ID_N, "Idaho DEQ, Proper septic system operation and maintenance"), (ID_G, "Idaho DEQ, A Homeowner's Guide to Septic Systems (PDF)")],
 ),
 dict(slug="illinois", name="Illinois", abbr="IL",
  title="BioOne and Illinois Septic Systems | Express Septic",
