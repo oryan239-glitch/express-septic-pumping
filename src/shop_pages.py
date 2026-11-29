@@ -1,12 +1,14 @@
 """Preview-only BioOne shop pages. Called from build.py on the shop branch.
 
 Content is limited to official BioOne materials (FAQ, 64 oz label, application
-guide, manufacturer site) and cited Florida agency sources. No prices, buy
-buttons, reviews, ratings, or invented results. Do not mention a plumbing license.
+guide, manufacturer site) and cited Florida agency sources. Prices and the buy
+box come from shop_buy_box / functions/_lib/bioone-product.json. Do not mention
+a plumbing license.
 """
 
 import shop_research as R
 import shop_states as ST
+import shop_buy_box as BUY
 
 PRODUCT_PATH = "/shop/bioone-drain-septic-maintainer/"
 SHOP_PATH = "/shop/"
@@ -20,15 +22,8 @@ PRODUCT_DESC = (
 )
 
 def _notify(PHONE, TEL):
-  return (
-    f'<div class="shop-cta" id="notify">'
-    f'<p class="eyebrow">Get notified</p>'
-    f'<h2>Pricing and online ordering are not available yet</h2>'
-    f'<p>We are still setting up wholesale supply of the 64 oz jug. There is no price or online checkout on this page yet. '
-    f'Call <a href="tel:{TEL}">{PHONE}</a> if you want to be notified when it is in stock, or if you have a question about using it after a pump-out.</p>'
-    f'<p class="cta"><a class="btn primary" href="tel:{TEL}">Get notified / call {PHONE}</a></p>'
-    f'</div>'
-  )
+  # Kept the function name so state-page calls stay a one-line hook.
+  return BUY.box(PHONE, TEL, "section")
 
 def _placeholder():
   # Official manufacturer product image, downloaded from bioonesolutions.com (BioOne-64oz-Front-SIMP.png).
@@ -179,8 +174,8 @@ def product_body(PHONE, TEL):
 {R.buyers_section(PHONE, TEL)}
 {R.faq_html(product_faq(PHONE))}
 <h2>Who this page is for</h2>
-<p>This is a national product section on the Express Septic Tank Pumping website. Express is a pumping company based in Estero, Florida. The shop is being built so homeowners can order the 64 oz jug once wholesale supply is in place. Pumping, inspections, and other field work remain local to our Southwest Florida service area.</p>
-<p>BioOne states that the product is sold through wholesale plumbing distributors to plumbers. We have asked the manufacturer about a distributor and about the rules for selling it online. Until that is settled, we are not taking orders.</p>
+<p>This is a national product section on the Express Septic Tank Pumping website. Express is a pumping company based in Estero, Florida. Homeowners can order the 64 oz jug on this page or by phone. Pumping, inspections, and other field work remain local to our Southwest Florida service area.</p>
+<p>BioOne states that the product is sold through wholesale plumbing distributors to plumbers. We have asked the manufacturer about a distributor and about the rules for selling it online. You can still order a jug from us here.</p>
 <p>Rules and agency advice differ by state. Read the page for your state in the <a href="/shop/#by-state">BioOne by state index</a>, which also lists where we do not offer BioOne: Connecticut, Delaware, Wisconsin, and Suffolk County, New York.</p>
 {_notify(PHONE, TEL)}
 {_sources_product()}
@@ -215,7 +210,7 @@ def florida_body(PHONE, TEL):
 <p>A maintainer added to the tank does not make it safe to pump during a flood, and it does not restore a waterlogged drain field.</p>
 {R.state_faq_html(R.florida_faq(PHONE), "Florida")}
 <h2>Shipping to Florida</h2>
-<p>Call or text <a href="tel:{TEL}">{PHONE}</a> to order. Express is based in Estero. We are not quoting delivery times, shipping charges, or a ship-from location for Florida addresses yet.</p>
+<p>Order on this page, or call or text <a href="tel:{TEL}">{PHONE}</a>. The 64 oz jug is {BUY.PRICE}, plus {BUY.SHIP} shipping &amp; handling (flat per order). Express is based in Estero. We are not quoting delivery times or a ship-from location yet.</p>
 {_notify(PHONE, TEL)}
 <h2 id="sources">Sources</h2>
 <ul class="srcs">
@@ -242,21 +237,23 @@ def product_schema(BASE):
     "size": "64 fl oz (1.9 L)",
     "url": url,
     "mainEntityOfPage": url,
+    "image": BASE + "/assets/img/shop/bioone-64oz.png",
     "isConsumableFor": "Drain, septic, grease trap, and drain field maintenance",
+    "offers": BUY.offer_schema(url),
   }
 
 def product_faq(PHONE="(239) 451-3261"):
   return R.faq_items(PHONE)
 
-def _hero(crumb, eyebrow, h1, lede, PHONE, TEL, with_photo=True):
+def _hero(crumb, eyebrow, h1, lede, PHONE, TEL, with_photo=True, buy=True):
   photo = _placeholder() if with_photo else ""
   cls = "hero shop-hero" + ("" if with_photo else " shop-hero-text")
+  buy_html = BUY.assets() + BUY.box(PHONE, TEL, "hero") if buy else ""
   return f'''<section class="{cls}"><div class="hcopy">{crumb}
 <p class="eyebrow">{eyebrow}</p>
 <h1>{h1}</h1>
 <p class="avail">{lede}</p>
-<div class="cta"><a class="callbtn" href="tel:{TEL}"><span class="k">Get notified / call</span><span class="n">{PHONE}</span></a></div>
-<p class="hnote">No price and no buy button yet. Wholesale sourcing is still pending.</p>
+{buy_html}
 </div>{photo}</section>'''
 
 def build(page, crumbs_html, crumbs_ld, faq_ld, BASE, PHONE, TEL):
@@ -325,3 +322,28 @@ def build(page, crumbs_html, crumbs_ld, faq_ld, BASE, PHONE, TEL):
       extra=[faq_ld(ST.faq_pairs(st, PHONE, TEL)), crumbs_ld([(n, BASE+u) for n, u in trail])],
       hero=_hero(crumbs_html(trail), "Shop · " + st["name"], "BioOne in " + st["name"], st["hero"], PHONE, TEL, True),
     )
+
+  trail_ok = [("Home", "/"), ("Shop", SHOP_PATH), ("Order received", "/shop/order/success/")]
+  trail_cx = [("Home", "/"), ("Shop", SHOP_PATH), ("Checkout canceled", "/shop/order/cancel/")]
+  page(
+    "/shop/order/success/",
+    "Order received | Express Septic",
+    "Thank you for your BioOne order. You will get a receipt from Stripe if the payment went through.",
+    "Order received",
+    '<div class="wrap prose shop-prose">'+BUY.success_body(PHONE, TEL)+'</div>',
+    extra=[crumbs_ld([(n, BASE+u) for n,u in trail_ok])],
+    hero=_hero(crumbs_html(trail_ok), "Shop · Order", "Order received",
+               "Thank you. If the payment went through, we will use the shipping details from checkout to send your jug.",
+               PHONE, TEL, True, buy=False),
+  )
+  page(
+    "/shop/order/cancel/",
+    "Checkout canceled | Express Septic",
+    "Checkout was canceled. Nothing was charged. You can start the BioOne order again, or call Express.",
+    "Checkout canceled",
+    '<div class="wrap prose shop-prose">'+BUY.cancel_body(PHONE, TEL)+'</div>',
+    extra=[crumbs_ld([(n, BASE+u) for n,u in trail_cx])],
+    hero=_hero(crumbs_html(trail_cx), "Shop · Order", "Checkout canceled",
+               "Nothing was charged. You can go back to the order form or call us.",
+               PHONE, TEL, True, buy=False),
+  )

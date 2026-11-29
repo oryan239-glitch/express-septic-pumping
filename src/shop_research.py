@@ -2,9 +2,11 @@
 
 Every statement is tied to a source listed in SOURCES. Research notes with full
 quotes live in /workspace/five-sites-audit/shop/bioone-research.md (sections 1-15).
-No invented stats, studies, reviews, prices, or results. No Review/AggregateRating
-schema. Express never claims a license here.
+No invented stats, studies, reviews, or results. Prices come from shop_buy_box.
+No Review/AggregateRating schema. Express never claims a license here.
 """
+
+import shop_buy_box as BUY
 
 def A(href, text):
   return f'<a href="{href}" rel="noopener">{text}</a>'
@@ -211,7 +213,7 @@ def faq_items(PHONE):
     ("Does it actually work? What do buyers say?",
      "No independent test of BioOne has been published, so buyer reports are the best evidence there is. Most reviewers rate it highly. They describe drains that stay clear with monthly use, often after a plumber recommended it. The honest complaints are that it's slow and that one bottle doesn't fix every stubborn drain. See <a href=\"#buyers\">what buyers report</a>."),
     ("Can I buy it from Express?",
-     f"There's no online checkout or price on this page yet. Call or text {PHONE} to order or to be notified. In Southwest Florida, you can add it to your next pump-out."),
+     f"Yes. The 64 oz jug is {BUY.PRICE}, plus {BUY.SHIP} shipping and handling (a flat charge per order). Use Buy now for a one-time order, or Subscribe yearly to get a jug once a year until you cancel. We don't ship to Connecticut, Delaware, Wisconsin, or Suffolk County, New York. In Southwest Florida, you can also add it to your next pump-out. Or call or text {PHONE}."),
   ]
 
 def faq_html(items):
@@ -293,12 +295,12 @@ def buyers_section(PHONE, TEL):
       <div class="wb-card">
         <p class="wb-tag">National · Anywhere in the US</p>
         <ul>
-          <li>Call or text {PHONE} to order</li>
-          <li>Ships to you</li>
+          <li>Order online, or call or text {PHONE}</li>
+          <li>Ships to you for {BUY.SHIP} shipping and handling</li>
           <li>Dosing help by phone from a working septic company</li>
         </ul>
-        <a class="btn primary" href="tel:{TEL}">Call {PHONE}</a>
-        <p class="wb-alt">or <a href="{sms}">text {PHONE}</a></p>
+        <a class="btn primary" href="#order">Order online</a>
+        <p class="wb-alt">or <a href="tel:{TEL}">call {PHONE}</a> · <a href="{sms}">text {PHONE}</a></p>
       </div>
     </div>
   </aside>
@@ -330,7 +332,7 @@ def florida_faq(PHONE):
     ("I'm getting my tank pumped in Southwest Florida. Can BioOne go in at the same visit?",
      f"Call Express at {PHONE} and ask to add it to your next pump-out. The label dose right after pumping is half a gallon, poured into the clean tank or flushed down a toilet. After that, it's 4 ounces a month. {A(LABEL_U, 'BioOne label')}"),
     ("Can you send BioOne to a Florida address outside your service area?",
-     f"Call or text {PHONE} to order. We're not quoting shipping charges, delivery times, or a ship-from location for Florida addresses yet."),
+     f"Yes. Order on this page, or call or text {PHONE}. The jug is {BUY.PRICE}, plus {BUY.SHIP} shipping and handling (flat per order). We're not quoting delivery times or a ship-from location yet."),
     ("Where should I keep the jug in a Florida home?",
      f"Somewhere cool and dry, out of direct sun, with the cap tight. That means not on a sunny lanai or in a truck bed. BioOne says its bacteria survive up to 105°F. Keep the jug out of reach of children and pets. {A(LABEL_U, 'Label')} · {A(FAQ_U, 'BioOne FAQ')}"),
   ]
