@@ -3,6 +3,8 @@
 import json, os, shutil, re, html as htmllib
 from datetime import date
 TODAY=date.today().isoformat()
+# shop preview branch only. Must remain False on main / production deploys.
+PREVIEW=True
 def plain(s):
   return re.sub(r'<[^>]+>','',s)
 def crumbs_ld(items):
@@ -344,7 +346,7 @@ def page(path,title,desc,h1,body,extra=None,hero=None,lead="",trail=None,canonic
     hours_p="Abierto las 24 horas, los 7 días de la semana."
     tag_p="Empresa de dueño operador y asegurada. Vamos a su casa o negocio."
     fh_svc,fh_areas,fh_info="Servicios","Áreas","Información"
-    info_links=('<a href="/es/">Inicio</a>'
+    info_links=('<a href="/es/">Inicio</a><a href="/shop/">Shop BioOne (en inglés)</a>'
       '<a href="/es/bombeo-residencial-de-tanque-septico/">Bombeo residencial</a>'
       '<a href="/es/emergencia-tanque-septico/">Emergencias</a>'
       '<a href="/es/inspeccion-con-bombeo-de-tanque-septico/">Inspección con bombeo</a>'
@@ -369,7 +371,7 @@ def page(path,title,desc,h1,body,extra=None,hero=None,lead="",trail=None,canonic
     hours_p="Open 24 hours, 7 days a week."
     tag_p="Owner-operated and insured. We come to you."
     fh_svc,fh_areas,fh_info="Services","Areas","Info"
-    info_links=('<a href="/">Home</a><a href="/how-it-works/">How it works</a><a href="/septic-system-maintenance/">Septic maintenance</a><a href="/septic-filter-care/">Filter care</a><a href="/septic-filter-cleaning-service-areas/">Filter care service areas</a><a href="/why-we-pump-both-tanks-service-areas/">Why we pump both tanks</a><a href="/drain-field-dos-and-donts-service-areas/">Drain field do\'s and don\'ts</a><a href="/septic-bacteria-drain-field/">Good bacteria</a><a href="/first-time-septic-owner/">First-time septic guide</a><a href="/septic-maintenance-checklist/">Maintenance checklist</a><a href="/how-often-to-pump-septic-tank/">How often to pump</a><a href="/emergency-septic-backup/">Emergency backup</a><a href="/hurricane-and-flood-septic-prep/">Hurricane and flood prep</a><a href="/sewage-smell-in-yard-or-house/">Sewage smell</a><a href="/cant-find-septic-tank-lid/">Can\'t find the lid</a><a href="/rainy-season-septic/">Rainy season</a><a href="/southwest-florida-septic-cost-guide/">Cost guide</a><a href="/septic-myths/">Septic myths</a><a href="/grease-trap-pumping-service-areas/">Grease trap service areas</a><a href="/completed-jobs/">Completed jobs</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/accessibility/">Accessibility</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">SMS Terms</a>')
+    info_links=('<a href="/">Home</a><a href="/shop/">Shop BioOne</a><a href="/how-it-works/">How it works</a><a href="/septic-system-maintenance/">Septic maintenance</a><a href="/septic-filter-care/">Filter care</a><a href="/septic-filter-cleaning-service-areas/">Filter care service areas</a><a href="/why-we-pump-both-tanks-service-areas/">Why we pump both tanks</a><a href="/drain-field-dos-and-donts-service-areas/">Drain field do\'s and don\'ts</a><a href="/septic-bacteria-drain-field/">Good bacteria</a><a href="/first-time-septic-owner/">First-time septic guide</a><a href="/septic-maintenance-checklist/">Maintenance checklist</a><a href="/how-often-to-pump-septic-tank/">How often to pump</a><a href="/emergency-septic-backup/">Emergency backup</a><a href="/hurricane-and-flood-septic-prep/">Hurricane and flood prep</a><a href="/sewage-smell-in-yard-or-house/">Sewage smell</a><a href="/cant-find-septic-tank-lid/">Can\'t find the lid</a><a href="/rainy-season-septic/">Rainy season</a><a href="/southwest-florida-septic-cost-guide/">Cost guide</a><a href="/septic-myths/">Septic myths</a><a href="/grease-trap-pumping-service-areas/">Grease trap service areas</a><a href="/completed-jobs/">Completed jobs</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/accessibility/">Accessibility</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">SMS Terms</a>')
     crumb_aria="Breadcrumb"
     mbar_book_href="/contact/#book"
   H1A=' data-sth-field="headline"' if path=="/" else ""
@@ -381,10 +383,13 @@ def page(path,title,desc,h1,body,extra=None,hero=None,lead="",trail=None,canonic
   pnote=("Abierto las 24 horas, los 7 días · Despacho confirma cada cita por teléfono o mensaje de texto." if is_es else "Open 24 hours, 7 days · Owner-operated from Estero · Dispatch confirms every appointment by phone or text.")
   top=hero if hero else f'<section class="phead"><div class="wrap">{crumb}<p class="eyebrow">Express Septic Tank Pumping</p><h1>{eh}</h1>{lead}{cta}<p class="pnote">{pnote}</p></div></section>'
   if hero: top=top.replace("<h1>",f"<h1{H1A}>",1)
+  robots_meta=ROBOTS.get(path,"")
+  if PREVIEW and "noindex" not in robots_meta:
+    robots_meta='<meta name="robots" content="noindex, nofollow">'
   menu_switch=(f'<a href="{ES_PAIRS[path]}" lang="es" hreflang="es">Español</a>' if (path in ES_PAIRS and not is_es) else (f'<a href="{EN_PAIRS[path]}" lang="en" hreflang="en">English</a>' if (path in EN_PAIRS and is_es) else ""))
   doc=f'''<!doctype html><html lang="{html_lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ESN48M0VEZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-ESN48M0VEZ');</script>
-<title>{et}</title><meta name="description" content="{ed}"><link rel="canonical" href="{canon}">{hreflang_html}{ROBOTS.get(path,"")}<meta name="theme-color" content="#faf8f4">
+<title>{et}</title><meta name="description" content="{ed}"><link rel="canonical" href="{canon}">{hreflang_html}{robots_meta}<meta name="theme-color" content="#faf8f4">
 <meta property="og:title" content="{et}"><meta property="og:description" content="{ed}"><meta property="og:url" content="{BASE}{path}"><meta property="og:type" content="website"><meta property="og:image" content="{BASE}/assets/img/truck-wide-1536.webp">
 {('<link rel="preload" as="image" media="(max-width:959px)" href="/assets/img/home/hero-truck-m-780.webp" imagesrcset="/assets/img/home/hero-truck-m-480.webp 480w, /assets/img/home/hero-truck-m-780.webp 780w, /assets/img/home/hero-truck-m-1170.webp 1170w" imagesizes="100vw">'
      '<link rel="preload" as="image" media="(min-width:960px)" href="/assets/img/home/hero-truck-1200.webp" imagesrcset="/assets/img/home/hero-truck-800.webp 800w, /assets/img/home/hero-truck-1200.webp 1200w, /assets/img/home/hero-truck-1600.webp 1600w" imagesizes="55vw">') if hero else ''}
@@ -4533,11 +4538,19 @@ es_page("/es/guia-primeros-duenos-tanque-septico/",
  "<div class='book' id='reservar'><p><a class='btn primary' href='tel:"+TEL+"'>Llamar "+PHONE+"</a> <a class='btn ghost' href='"+BOOK+"' rel='noopener' target='_blank'>Solicitar el primer bombeo en ServiceM8<span class='sr'> (se abre en una pestaña nueva)</span></a></p></div>",
  ESFT_FAQ, "Guía para dueños nuevos")
 
+# Preview shop pages (BioOne product + Florida sample only).
+import shop_pages
+shop_pages.build(page, crumbs_html, crumbs_ld, faq_ld, BASE, PHONE, TEL)
+
 open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{BASE}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in PAGES)+"</urlset>\n")
 
 # Sitemap index: static pages + ServiceTechHub Project Showcase (served by functions/ once configured)
 open("sitemap-index.xml","w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>{BASE}/sitemap.xml</loc></sitemap></sitemapindex>\n')
-open("robots.txt","w").write("User-agent: *\nAllow: /\n\n""User-agent: GPTBot\nAllow: /\n\n""User-agent: PerplexityBot\nAllow: /\n\n""User-agent: ClaudeBot\nAllow: /\n\n""User-agent: Google-Extended\nAllow: /\n\n""User-agent: OAI-SearchBot\nAllow: /\n\n"f"Sitemap: {BASE}/sitemap-index.xml\nSitemap: {BASE}/sitemap.xml\n")
+if PREVIEW:
+  open("robots.txt","w").write("User-agent: *\nDisallow: /\n")
+  open("_headers","w").write("/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Robots-Tag: noindex, nofollow\n")
+else:
+  open("robots.txt","w").write("User-agent: *\nAllow: /\n\n""User-agent: GPTBot\nAllow: /\n\n""User-agent: PerplexityBot\nAllow: /\n\n""User-agent: ClaudeBot\nAllow: /\n\n""User-agent: Google-Extended\nAllow: /\n\n""User-agent: OAI-SearchBot\nAllow: /\n\n"f"Sitemap: {BASE}/sitemap-index.xml\nSitemap: {BASE}/sitemap.xml\n")
 print("\n".join(PAGES))
 # llms.txt: plain-text facts for AI assistants (same NAP and prices as the pages).
 LL=[f"# {NAME}","",f"> Owner-operated septic tank pumping company based in Estero, Florida, serving Lee, Collier and Charlotte County plus LaBelle (Hendry County). Residential septic pumping starts at [[STD1]].","",

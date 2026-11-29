@@ -269,3 +269,49 @@ p{margin:0 0 1em}
 @media (prefers-reduced-motion:no-preference){.js .rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}.js .rv.in{opacity:1;transform:none}}
 @media print{.mbar,.menu,.top nav{display:none}body{padding:0}}
 @media (max-width:399px){.mbar .ac{display:none}}
+
+/* ---------- BioOne shop (preview) ---------- */
+.shop-hero{min-height:0}
+.shop-hero .hcopy{padding-top:36px;padding-bottom:40px}
+.shop-hero h1{max-width:18ch;font-size:clamp(2.2rem,4vw,3.5rem)}
+.shop-hero .hphoto{background:var(--sand);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:28px}
+.shop-hero .hphoto img{width:min(100%,420px);height:auto;object-fit:contain;object-position:center;max-height:520px}
+.shop-hero .hphoto figcaption,.shop-ph figcaption{font-size:.9rem;color:var(--muted);max-width:36em;margin:12px 0 0;text-align:center}
+.shop-hero-text{grid-template-columns:1fr;min-height:0}
+.shop-hero-text .hcopy{max-width:48rem;padding-bottom:28px}
+@media (max-width:959px){
+  .shop-hero .hphoto img{height:auto;max-height:360px;width:min(100%,280px)}
+  .shop-hero .hphoto{padding:18px 18px 8px}
+}
+.shop-prose{max-width:800px}
+.shop-prose .lede{font-size:1.12rem;color:var(--ink2)}
+.limits{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);padding:20px 22px;margin:28px 0}
+.limits h2{margin-top:0;font-size:1.4rem}
+.limits ul{margin:0}
+.dose{width:100%;border-collapse:collapse;font-size:1rem;background:var(--surface);border-radius:var(--r)}
+.dose caption{text-align:left;font:600 1.15rem/1.2 var(--head);padding:0 0 10px;color:var(--ink)}
+.dose th,.dose td{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top;white-space:normal;font-weight:400}
+.dose thead th{font-size:.88rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700;background:var(--canvas);white-space:nowrap}
+.dose tbody th{font-weight:700;width:28%}
+.shop-cta{background:var(--accent-tint);border:1px solid var(--line);border-radius:var(--r);padding:28px 26px;margin:40px 0 28px}
+.shop-cta h2{margin-top:0}
+.shop-cta .cta{margin:18px 0 0}
+.shop-prose .srcs{list-style:none;padding:0}
+.shop-prose .srcs li{margin:.55em 0;padding-left:0;line-height:1.45}
+.shop-prose .tm{font-size:.92rem;color:var(--muted)}
+
+.how-steps{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:28px}
+.how-steps>li{display:grid;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 20px}
+.how-steps figure{margin:0}
+.how-steps img{width:100%;height:auto;display:block;border-radius:6px;background:var(--sand);border:1px solid var(--line)}
+.how-steps figcaption{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.how-steps h3{margin-top:0;font-size:1.25rem}
+.how-steps p{margin:0;color:var(--ink2)}
+@media (min-width:800px){
+  .how-steps>li{grid-template-columns:1.15fr 1fr;align-items:center;gap:22px;padding:18px 20px}
+}
+.ratings{padding-left:1.2em}
+.quotes{margin:24px 0;display:grid;gap:16px}
+.quotes blockquote{margin:0;background:var(--sand);border-left:4px solid var(--accent);border-radius:var(--r);padding:16px 18px}
+.quotes blockquote p{margin:0 0 8px;font:600 1.05rem/1.4 var(--head);color:var(--ink)}
+.quotes footer{font-size:.9rem;color:var(--muted)}
