@@ -9,6 +9,7 @@ state-additive-rules.md. Never call BioOne "approved" on FL/MA/WA pages.
 import html as _html
 import shop_research as R
 from states.variants import diversify
+from states import ordering as ORD
 from states import data_1, data_2, data_3, data_4, data_5, data_6, data_7, data_8
 
 A = R.A
@@ -114,7 +115,7 @@ def body(s, PHONE, TEL, notify_html, idx):
   faq = [(q, sub(a)) for q, a in s["faq"]]
   rows = "".join(f'<details><summary>{q}</summary><div><p>{a}</p></div></details>' for q, a in faq)
   parts.append(f'<h2 id="questions">{s["name"]} questions and answers</h2><p>{s["faq_intro"]}</p><div class="faq shop-faq">{rows}</div>')
-  parts.append(f'<h2>{s.get("order_h", "Ordering to " + s["name"])}</h2><p>{sub(s["order"])}</p>')
+  parts.append(f'<h2>{s.get("order_h", "Ordering to " + s["name"])}</h2><p>{sub(ORD.paragraph(s, idx))}</p>')
   parts.append(notify_html)
   srcs = "".join(f'<li>{A(u, t)}</li>' for u, t in s["sources"])
   srcs += f'<li>{A(CENSUS_U, "U.S. Census Bureau, Historical Census of Housing Tables: Sewage Disposal, 1990")}</li>'

@@ -213,7 +213,7 @@ def faq_items(PHONE):
     ("Does it actually work? What do buyers say?",
      "No independent test of BioOne has been published, so buyer reports are the best evidence there is. Most reviewers rate it highly. They describe drains that stay clear with monthly use, often after a plumber recommended it. The honest complaints are that it's slow and that one bottle doesn't fix every stubborn drain. See <a href=\"#buyers\">what buyers report</a>."),
     ("Can I buy it from Express?",
-     f"Yes. The 64 oz jug is {BUY.PRICE}, plus {BUY.SHIP} shipping and handling (a flat charge per order). Use Buy now for a one-time order, or Subscribe yearly to get a jug once a year until you cancel. We don't ship to Connecticut, Delaware, Wisconsin, or Suffolk County, New York. In Southwest Florida, you can also add it to your next pump-out. Or call or text {PHONE}."),
+     f"Yes. The 64 oz jug is {BUY.PRICE}; shipping and handling is shown in the order box and at checkout. Use Buy now for a one-time order, or Subscribe yearly to get a jug once a year until you cancel. We don't ship to Connecticut, Delaware, Wisconsin, or Suffolk County, New York. In Southwest Florida, you can also add it to your next pump-out. Or call or text {PHONE}."),
   ]
 
 def faq_html(items):
@@ -296,7 +296,7 @@ def buyers_section(PHONE, TEL):
         <p class="wb-tag">National · Anywhere in the US</p>
         <ul>
           <li>Order online, or call or text {PHONE}</li>
-          <li>Ships to you for {BUY.SHIP} shipping and handling</li>
+          <li>Ships to you; shipping and handling shown at checkout</li>
           <li>Dosing help by phone from a working septic company</li>
         </ul>
         <a class="btn primary" href="#order">Order online</a>
@@ -332,7 +332,7 @@ def florida_faq(PHONE):
     ("I'm getting my tank pumped in Southwest Florida. Can BioOne go in at the same visit?",
      f"Call Express at {PHONE} and ask to add it to your next pump-out. The label dose right after pumping is half a gallon, poured into the clean tank or flushed down a toilet. After that, it's 4 ounces a month. {A(LABEL_U, 'BioOne label')}"),
     ("Can you send BioOne to a Florida address outside your service area?",
-     f"Yes. Order on this page, or call or text {PHONE}. The jug is {BUY.PRICE}, plus {BUY.SHIP} shipping and handling (flat per order). We're not quoting delivery times or a ship-from location yet."),
+     f"Yes. Use the order box on this page, one time or yearly, or call or text {PHONE}. The jug is {BUY.PRICE}, and checkout shows shipping and handling to your Florida address. We're not quoting delivery times or a ship-from location yet."),
     ("Where should I keep the jug in a Florida home?",
      f"Somewhere cool and dry, out of direct sun, with the cap tight. That means not on a sunny lanai or in a truck bed. BioOne says its bacteria survive up to 105°F. Keep the jug out of reach of children and pets. {A(LABEL_U, 'Label')} · {A(FAQ_U, 'BioOne FAQ')}"),
   ]
