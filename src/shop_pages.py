@@ -5,6 +5,8 @@ guide, manufacturer site) and cited Florida agency sources. No prices, buy
 buttons, reviews, ratings, or invented results. Do not mention a plumbing license.
 """
 
+import shop_research as R
+
 PRODUCT_PATH = "/shop/bioone-drain-septic-maintainer/"
 SHOP_PATH = "/shop/"
 FL_PATH = "/shop/bioone/florida/"
@@ -40,12 +42,13 @@ def _placeholder():
 def _sources_product():
   return (
     '<h2 id="sources">Sources</h2>'
-    '<p>The product description on this page is limited to what BioOne publishes. We have not added performance claims, reviews, or results of our own.</p>'
+    '<p>Product claims on this page come from BioOne\'s own documents, and they are labeled as the manufacturer\'s. Agency positions, retailer reviews, and resellers are linked where they are used. We have not added performance claims, test results, or reviews of our own. Sources were read on November 29, 2026.</p>'
     '<ul class="srcs">'
     '<li><a href="https://bioonesolutions.com/faq" rel="noopener">BioOne, Frequently Asked Questions</a></li>'
     '<li><a href="https://bioonesolutions.com/BioOne%20Label_64oz_Jug_no%20bleed.pdf" rel="noopener">BioOne, 64 oz label (PDF)</a></li>'
     '<li><a href="https://bioonesolutions.com/BioOne_Application%20Sheet.pdf" rel="noopener">BioOne, Product Application Guide (PDF)</a></li>'
     '<li><a href="https://bioonesolutions.com/" rel="noopener">BioOne, manufacturer site, including the EPA Safer Choice notice</a></li>'
+    + R.extra_sources() +
     '</ul>'
     '<p class="tm">BioOne is a trademark owned by or licensed to Phibro Animal Health Corporation or its affiliates. '
     'The 64 oz label lists the manufacturer as PhibroChem, Teaneck, NJ.</p>'
@@ -61,6 +64,7 @@ def product_body(PHONE, TEL):
     <li><strong>It does not replace pumping.</strong> Solids still collect in a septic tank and have to be pumped out. The label doses BioOne after a pump-out and for monthly upkeep, not as a substitute for emptying the tank.</li>
   </ul>
 </div>
+{R.toc()}
 <h2>What it is</h2>
 <p>Unlike many drain products that rely on spores or added enzymes, BioOne is a 100% live, vegetative, bacteria-based product. The manufacturer says it contains no added enzymes, no emulsifiers, no surfactants, and no caustic chemicals. The bacteria consume, degrade, and digest fats, oils, and grease (FOGs) and other organic wastes, turning them into carbon dioxide and water, rather than liquefying grease so it can move downstream and solidify again.</p>
 <p>The 64 fl oz (½ gal / 1.9 L) jug is a ready-to-use liquid. The bottle has a tip-and-pour measuring cup, so there is no mixing. BioOne also sells a 2.5 gallon bottle and a commercial auto-dispensing system; this shop page is for the 64 oz jug.</p>
@@ -148,10 +152,11 @@ def product_body(PHONE, TEL):
   <li>Do not freeze it. Freezing reduces bacteria viability and effectiveness.</li>
   <li>The live bacteria can survive temperatures up to 105°F. BioOne says a biofilm on the pipe wall can remain even when hot water or chemicals pass through the center of the line.</li>
   <li>It works optimally in a water pH range of 5 to 9, so a pH neutralizer is not required before use.</li>
-  <li>Not for human consumption. Keep out of reach of children. For eyes, flush with water; for skin, wash with soap and water; if swallowed, the label says to induce vomiting and contact a physician.</li>
+  <li>Not for human consumption. Keep out of reach of children. For eyes, flush with water; for skin, wash with soap and water; if swallowed, the label and the SDS give different first-aid steps (see <a href="#disagree">where the sources disagree</a>), so call Poison Control at <a href="tel:+18002221222">1-800-222-1222</a>.</li>
 </ul>
 <p>According to BioOne, the product is a non-regulated, non-classified material under the Globally Harmonized System (GHS), and it has “0” ratings from the National Fire Protection Association (NFPA) and on the Hazardous Materials Identification System (HMIS).</p>
 
+{R.research_sections()}
 <h2 id="experts">What experts say about septic additives</h2>
 <p>You should hear the official caution, not only the product description. The U.S. EPA does not recommend bacterial or chemical septic-tank additives for a typical home system. EPA’s position is that a tank already has the microorganisms it needs from household wastewater, that third-party proof of manufacturer claims is limited, and that some additives can even cause harm. EPA also notes that some biological additives can reduce scum and sludge, but that the long-term effect on the soil in the drain field is unknown.</p>
 <p>University extension services in Florida, North Carolina, and elsewhere give the same basic advice: additives are not a substitute for pumping, and a state listing or a Safer Choice label is not a finding that every home needs an additive. We agree with that framing. BioOne is offered here as an optional maintainer, described in the manufacturer’s terms, not as something that takes the place of a pump-out.</p>
@@ -181,6 +186,8 @@ def product_body(PHONE, TEL):
 <footer>— Natalie D, August 29, 2023, on the <a href="https://www.aquaprosolutions.com/products/bioone-64-oz-liquid-drain-septic-treatment/" rel="noopener">Aqua Pro Solutions product page</a>. Not an Express customer.</footer>
 </blockquote>
 </figure>
+{R.more_buyer_quotes()}
+{R.faq_html(product_faq(PHONE))}
 <h2>Who this page is for</h2>
 <p>This is a national product section on the Express Septic Tank Pumping website. Express is a pumping company based in Estero, Florida. The shop is being built so homeowners can order the 64 oz jug once wholesale supply is in place. Pumping, inspections, and other field work remain local to our Southwest Florida service area.</p>
 <p>BioOne states that the product is sold through wholesale plumbing distributors to plumbers. We have asked the manufacturer about a distributor and about the rules for selling it online. Until that is settled, we are not taking orders.</p>
@@ -247,17 +254,8 @@ def product_schema(BASE):
     "isConsumableFor": "Drain, septic, grease trap, and drain field maintenance",
   }
 
-def product_faq():
-  return [
-    ("Is BioOne a drain opener?",
-     "No. BioOne's FAQ says it is a drain line maintainer, not a drain line opener, and that it will not open a drain line immediately."),
-    ("Does BioOne replace septic tank pumping?",
-     "No. It does not replace pumping. Solids still collect in the tank. The 64 oz label gives a dose to use immediately after pumping (½ gallon) and a monthly maintenance dose (4 oz), not a substitute for emptying the tank."),
-    ("What is in BioOne?",
-     "BioOne says it is a 100% live, vegetative, bacteria-based product with no added enzymes. The manufacturer also describes it as free of caustic chemicals, emulsifiers, and surfactants. It carries the EPA Safer Choice label. EPA certification is not an endorsement of the product."),
-    ("How much of a 64 oz bottle do I use after a pump-out?",
-     "The label says to flush ½ gallon (32 oz) down a toilet, or apply it directly into the septic tank, immediately after pumping. After that, the labeled septic maintenance dose is 4 oz per month."),
-  ]
+def product_faq(PHONE="(239) 451-3261"):
+  return R.faq_items(PHONE)
 
 def _hero(crumb, eyebrow, h1, lede, PHONE, TEL, with_photo=True):
   photo = _placeholder() if with_photo else ""
@@ -277,7 +275,7 @@ def build(page, crumbs_html, crumbs_ld, faq_ld, BASE, PHONE, TEL):
   trail_fl = [("Home", "/"), ("Shop", SHOP_PATH), ("BioOne 64 oz", PRODUCT_PATH), ("Florida", FL_PATH)]
   product_extra = [
     product_schema(BASE),
-    faq_ld(product_faq()),
+    faq_ld([(q, __import__("html").unescape(a)) for q, a in product_faq(PHONE)]),
     crumbs_ld([(n, BASE+u) for n,u in trail_p]),
   ]
   shop_extra = [

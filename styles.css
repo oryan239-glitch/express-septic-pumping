@@ -316,3 +316,25 @@ p{margin:0 0 1em}
 .quotes blockquote{margin:0;background:var(--sand);border-left:4px solid var(--accent);border-radius:var(--r);padding:16px 18px}
 .quotes blockquote p{margin:0 0 8px;font:600 1.05rem/1.4 var(--head);color:var(--ink)}
 .quotes footer{font-size:.9rem;color:var(--muted)}
+/* BioOne research + Q&A (preview) */
+.shop-toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:24px 0}
+.shop-toc .eyebrow{margin:0 0 6px}
+.shop-toc ol{margin:0;padding-left:1.3em;columns:2;column-gap:28px;font-size:1rem}
+.shop-toc li{margin:.25em 0;break-inside:avoid}
+.spec tbody th{width:24%}
+.spec td a{white-space:nowrap;font-size:.92rem}
+.sys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+.sys{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--r);padding:16px 18px}
+.sys.warn{border-top-color:#b7791f}
+.sys h3{margin:0 0 4px;font-size:1.2rem}
+.sys .fit{margin:0 0 8px;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent-d)}
+.sys.warn .fit{color:#8a5a12}
+.sys p{margin:0 0 6px;font-size:1rem}
+.conflicts{padding-left:1.1em}
+.conflicts li{margin:.7em 0}
+.conflicts a{font-size:.92rem}
+.shop-faq{margin:12px 0 28px}
+.shop-faq summary{font-size:1.1rem}
+.shop-faq details>div p{margin:0}
+.shop-faq details>div a{font-size:.92rem}
+@media (max-width:640px){.shop-toc ol{columns:1}.spec tbody th{width:34%}.dose th,.dose td{padding:10px 10px}}
