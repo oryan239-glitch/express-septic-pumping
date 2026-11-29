@@ -1,5 +1,5 @@
 /**
- * Email ORyan when a BioOne order is paid (one-time or yearly renewal).
+ * Email ORyan when a BioOne order is paid (one-time purchase).
  * Uses Resend when RESEND_API_KEY and ORDER_NOTIFY_FROM are set.
  */
 import { PRODUCT, money } from "./shop-checkout.js";
@@ -79,7 +79,7 @@ export function fromSession(session) {
   const name = ship.name || session.customer_details?.name || "";
   const meta = session.metadata || {};
   return {
-    kind: (meta.mode === "subscription" || session.mode === "subscription") ? "yearly" : "one-time",
+    kind: "one-time",
     quantity: meta.quantity || "1",
     amountCents: session.amount_total,
     currency: session.currency || PRODUCT.currency,

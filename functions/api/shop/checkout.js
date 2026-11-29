@@ -1,7 +1,8 @@
 /**
  * POST /api/shop/checkout
- * Body: { mode: "payment"|"subscription", quantity, state, notSuffolk, source }
- * Creates a Stripe Checkout Session. Requires STRIPE_SECRET_KEY (test mode on preview).
+ * Body: { quantity, state, notSuffolk, source }
+ * Creates a one-time Stripe Checkout Session. Requires STRIPE_SECRET_KEY (test mode on preview).
+ * Yearly subscriptions are not offered.
  */
 import {
   PRODUCT, json, parseQty, normalizeState, isBlockedState, blockedMessage,
@@ -29,7 +30,13 @@ export async function onRequest(context) {
     return json({ error: "invalid_json", message: "Send a JSON body." }, 400);
   }
 
-  const mode = body.mode === "subscription" ? "subscription" : "payment";
+  if (body.mode === "subscription") {
+    return json({
+      error: "subscription_not_offered",
+      message: "Yearly subscriptions are not available. Use Buy now for a one-time order.",
+    }, 400);
+  }
+  const mode = "payment";
   const quantity = parseQty(body.quantity);
   const state = normalizeState(body.state);
   const notSuffolk = Boolean(body.notSuffolk);

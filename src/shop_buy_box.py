@@ -95,9 +95,7 @@ def box(PHONE, TEL, variant="section"):
     <p class="err" data-buy-error role="alert"></p>
     <div class="actions">
       <button class="btn primary" type="submit" name="mode" value="payment">Buy now</button>
-      <button class="btn dark" type="submit" name="mode" value="subscription">Subscribe yearly</button>
     </div>
-    <p class="sub-note">Subscribe yearly to get a new jug once a year. Each year is {PRICE} per jug plus shipping &amp; handling ($20 for the first jug, +$5 each additional), until you cancel. Cancel anytime by calling <a href="tel:{TEL}">{PHONE}</a>.</p>
     <p class="limits-note">{_blocked_sentence()} Shipping is inside the United States only.</p>
     <p class="call-alt">Or call or text <a href="tel:{TEL}">{PHONE}</a>. In Southwest Florida, you can add a jug to your next pump-out.</p>
   </form>
@@ -126,7 +124,7 @@ def offer_schema(url):
 def success_body(PHONE, TEL):
   return f'''
 <p class="lede">Thank you. If the payment went through, you will get a receipt from Stripe, and we will get your shipping details so we can send the jug.</p>
-<p>A yearly subscription renews once a year at {PRICE} per jug plus shipping &amp; handling ($20 for the first jug, +$5 each additional), until you cancel. To change or cancel a yearly order, call or text <a href="tel:{TEL}">{PHONE}</a>.</p>
+<p>Questions about the order? Call or text <a href="tel:{TEL}">{PHONE}</a>.</p>
 <p>If you used a test card on this preview, no real charge was made and nothing will ship.</p>
 <p class="cta"><a class="btn primary" href="/shop/">Back to the shop</a> <a class="btn ghost" href="tel:{TEL}">Call {PHONE}</a></p>
 '''

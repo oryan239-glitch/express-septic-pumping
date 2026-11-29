@@ -1,7 +1,8 @@
 /**
  * POST /api/shop/webhook
- * Stripe webhook: checkout.session.completed (new orders) and invoice.paid (yearly renewals).
+ * Stripe webhook: checkout.session.completed (one-time orders).
  * Emails oryan239@gmail.com with shipping and payment details.
+ * invoice.paid is ignored: yearly subscriptions are not offered.
  */
 import { json, stripeRequest, isBlockedState, blockedMessage } from "../../_lib/shop-checkout.js";
 import { buildOrderNotice, sendOrderEmail, fromSession, fromInvoice } from "../../_lib/shop-notify.js";

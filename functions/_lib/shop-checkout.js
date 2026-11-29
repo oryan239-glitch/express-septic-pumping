@@ -148,13 +148,8 @@ export function sessionParams({ mode, quantity, state, origin, source, notSuffol
       },
     },
   };
-  if (mode === "subscription") {
-    productItem.price_data.recurring = { interval: "year" };
-    shippingItem.price_data.recurring = { interval: "year" };
-  }
-
   const params = {
-    mode: mode === "subscription" ? "subscription" : "payment",
+    mode: "payment",
     success_url: success,
     cancel_url: cancel,
     billing_address_collection: "required",
@@ -169,12 +164,7 @@ export function sessionParams({ mode, quantity, state, origin, source, notSuffol
       },
     },
   };
-  if (mode === "subscription") {
-    params.subscription_data = { metadata: meta };
-    params.payment_method_collection = "always";
-  } else {
-    params.payment_intent_data = { metadata: meta };
-    params.customer_creation = "always";
-  }
+  params.payment_intent_data = { metadata: meta };
+  params.customer_creation = "always";
   return params;
 }

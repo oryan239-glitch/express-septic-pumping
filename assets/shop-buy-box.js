@@ -15,6 +15,7 @@
   }
 
   function setup(form) {
+    ensureOneTimeUI(form);
     const qty = form.querySelector('[name="quantity"]');
     const state = form.querySelector('[name="state"]');
     const suffolk = form.querySelector("[data-suffolk]");
@@ -49,7 +50,7 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       hideErr();
-      const mode = (e.submitter && e.submitter.value) || form.getAttribute("data-mode") || "payment";
+      const mode = "payment";
       const blocked = (form.dataset.blockedStates || "").split(",").filter(Boolean);
       const st = (state.value || "").toUpperCase();
       if (!st) return showErr("Choose the US state we should ship to.");
@@ -86,6 +87,12 @@
 
     function showErr(msg) { if (!err) return; err.textContent = msg; err.classList.add("show"); }
     function hideErr() { if (!err) return; err.textContent = ""; err.classList.remove("show"); }
+  }
+
+
+  function ensureOneTimeUI(form) {
+    form.querySelectorAll('button[value="subscription"]').forEach((b) => b.remove());
+    form.querySelectorAll(".sub-note").forEach((el) => el.remove());
   }
 
   function ensureShipUI(form) {

@@ -210,7 +210,7 @@ def florida_body(PHONE, TEL):
 <p>A maintainer added to the tank does not make it safe to pump during a flood, and it does not restore a waterlogged drain field.</p>
 {R.state_faq_html(R.florida_faq(PHONE), "Florida")}
 <h2>Shipping to Florida</h2>
-<p>Florida addresses can order in the <a href="#order">order box</a> on this page, as a one-time purchase or a yearly reorder you can cancel, or by calling or texting <a href="tel:{TEL}">{PHONE}</a>. The 64 oz jug is {BUY.PRICE}; shipping and handling to Florida is shown in the box and at checkout. Express is based in Estero. We are not quoting delivery times or a ship-from location yet.</p>
+<p>Florida addresses can order in the <a href="#order">order box</a> on this page, or by calling or texting <a href="tel:{TEL}">{PHONE}</a>. The 64 oz jug is {BUY.PRICE}; shipping and handling to Florida is shown in the box and at checkout. Express is based in Estero. We are not quoting delivery times or a ship-from location yet.</p>
 {_notify(PHONE, TEL)}
 <h2 id="sources">Sources</h2>
 <ul class="srcs">
