@@ -181,7 +181,7 @@ def product_body(PHONE, TEL):
 <h2>Who this page is for</h2>
 <p>This is a national product section on the Express Septic Tank Pumping website. Express is a pumping company based in Estero, Florida. The shop is being built so homeowners can order the 64 oz jug once wholesale supply is in place. Pumping, inspections, and other field work remain local to our Southwest Florida service area.</p>
 <p>BioOne states that the product is sold through wholesale plumbing distributors to plumbers. We have asked the manufacturer about a distributor and about the rules for selling it online. Until that is settled, we are not taking orders.</p>
-<p>Rules and agency advice differ by state. Read the page for your state in the <a href="/shop/#states">BioOne by state index</a>, which also lists where we do not offer BioOne: Connecticut, Delaware, Wisconsin, and Suffolk County, New York.</p>
+<p>Rules and agency advice differ by state. Read the page for your state in the <a href="/shop/#by-state">BioOne by state index</a>, which also lists where we do not offer BioOne: Connecticut, Delaware, Wisconsin, and Suffolk County, New York.</p>
 {_notify(PHONE, TEL)}
 {_sources_product()}
 '''

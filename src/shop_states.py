@@ -122,7 +122,7 @@ def index_html():
   allp = sorted(states + [fl], key=lambda s: s["name"])
   lis = "".join(f'<li><a href="{path(s)}">{s["name"]}</a></li>' for s in allp)
   na = "".join(f'<li><strong>{n}:</strong> {why}</li>' for n, why in NOT_AVAILABLE + [NOT_AVAILABLE_LOCAL])
-  return (f'<h2 id="states">BioOne by state</h2>'
+  return (f'<h2 id="by-state">BioOne by state</h2>'
           f'<p>Each state page covers that state\'s septic regulator, what its agencies say about additives and pumping, local conditions, and its own questions and answers. There are {len(allp)} pages: {len(allp)-1} states plus the District of Columbia.</p>'
           f'<ul class="state-index">{lis}</ul>'
           f'<h3>Where we do not offer BioOne</h3><ul>{na}</ul>')

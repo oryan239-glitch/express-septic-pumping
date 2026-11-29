@@ -130,7 +130,7 @@ def research_sections():
 <p class="srcs">Sources: {A(LABEL_U, "64 oz label")}; {A(FAQ_U, "BioOne FAQ")}; {A(IFAS_U, "UF/IFAS")}; {A(EPA_FS_U, "EPA fact sheet")}; {A(NORWECO_U, "Norweco Singulair operational guidelines (PDF)")}.</p>
 
 <h2 id="states">State rules on additives</h2>
-<p>Most states don't publish an additive list. A few do, and several advise against additives entirely. This is a summary, not legal advice. Check with your county or state before you use any septic additive. Every state where we offer BioOne has its own page in the <a href="/shop/#states">BioOne by state index</a>.</p>
+<p>Most states don't publish an additive list. A few do, and several advise against additives entirely. This is a summary, not legal advice. Check with your county or state before you use any septic additive. Every state where we offer BioOne has its own page in the <a href="/shop/#by-state">BioOne by state index</a>.</p>
 <div class="tw"><table class="dose">
   <caption>Where some states stand</caption>
   <thead><tr><th scope="col">State</th><th scope="col">What the agency says</th></tr></thead>
