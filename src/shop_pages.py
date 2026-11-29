@@ -151,13 +151,23 @@ def product_body(PHONE, TEL):
 <p>EPA certification does not constitute endorsement of this product. EPA has not independently verified the ingredients by chemical analysis, and it has not evaluated Phibro's non-ingredient claims. EPA's evaluation is limited to the product's human health and environmental characteristics under that standard.</p>
 <h2>Handling and storage</h2>
 <ul>
-  <li>Store in a cool, dry place, out of direct sunlight.</li>
-  <li>Do not freeze it. Freezing reduces bacteria viability and effectiveness.</li>
+  <li>Keep the container tightly closed and upright, in a cool, dry, well-ventilated place, out of direct sunlight.</li>
+  <li>Do not let it freeze. BioOne says freezing reduces bacteria viability and effectiveness.</li>
+  <li>Keep it out of reach of children and pets. It is not for human consumption.</li>
   <li>The live bacteria can survive temperatures up to 105°F. BioOne says a biofilm on the pipe wall can remain even when hot water or chemicals pass through the center of the line.</li>
   <li>It works optimally in a water pH range of 5 to 9, so a pH neutralizer is not required before use.</li>
-  <li>Not for human consumption. Keep out of reach of children. For eyes, flush with water; for skin, wash with soap and water; if swallowed, the label and the SDS give different first-aid steps (see <a href="#disagree">where the sources disagree</a>), so call Poison Control at <a href="tel:+18002221222">1-800-222-1222</a>.</li>
 </ul>
-<p>According to BioOne, the product is a non-regulated, non-classified material under the Globally Harmonized System (GHS), and it has “0” ratings from the National Fire Protection Association (NFPA) and on the Hazardous Materials Identification System (HMIS).</p>
+<div class="limits" id="first-aid">
+  <h3>First aid</h3>
+  <ul>
+    <li><strong>If swallowed:</strong> Rinse the mouth with water. Do not induce vomiting. Call Poison Control right away at <a href="tel:+18002221222">1-800-222-1222</a>, or get medical advice.</li>
+    <li><strong>Eyes:</strong> Rinse thoroughly with plenty of water for at least 15 minutes, lifting the upper and lower eyelids. Get medical advice if irritation continues.</li>
+    <li><strong>Skin:</strong> Wash with soap and water.</li>
+    <li><strong>If breathed in:</strong> Move to fresh air.</li>
+  </ul>
+  <p>Avoid getting it in your eyes, and wash your hands after handling it.</p>
+</div>
+<p>The current safety data sheet (Phibro, 2021) says BioOne is not hazardous under the OSHA Hazard Communication Standard or the Globally Harmonized System. It rates the product NFPA health 1, flammability 0, instability 0, and HMIS health 1, flammability 0, physical hazard 0.</p>
 
 {R.research_sections()}
 <h2 id="experts">What experts say about septic additives</h2>

@@ -45,7 +45,6 @@ def toc():
     ("research", "Research file: what the documents say"),
     ("ingredients", "What is in the jug"),
     ("systems", "Which systems it fits"),
-    ("disagree", "Where the sources disagree"),
     ("states", "State rules on additives"),
     ("experts", "What experts say"),
     ("buyers", "What buyers say"),
@@ -58,7 +57,7 @@ def toc():
 def research_sections():
   return f'''
 <h2 id="research">Research file: what the documents say</h2>
-<p>We read the manufacturer's FAQ, the 64 oz label, the application guide, two safety data sheets, the California ingredient disclosure, Phibro's product sheet, the patent record, EPA's septic additive fact sheet, and state agency pages. This table is the short version. Each line links to where it came from.</p>
+<p>We read the manufacturer's FAQ, the 64 oz label, the application guide, two safety data sheets, the California ingredient disclosure, Phibro's product sheet, EPA's septic additive fact sheet, and state agency pages. This table is the short version. Each line links to where it came from.</p>
 <div class="tw"><table class="dose spec">
   <caption>BioOne 64 oz liquid, fact sheet</caption>
   <tbody>
@@ -67,14 +66,14 @@ def research_sections():
     <tr><th scope="row">Active ingredient</th><td>“Pseudomonas culture.” No species or strain number is published. {A(SB258_U, "California ingredient disclosure")}</td></tr>
     <tr><th scope="row">Type</th><td>Live, vegetative bacteria. Not spore-based. No added enzymes, surfactants, emulsifiers, or caustics. {A(FAQ_U, "FAQ")} · {A(OSPREY_U, "Phibro product sheet")}</td></tr>
     <tr><th scope="row">Bacteria per dose</th><td>6 billion live bacteria per 2 oz, according to the manufacturer. They double about every 20 minutes when they have air, food, and water. {A(FAQ_U, "FAQ")}</td></tr>
-    <tr><th scope="row">Look and smell</th><td>Light blue liquid, low viscosity. The 2021 SDS says it is odorless, and the product sheet lists no fragrance. {A(SB258_U, "2021 SDS")} · {A(OSPREY_U, "product sheet")}</td></tr>
+    <tr><th scope="row">Look and smell</th><td>Light blue liquid, low viscosity. Odorless, with no added fragrance. {A(SB258_U, "SDS")}</td></tr>
     <tr><th scope="row">pH</th><td>Works best in water between pH 5 and 9. The 2021 SDS lists the product itself at pH 6.8 to 8.0. {A(FAQ_U, "FAQ")} · {A(SB258_U, "2021 SDS")}</td></tr>
-    <tr><th scope="row">Temperature</th><td>Don't let it freeze. The bacteria survive up to 105°F. Store it somewhere cool and dry, out of direct sunlight. {A(FAQ_U, "FAQ")} · {A(LABEL_U, "label")}</td></tr>
-    <tr><th scope="row">Hazard rating</th><td>Not classified under GHS. NFPA and HMIS “0” ratings, according to BioOne. The 2020 SDS lists no skin or eye irritation and calls it a non-regulated material for DOT, air, and sea shipping. {A(FAQ_U, "FAQ")} · {A(SDS20_U, "2020 SDS")}</td></tr>
+    <tr><th scope="row">Temperature</th><td>Don't let it freeze. The bacteria survive up to 105°F. Store it tightly closed, cool, dry, and out of direct sunlight. {A(FAQ_U, "FAQ")} · {A(SB258_U, "SDS")}</td></tr>
+    <tr><th scope="row">Hazard rating</th><td>Not hazardous under OSHA or GHS. NFPA and HMIS health 1, flammability 0. Not regulated for DOT, air, or sea shipping. Keep out of reach of children and pets. See <a href=\"#first-aid\">first aid</a>. {A(SB258_U, "SDS (2021)")}</td></tr>
     <tr><th scope="row">EPA Safer Choice</th><td>Certified. EPA says certification is not an endorsement. {A(EPA_SC_U, "EPA Safer Choice")}</td></tr>
     <tr><th scope="row">Florida</th><td>On Florida DEP's no-objection list (listed August 23, 2001). That means it's listed. It does not mean approved or proven effective. {A(FL_LIST_U, "DEP list, April 27, 2026")}</td></tr>
     <tr><th scope="row">Massachusetts</th><td>On MassDEP's list of additives allowed under Title 5, as “Bio One.” Some towns ban all additives. {A(MA_U, "Mass.gov")}</td></tr>
-    <tr><th scope="row">Shelf life</th><td>No current official shelf life. An older, undated sheet says it's stable for “over 1 year plus” between 35°F and 95°F. {A(OLD_SHEET_U, "older sheet")}</td></tr>
+    <tr><th scope="row">Storage</th><td>Store as the label directs: cool, dry, out of direct sunlight, and never frozen. The SDS says it is stable under recommended storage conditions. {A(LABEL_U, "Label")} · {A(SB258_U, "SDS")}</td></tr>
     <tr><th scope="row">Independent tests</th><td>We found no independent, peer-reviewed test of BioOne itself. The field studies EPA cites tested other brands. {A(EPA_FS_U, "EPA fact sheet")}</td></tr>
   </tbody>
 </table></div>
@@ -97,9 +96,8 @@ def research_sections():
     <tr><th scope="row">FD&amp;C Blue #1</th><td>Colorant</td></tr>
   </tbody>
 </table></div>
-<p>The nitrate and phosphate pairing matches the method in a 1999 Osprey patent for keeping Pseudomonas stable in water at room temperature. Google Patents shows that patent as expired. Matching ingredients don't prove the current formula is covered by any active patent, so we don't call the jug “patented.”</p>
 <p>BioOne also sells a <em>dry</em> 2 lb powder. It's a different product: Phibro's sheet lists it as Bacillus bacteria with enzymes, mixed with water before use. Everything on this page is about the liquid.</p>
-<p class="srcs">Sources: {A(SB258_U, "BioOne California SB-258 disclosure and 2021 SDS (PDF)")}; {A(SDS20_U, "BioOne SDS, 2020 (PDF)")}; {A(PATENT_U, "Google Patents, US 5,980,747")}; {A(OSPREY_U, "Osprey/Phibro product sheet (PDF)")}.</p>
+<p class="srcs">Sources: {A(SB258_U, "BioOne California SB-258 disclosure and 2021 SDS (PDF)")}; {A(SDS20_U, "BioOne SDS, 2020 (PDF)")}; {A(OSPREY_U, "Osprey/Phibro product sheet (PDF)")}.</p>
 
 <h2 id="systems">Which systems it fits</h2>
 <div class="sys-grid">
@@ -125,22 +123,11 @@ def research_sections():
   </div>
   <div class="sys warn">
     <h3>Aerobic treatment unit (ATU)</h3>
-    <p class="fit">Check your unit's manual first</p>
-    <p>BioOne's documents don't mention aerobic units. At least one ATU maker, Norweco, tells owners: “Do not use septic tank additives. These products may be harmful to your system.” Follow your unit's manual and your maintenance provider.</p>
+    <p class="fit">Only if your unit's maker allows it</p>
+    <p>BioOne's documents don't cover aerobic units, and at least one ATU maker, Norweco, tells owners: “Do not use septic tank additives. These products may be harmful to your system.” Don't use BioOne in an aerobic unit unless the unit's manufacturer says additives are allowed.</p>
   </div>
 </div>
 <p class="srcs">Sources: {A(LABEL_U, "64 oz label")}; {A(FAQ_U, "BioOne FAQ")}; {A(IFAS_U, "UF/IFAS")}; {A(EPA_FS_U, "EPA fact sheet")}; {A(NORWECO_U, "Norweco Singulair operational guidelines (PDF)")}.</p>
-
-<h2 id="disagree">Where the sources disagree</h2>
-<p>A few documents don't match. When they conflict, we follow the manufacturer's current FAQ and label, and we show you the conflict instead of hiding it.</p>
-<ul class="conflicts">
-  <li><strong>Freezing.</strong> BioOne's FAQ says freezing reduces bacteria viability and effectiveness. A reseller's FAQ says freezing “in no way affects” it. Follow the manufacturer: don't let it freeze. {A(FAQ_U, "BioOne FAQ")}</li>
-  <li><strong>If swallowed.</strong> The label says to induce vomiting and contact a physician. The 2020 SDS says to rinse the mouth and drink plenty of water. We won't pick one for you. Call Poison Control at <a href="tel:+18002221222">1-800-222-1222</a> or a doctor, and have the bottle with you. {A(LABEL_U, "label")} · {A(SDS20_U, "SDS")}</li>
-  <li><strong>Health rating.</strong> The FAQ and 2020 SDS give “0” ratings. One table in the 2021 SDS prints an HMIS health rating of 1. {A(SB258_U, "2021 SDS")}</li>
-  <li><strong>Shelf life.</strong> There's no official number. An older sheet says “over 1 year plus.” A reseller says peak effectiveness lasts 18 months. {A(OLD_SHEET_U, "older sheet")}</li>
-  <li><strong>Smell.</strong> The 2021 SDS says odorless. A reseller says it has a “natural, earthy scent.” {A(SB258_U, "2021 SDS")}</li>
-  <li><strong>“Patented.”</strong> Older brochures list five patents. At least one has expired, and another covers fuel-additive cleanup in soil, not drains. {A(PATENT_U, "Google Patents")}</li>
-</ul>
 
 <h2 id="states">State rules on additives</h2>
 <p>Most states don't publish an additive list. A few do, and several advise against additives entirely. This is a summary, not legal advice. Check with your county or state before you use any septic additive.</p>
@@ -190,23 +177,23 @@ def faq_items(PHONE):
     ("When is the best time to pour it in?",
      f"When water won't be running for a while. BioOne suggests “before bed, on your way out the door for work, in the evening, or before leaving for vacation.” For businesses, after closing. {A(FAQ_U, 'FAQ')}"),
     ("Can I use it with an aerobic treatment unit (ATU)?",
-     f"Check your unit's manual and ask your maintenance provider first. BioOne's documents don't address aerobic units. Norweco's Singulair guidelines say: “Do not use septic tank additives. These products may be harmful to your system.” {A(NORWECO_U, 'Norweco (PDF)')}"),
+     f"Only if your unit's manufacturer says additives are allowed. Otherwise, don't use it. BioOne's documents don't address aerobic units, and Norweco's Singulair guidelines say: “Do not use septic tank additives. These products may be harmful to your system.” {A(NORWECO_U, 'Norweco (PDF)')}"),
     ("Will BioOne fix a failing drain field?",
      f"No product fixes a failed drain field, and we don't claim BioOne does. BioOne lists drain fields as a place it can be used. Some distributor brochures describe a professional procedure with 2.5-gallon bottles, but it isn't on the 64 oz label. EPA says the long-term effect of biological additives on drain-field soil is unknown. If your field is wet, smelly, or backing up, call {PHONE} to have it looked at. {A(EPA_FS_U, 'EPA')} · {A(HDS_U, 'Distributor brochure (PDF)')}"),
     ("Is it safe for PVC, cast iron, and older pipes?",
      f"BioOne says it contains no caustic chemicals and is “unlikely to cause cast iron corrosion, exothermic reactions, or other dangerous scenarios.” It doesn't heat up the way caustic drain openers do. That's the manufacturer's statement, not a guarantee for every pipe. {A(FAQ_U, 'FAQ')}"),
     ("Is it safe around kids and pets?",
-     f"Store it like any cleaning product. The label says “NOT FOR HUMAN CONSUMPTION. KEEP OUT OF REACH OF CHILDREN.” The 2020 SDS reports no skin or eye irritation and no listed carcinogens. BioOne's tagline is “Safe for People, Pipes, Pets &amp; Planet.” That's marketing, not a pet study. If someone swallows it, call Poison Control at 1-800-222-1222. {A(LABEL_U, 'Label')} · {A(SDS20_U, 'SDS')} · {A(GUIDE_U, 'Guide')}"),
+     f"Keep it away from them. Store the jug tightly closed, up high or locked away, out of reach of children and pets. The label says “NOT FOR HUMAN CONSUMPTION. KEEP OUT OF REACH OF CHILDREN.” If anyone swallows it, rinse the mouth, do not induce vomiting, and call Poison Control right away at 1-800-222-1222. If it gets in the eyes, rinse with plenty of water for at least 15 minutes. {A(LABEL_U, 'Label')} · {A(SB258_U, 'SDS')}"),
     ("Can I still use bleach, cleaners, or drain openers?",
      f"BioOne says its biofilm lets many bacteria survive hot water and chemicals, because those flow through the middle and bottom of the pipe. Septic guidance still says to go easy on harsh chemicals. The RCAP/NOWRA homeowner guide says that if bacterial activity is low, “figure out what is killing them, e.g. household cleaners, and correct it.” {A(FAQ_U, 'FAQ')} · {A(RCAP_U, 'RCAP/NOWRA guide (PDF)')}"),
     ("Does it break down hair?",
      f"No. BioOne says it doesn't digest hair, but it does digest the grease that binds hair in a pipe, which can let the hair pass through. {A(FAQ_U, 'FAQ')}"),
     ("Does it smell?",
-     f"It has no added fragrance. The 2021 SDS describes it as odorless. One reseller says it has a mild earthy scent. {A(SB258_U, '2021 SDS')}"),
+     f"No. The safety data sheet lists it as odorless, and it has no added fragrance. {A(SB258_U, 'SDS')}"),
     ("How should I store it? What if it freezes?",
-     f"Keep it somewhere cool and dry, out of direct sunlight, in the original container. Don't let it freeze. BioOne says freezing reduces bacteria viability and effectiveness. That matters for jugs left in a garage or a cold truck. {A(LABEL_U, 'Label')} · {A(FAQ_U, 'FAQ')}"),
+     f"Keep it tightly closed and upright in the original container, somewhere cool and dry, out of direct sunlight, and out of reach of children and pets. Don't let it freeze. BioOne says freezing reduces bacteria viability and effectiveness. That matters for jugs left in a garage or a cold truck. {A(LABEL_U, 'Label')} · {A(FAQ_U, 'FAQ')} · {A(SB258_U, 'SDS')}"),
     ("What is the shelf life?",
-     f"BioOne doesn't publish a current shelf life. An older, undated product sheet says it's stable for “over 1 year plus” between 35°F and 95°F. We don't treat that as a guarantee. Buy what you'll use in a year or so. {A(OLD_SHEET_U, 'Older sheet (PDF)')}"),
+     f"BioOne doesn't publish a shelf-life date. Store it as the label directs: cool, dry, out of direct sunlight, and never frozen. The safety data sheet says it's stable under recommended storage conditions. {A(LABEL_U, 'Label')} · {A(SB258_U, 'SDS')}"),
     ("Is BioOne “EPA approved”?",
      f"It carries the EPA Safer Choice label, which covers human health and environmental characteristics. EPA says certification is not an endorsement. Separately, EPA's septic fact sheet does not recommend bacterial or chemical additives for typical home septic systems. {A(EPA_SC_U, 'Safer Choice')} · {A(EPA_FS_U, 'EPA fact sheet')}"),
     ("Is it allowed in Florida?",
@@ -214,7 +201,7 @@ def faq_items(PHONE):
     ("Can I use it in other states?",
      f"Rules vary. Massachusetts allows only listed additives, and “Bio One” is on the list, but some towns ban additives entirely. Maine CDC tells homeowners not to use additives. Georgia bans strong chemicals in systems and advises against additives. Michigan, North Carolina, and Pennsylvania discourage relying on them. Check locally. {A(MA_U, 'Mass.gov')} · {A(ME_U, 'Maine CDC')} · {A(GA_U, 'Georgia DPH')}"),
     ("Is it hazardous to ship or store in a truck?",
-     f"The 2020 SDS lists it as a “Non-Regulated Material” for DOT, IATA (air), and IMDG (sea) transport. The only real concern is temperature: don't let it freeze, and keep it out of the sun. {A(SDS20_U, 'SDS')} · {A(LABEL_U, 'Label')}"),
+     f"The safety data sheet lists it as “Not regulated” for DOT, IATA (air), IMDG (sea), and TDG transport, and says to keep the container closed and upright. Don't let it freeze, and keep it out of the sun. {A(SB258_U, 'SDS')} · {A(LABEL_U, 'Label')}"),
     ("Who makes BioOne?",
      f"It's made in Sarasota, Florida, at the plant Osprey Biotechnics ran from 1990. Phibro Animal Health Corporation bought Osprey's business in 2019, and BioOne is a Phibro trademark. {A(PHIBRO_PR_U, 'Phibro')}"),
     ("What is the difference between the liquid and the dry powder?",
@@ -234,12 +221,10 @@ def faq_html(items):
 def extra_sources():
   items = [
     (SDS20_U, "BioOne Safety Data Sheet, 2020 (PDF)"),
-    (SB258_U, "BioOne California SB-258 ingredient disclosure and 2021 SDS (PDF)"),
+    (SB258_U, "BioOne Safety Data Sheet, Phibro, revised March 31, 2021, with California SB-258 ingredient disclosure (PDF)"),
     (OSPREY_U, "Osprey Biotechnics / Phibro biological solutions product sheet (PDF)"),
     (PHIBRO_BIO_U, "Phibro Biotechnics"),
     (PHIBRO_PR_U, "Phibro press release on the Osprey acquisition, August 1, 2019"),
-    (PATENT_U, "Google Patents, US 5,980,747 (expired)"),
-    (OLD_SHEET_U, "Older BioOne characteristics sheet, undated (PDF)"),
     (HDS_U, "Distributor BioOne brochure, HD Supply-hosted (PDF)"),
     (EPA_FS_U, "U.S. EPA, Septic Tank Additives Fact Sheet (PDF, 2024)"),
     (EPA_SC_U, "U.S. EPA, Safer Choice product catalog"),
@@ -255,7 +240,6 @@ def extra_sources():
     (IFAS_U, "UF/IFAS, Your Septic System"),
     (RCAP_U, "RCAP and NOWRA, Onsite Wastewater Treatment System user guidebook, 2023 (PDF)"),
     (NORWECO_U, "Norweco, Singulair System Operational Guidelines (PDF)"),
-    (AQUA_FAQ_U, "Aqua Pro Solutions (reseller), Liquid BioOne FAQs"),
     (AQUA_U, "Aqua Pro Solutions (reseller), BioOne 64 oz reviews"),
     (WM_U, "Walmart.com, BioOne 64 oz reviews"),
     (EBAY2_U, "eBay, BioOne 64 oz listing and reviews (second listing)"),
