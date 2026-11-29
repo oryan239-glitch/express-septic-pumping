@@ -1,0 +1,163 @@
+from .common import a, LABEL, FAQ, SDS, EPA_FS, PRODUCT, POISON
+
+MA_L = "https://www.mass.gov/guides/septic-system-additives-allowed-for-use-under-title-5"
+MA_R = "https://www.law.cornell.edu/regulations/massachusetts/310-CMR-15-027"
+MA_T = "https://www.mass.gov/guides/buying-or-selling-property-with-a-septic-system"
+MA_I = "https://www.law.cornell.edu/regulations/massachusetts/310-CMR-15-301"
+MI_F = "https://www.michigan.gov/egle/faqs/drinking-water/septic-systems"
+MI_P = "https://www.michigan.gov/egle/about/organization/drinking-water-and-environmental-health/onsite-wastewater-management"
+MN_R = "https://www.revisor.mn.gov/rules/7080.2450/"
+MN_P = "https://www.pca.state.mn.us/business-with-us/ssts-service-and-maintenance"
+MS_R = "https://www.law.cornell.edu/regulations/mississippi/15-Miss-Code-R-SS-18-77-5-1-8"
+MS_F = "https://extension.msstate.edu/publications/disaster-relief-flooded-private-sewage-systems"
+MO_M = "https://health.mo.gov/providers/manuals/onsite-wastewater-treatment-system-owners-manual/chapter-1-septic-tanks"
+MO_X = "https://extension.missouri.edu/media/wysiwyg/Extensiondata/Pro/AEE/AEE_SepticTankAdditivesDebated.pdf"
+MT_G = "https://deq.mt.gov/files/Land/SolidWaste/Documents/HomeownerGuideSepticSystems.pdf"
+MT_4 = "https://deq.mt.gov/files/Water/WQInfo/Documents/Subdivisions/DEQ-4-2023.pdf"
+
+STATES = [
+dict(slug="massachusetts", name="Massachusetts", abbr="MA",
+ title="BioOne and Massachusetts Title 5 Septic Systems | Express Septic",
+ desc="Title 5 bars septic additives MassDEP hasn't allowed. Bio One is on the state's list, but some towns ban all additives. What Massachusetts owners should know.",
+ hero="Massachusetts allows only listed septic additives under Title 5. Bio One is on the list, and some towns go further. Here are the details.",
+ intro="Massachusetts is one of the few states that keeps a list of septic additives. Under Title 5 of the State Environmental Code, an additive may not be used unless MassDEP has allowed it. “Bio One” is on that list. Local boards of health can still be stricter, and some towns ban additives entirely.",
+ status=f"<strong>Massachusetts status:</strong> Bio One is on MassDEP's list of septic system additives allowed for use under Title 5, listed as “Bio One (septic system additive), One Biotechnology, Oneco, FL” (list updated February 5, 2020). Being on the list is not a finding that the product works. <strong>Some Massachusetts towns ban all septic additives.</strong> Check with your local board of health first. {a(MA_L, 'Mass.gov list')}",
+ sections=[
+  ("Title 5 and the additive list", f"<p>310 CMR 15.027 prohibits septic system additives unless MassDEP has allowed them. MassDEP keeps the list of allowed products on Mass.gov. Bio One appears under One Biotechnology of Oneco, Florida, an earlier name in the same company family that now sells BioOne under Phibro. {a(MA_R, '310 CMR 15.027')} · {a(MA_L, 'MassDEP list')}</p><p>We describe BioOne in Massachusetts as on the state list, not as endorsed. The list doesn't evaluate performance claims, and a town's rule can still prohibit it.</p>"),
+  ("Town bans and Title 5 inspections", f"<p>Massachusetts boards of health enforce Title 5 locally, and some towns don't allow any additives. Call yours before using BioOne.</p><p>Title 5 also requires a system inspection at or within two years before a property is sold, with the report going to the buyer, and some family transfers are exempt. An additive has no role in that inspection. {a(MA_T, 'Mass.gov, Buying or selling property with a septic system')} · {a(MA_I, '310 CMR 15.301')}</p>"),
+ ],
+ faq_intro="Questions specific to Massachusetts and Title 5. The product page has dosing and first aid.",
+ faq=[
+  ("Is BioOne on the Massachusetts additive list?", f"Yes. MassDEP's list includes “Bio One (septic system additive), One Biotechnology, Oneco, FL.” {a(MA_L, 'Mass.gov')}"),
+  ("Does being on the list mean MassDEP says it works?", "No. The list means it may be used under Title 5. It isn't a performance endorsement, and we don't describe it that way."),
+  ("Can my town still prohibit it?", "Yes. Some Massachusetts towns ban all septic additives. Check with your local board of health before you use it."),
+  ("Which Title 5 section covers additives?", f"310 CMR 15.027, which prohibits additives MassDEP hasn't allowed. {a(MA_R, '310 CMR 15.027')}"),
+  ("Will BioOne help my system pass a Title 5 inspection before a sale?", f"No. The inspection evaluates the system's condition. It's required at or within two years before transfer. {a(MA_T, 'Mass.gov')}"),
+  ("Why is the listing under a different company name?", "The list names One Biotechnology of Oneco, Florida. The product is now owned by Phibro. We've suggested the manufacturer confirm the listing covers the current 64 oz formula."),
+  ("Where should I store it in a New England winter?", f"Indoors and above freezing. BioOne says freezing reduces bacteria viability. Keep it capped and away from children and pets. {a(FAQ, 'BioOne FAQ')}"),
+  ("How do I order to Massachusetts?", "Call or text @PHONE, and check your town's rule first. We have no Massachusetts shipping prices or delivery times yet."),
+ ],
+ order="For a Massachusetts address, first confirm your town allows additives, then call or text <a href=\"tel:@TEL\">@PHONE</a>. We aren't quoting delivery times or shipping costs for Massachusetts.",
+ sources=[(MA_L, "Mass.gov, Septic system additives allowed for use under Title 5"), (MA_R, "310 CMR 15.027 (Cornell LII)"), (MA_T, "Mass.gov, Buying or selling property with a septic system"), (MA_I, "310 CMR 15.301, System inspection (Cornell LII)")],
+),
+dict(slug="michigan", name="Michigan", abbr="MI",
+ title="BioOne and Michigan Septic Systems | Express Septic",
+ desc="Michigan has over 1.3 million septic systems governed largely by local sanitary codes. EGLE says additives are not recommended. Where BioOne fits.",
+ hero="Michigan relies on local sanitary codes for septic systems, and EGLE says additives aren't recommended. Here is the Michigan picture.",
+ intro="EGLE, Michigan's environment agency, says Michigan residents rely on more than 1.3 million septic systems. Much of the detail, such as well setbacks beyond the state minimum and rules on water softener discharges, comes from local health department sanitary codes. EGLE's position on additives is that they are not recommended.",
+ status=f"<strong>Michigan status:</strong> we found no Michigan rule against selling a bacterial additive, in a search that was not a legal review. EGLE says additives containing bacteria or chemicals are not recommended and not necessary. Your local health department's sanitary code is what applies to your property. {a(MI_F, 'EGLE FAQ')}",
+ sections=[
+  ("What EGLE says about additives and pumping", f"<p>EGLE writes that additives with bacteria or chemicals are commonly marketed but not recommended, because they may be harmful and aren't necessary: the microorganisms a tank needs already arrive through normal use. It recommends pumping when the tank is more than a third full of scum and sludge, and says a conventional system typically lasts about 25 to 40 years. {a(MI_F, 'EGLE FAQ')}</p>"),
+  ("Local codes and floods", f"<p>EGLE notes that the state Well Construction Code sets a 50-foot minimum between a private well and a septic system, while some local sanitary codes require more, and that most local codes prohibit connecting water softener backwash to a septic system. {a(MI_F, 'EGLE')}</p><p>After a flood, EGLE says not to pump a tank until surface and groundwater recede, because concrete tanks can float and plastic tanks can collapse. An additive has no place in flood recovery. {a(MI_P, 'EGLE onsite wastewater management')}</p>"),
+ ],
+ faq_intro="Michigan-specific questions. For product doses and safety, see the BioOne product page.",
+ faq=[
+  ("How many septic systems does Michigan have?", f"More than 1.3 million, according to EGLE. {a(MI_F, 'EGLE')}"),
+  ("What does EGLE say about septic additives?", f"That they're not recommended, may be harmful, and aren't necessary. {a(MI_F, 'EGLE FAQ')}"),
+  ("Is BioOne legal in Michigan?", "We found no Michigan rule against it, though we didn't review every local code. Ask your local health department."),
+  ("When should a Michigan tank be pumped?", f"EGLE recommends pumping when it's over a third full of scum and sludge. {a(MI_F, 'EGLE')}"),
+  ("My Michigan basement flooded. Should I pump the tank now?", f"Not until surface and groundwater recede. EGLE warns that pumping during high groundwater can float concrete tanks or crush plastic ones. {a(MI_F, 'EGLE')}"),
+  ("Can I keep the jug in a cabin up north over winter?", f"Only if it stays above freezing. BioOne says freezing hurts the bacteria. {a(FAQ, 'BioOne FAQ')}"),
+  ("What first aid applies?", f"If swallowed, rinse the mouth, don't induce vomiting, and call {POISON}. Rinse eyes for 15 minutes. Keep it from children and pets. {a(SDS, 'SDS')}"),
+  ("How do I order to Michigan?", "Call or text @PHONE. We are not quoting Michigan delivery times or shipping costs."),
+ ],
+ order="Call or text <a href=\"tel:@TEL\">@PHONE</a> to ask about ordering to Michigan. Michigan shipping prices and delivery dates aren't set.",
+ sources=[(MI_F, "Michigan EGLE, FAQ: Septic systems"), (MI_P, "Michigan EGLE, Onsite wastewater management")],
+),
+dict(slug="minnesota", name="Minnesota", abbr="MN",
+ title="BioOne and Minnesota Septic Systems (SSTS) | Express Septic",
+ desc="Minnesota rules bar additives with hazardous materials and say additives may not be used to reduce pumping. What that means for BioOne in Minnesota.",
+ hero="Minnesota's SSTS rules address additives directly: they can't contain hazardous materials, and they can't stand in for maintenance.",
+ intro="Minnesota calls septic systems subsurface sewage treatment systems (SSTS). The Minnesota Pollution Control Agency (MPCA) writes the rules, and counties enforce them through local ordinances. One rule, Minn. R. 7080.2450, addresses additives directly.",
+ status=f"<strong>Minnesota status:</strong> Minn. R. 7080.2450 prohibits additives that contain hazardous materials and says additives may not be used to reduce the frequency of pumping or maintenance. BioOne's safety data sheet says it is not hazardous under OSHA, so it can be used, but not as a substitute for pumping. {a(MN_R, 'Minn. R. 7080.2450')} · {a(SDS, 'SDS')}",
+ sections=[
+  ("What 7080.2450 requires", f"<p>The rule makes the owner responsible for maintenance, requires an assessment of the tank at least every three years, including measuring sludge and scum, and requires solids removal when they reach set limits. It also bars additives with hazardous materials and bars using any additive to cut back on pumping or maintenance. {a(MN_R, 'Minn. R. 7080.2450')}</p><p>So in Minnesota, BioOne is not a substitute for pumping. Keep the three-year assessments and pump when the rule's limits are reached.</p>"),
+  ("Counties and licensed businesses", f"<p>MPCA says SSTS maintenance work is done by state-licensed businesses, and counties enforce the state rules, sometimes with stricter local requirements. {a(MN_P, 'MPCA, SSTS service and maintenance')}</p>"),
+ ],
+ faq_intro="Minnesota questions. The product page covers ingredients and dosing.",
+ faq=[
+  ("Can BioOne reduce how often I pump in Minnesota?", f"No, and Minnesota's rule says additives may not be used that way. {a(MN_R, '7080.2450')}"),
+  ("Is BioOne allowed under Minnesota's rule?", f"The rule bars additives with hazardous materials. BioOne's SDS says it's not hazardous under OSHA, so the rule doesn't bar it. {a(SDS, 'SDS')}"),
+  ("How often must a Minnesota tank be checked?", f"At least every three years, with sludge and scum measured. {a(MN_R, '7080.2450')}"),
+  ("Who maintains SSTS in Minnesota?", f"State-licensed maintenance businesses, with counties enforcing the rules. {a(MN_P, 'MPCA')}"),
+  ("Could my county be stricter?", "Yes. Counties enforce through ordinances that can add requirements. Check yours."),
+  ("How do I keep it from freezing in a Minnesota winter?", f"Store it in a heated room, never a garage or porch. BioOne says freezing reduces bacteria viability. {a(FAQ, 'BioOne FAQ')}"),
+  ("What if a child swallows some?", f"Rinse the mouth, don't induce vomiting, and call Poison Control at {POISON}. {a(SDS, 'SDS')}"),
+  ("How do I order to Minnesota?", "Call or text @PHONE. We haven't set Minnesota shipping costs or delivery times."),
+ ],
+ order="For a Minnesota order, call or text <a href=\"tel:@TEL\">@PHONE</a>. We aren't quoting shipping charges or delivery dates for Minnesota.",
+ sources=[(MN_R, "Minn. R. 7080.2450, Maintenance"), (MN_P, "MPCA, SSTS service and maintenance")],
+),
+dict(slug="mississippi", name="Mississippi", abbr="MS",
+ title="BioOne and Mississippi Septic Systems | Express Septic",
+ desc="Mississippi's onsite rules recommend pumping every three to five years and set a one-third solids trigger. Flood guidance from MSU Extension.",
+ hero="Mississippi's Department of Health sets a one-third solids trigger for pumping. Here is that rule, and MSU Extension's advice for flooded systems.",
+ intro="The Mississippi State Department of Health (MSDH) runs the state's onsite wastewater program. Its regulations give a pumping range and a simple way to know when a tank is due. Mississippi State University Extension adds guidance for systems hit by flooding.",
+ status="<strong>Mississippi status:</strong> our search found no Mississippi rule against selling a bacterial septic additive. We have not reviewed every MSDH regulation. Ask your county health department before using an additive.",
+ sections=[
+  ("MSDH's maintenance rule", f"<p>MSDH's onsite regulations recommend pumping a septic tank every three to five years based on wastewater flow, and pumping when settleable solids reach one-third of the tank's liquid depth, which a pumper can check by “sticking” the tank. {a(MS_R, '15 Miss. Code R. 18-77-5.1.8')}</p>"),
+  ("After a flood", f"<p>MSU Extension's guidance on flooded private sewage systems explains why a system may not work while the soil is saturated and what to do once water recedes. Don't pump or add products to a flooded system until the ground has drained. {a(MS_F, 'MSU Extension, Flooded Private Sewage Systems')}</p>"),
+ ],
+ faq_intro="Mississippi-specific answers. See the BioOne product page for doses and first aid.",
+ faq=[
+  ("How do I know my Mississippi tank needs pumping?", f"When settleable solids reach a third of the liquid depth. MSDH recommends every three to five years based on flow. {a(MS_R, 'MSDH rule')}"),
+  ("What does “sticking” a tank mean?", f"Measuring the solids depth with a stick or probe, which MSDH's rule mentions as the way to check. {a(MS_R, 'MSDH')}"),
+  ("Is BioOne legal in Mississippi?", "We found no Mississippi rule against it, though our search wasn't a full legal review."),
+  ("Should I add BioOne after my Mississippi yard floods?", f"Not while it's flooded. Let the soil drain first. MSU Extension's flood guidance explains why. {a(MS_F, 'MSU Extension')}"),
+  ("Does BioOne replace the pump-out?", f"No. Its label dose comes right after pumping. {a(LABEL, 'Label')}"),
+  ("Can I use it in a Mississippi aerobic unit?", "Only if the unit's manufacturer allows it."),
+  ("Where should I store it in a Mississippi summer?", f"Cool, dry, and out of the sun. BioOne says its bacteria survive up to 105°F. Keep it from children and pets; if swallowed, call {POISON}. {a(FAQ, 'BioOne FAQ')}"),
+  ("How do I order to Mississippi?", "Call or text @PHONE. Shipping prices and delivery times for Mississippi aren't set."),
+ ],
+ order="Call or text <a href=\"tel:@TEL\">@PHONE</a> to ask about a Mississippi order. We have not set delivery times or shipping charges there.",
+ sources=[(MS_R, "15 Miss. Code R. 18-77-5.1.8, Maintenance (Cornell LII)"), (MS_F, "Mississippi State University Extension, Disaster Relief: Flooded Private Sewage Systems")],
+),
+dict(slug="missouri", name="Missouri", abbr="MO",
+ title="BioOne and Missouri Septic Systems | Express Septic",
+ desc="Missouri DHSS's owner's manual says to inspect tanks every two years and advises against additives. Where BioOne fits in Missouri.",
+ hero="Missouri's health department publishes an owner's manual for onsite systems. Here is what it says about inspections and additives.",
+ intro="The Missouri Department of Health and Senior Services (DHSS) oversees onsite wastewater systems and publishes an owner's manual for them. The manual sets out inspection intervals and a clear position on additives, and University of Missouri Extension has written about the additive debate.",
+ status="<strong>Missouri status:</strong> we found no Missouri rule against selling a bacterial septic additive. That's from a search, not a legal review. DHSS's owner's manual advises against additives. Ask your county health agency before using one.",
+ sections=[
+  ("Inspections and pumping in the DHSS manual", f"<p>DHSS's manual says to inspect a standard septic tank at least every two years, or every year if it has an effluent screen. Pump when sludge is within 12 inches of the outlet tee or scum is within 3 inches, and expect a 1,000-gallon tank for a three-bedroom home to need pumping every two to five years, or about twice as often with a garbage disposal. {a(MO_M, 'DHSS owner’s manual, chapter 1')}</p>"),
+  ("Additives in Missouri", f"<p>The same chapter advises against septic additives. University of Missouri Extension's “Septic tank additives debated” summarizes the arguments on both sides. {a(MO_M, 'DHSS')} · {a(MO_X, 'MU Extension (PDF)')}</p>"),
+ ],
+ faq_intro="Questions for Missouri owners. The product page covers dosing and safety.",
+ faq=[
+  ("How often does Missouri DHSS say to inspect a tank?", f"At least every two years, or yearly with an effluent screen. {a(MO_M, 'DHSS manual')}"),
+  ("When is a Missouri tank due for pumping?", f"When sludge is within 12 inches of the outlet tee or scum within 3 inches. {a(MO_M, 'DHSS')}"),
+  ("Does DHSS recommend additives?", f"No. Its owner's manual advises against them. {a(MO_M, 'DHSS')}"),
+  ("Is BioOne allowed in Missouri?", "We found no Missouri rule against it, in a search that wasn't a full legal review."),
+  ("Is there Missouri research on additives?", f"MU Extension's “Septic tank additives debated” covers both sides. {a(MO_X, 'MU Extension')}"),
+  ("Can I use it in a Missouri aerobic unit?", "Only if the unit's manufacturer allows it."),
+  ("How should I store it?", f"Capped, upright, cool, never frozen, and away from children and pets. If swallowed, rinse the mouth, don't induce vomiting, and call {POISON}. {a(LABEL, 'Label')}"),
+  ("How do I order to Missouri?", "Call or text @PHONE. We are not quoting Missouri shipping costs or delivery times."),
+ ],
+ order="Missouri orders: call or text <a href=\"tel:@TEL\">@PHONE</a>. We haven't set shipping charges or delivery dates for Missouri.",
+ sources=[(MO_M, "Missouri DHSS, Onsite Wastewater Treatment System Owner's Manual, chapter 1"), (MO_X, "University of Missouri Extension, Septic tank additives debated (PDF)")],
+),
+dict(slug="montana", name="Montana", abbr="MT",
+ title="BioOne and Montana Septic Systems | Express Septic",
+ desc="Montana DEQ's homeowner guide says to inspect yearly, pump every three to five years, and skip additives. Where BioOne fits in Montana.",
+ hero="Montana DEQ's homeowner guide covers inspections, pumping, and additives. Here is what it recommends.",
+ intro="The Montana Department of Environmental Quality (DEQ) sets standards for subsurface wastewater treatment systems in Circular DEQ-4, and local health departments handle permits. DEQ's homeowner guide does not recommend additives.",
+ status="<strong>Montana status:</strong> our search found no Montana rule against selling a bacterial septic additive, but we haven't reviewed all Montana rules. DEQ's homeowner guide advises against additives. Check with your county sanitarian before using one.",
+ sections=[
+  ("DEQ's homeowner guide", f"<p>Montana DEQ's homeowner guide recommends inspecting a septic system at least yearly and pumping as needed, generally every three to five years. It says normal wastewater supplies the bacteria a tank needs and advises against additives. {a(MT_G, 'Montana DEQ homeowner guide (PDF)')}</p><p>Systems with pumps, controls, alarms, or filters should be maintained to the manufacturer's instructions, as DEQ-4 describes. {a(MT_4, 'Circular DEQ-4 (PDF)')}</p>"),
+  ("Cold-weather storage", f"<p>BioOne must not freeze. In a Montana winter, keep the jug in a heated space. {a(FAQ, 'BioOne FAQ')}</p>"),
+ ],
+ faq_intro="Montana-specific questions. For product details, see the BioOne product page.",
+ faq=[
+  ("Does Montana DEQ recommend septic additives?", f"No. Its homeowner guide says they're not needed because wastewater already supplies bacteria. {a(MT_G, 'DEQ guide')}"),
+  ("Is BioOne legal to use in Montana?", "We didn't find a rule against it, but our search wasn't a full legal review. Your county sanitarian can confirm."),
+  ("How often should a Montana system be inspected and pumped?", f"Inspected at least yearly and pumped as needed, generally every three to five years. {a(MT_G, 'DEQ')}"),
+  ("What standards govern Montana systems?", f"Circular DEQ-4, Montana's standards for subsurface wastewater treatment systems. {a(MT_4, 'DEQ-4')}"),
+  ("My Montana system has an alarm and pump. Can I add BioOne?", "If it's an aerobic or other advanced unit, only if the maker allows it. Follow the manufacturer's instructions."),
+  ("Can I leave the jug in my truck in winter?", f"No. Freezing reduces the bacteria's viability, according to BioOne. {a(FAQ, 'BioOne FAQ')}"),
+  ("What's the first aid if it's swallowed?", f"Rinse the mouth, don't induce vomiting, and call {POISON}. Keep it away from children and pets. {a(SDS, 'SDS')}"),
+  ("How do I order to Montana?", "Call or text @PHONE. We haven't set Montana delivery times or shipping costs."),
+ ],
+ order="Call or text <a href=\"tel:@TEL\">@PHONE</a> about ordering to Montana. Shipping prices and delivery dates aren't set for Montana.",
+ sources=[(MT_G, "Montana DEQ, A Montana Homeowner's Guide to Septic Systems (PDF)"), (MT_4, "Montana DEQ, Circular DEQ-4 (PDF, 2023)")],
+),
+]

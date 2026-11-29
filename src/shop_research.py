@@ -130,7 +130,7 @@ def research_sections():
 <p class="srcs">Sources: {A(LABEL_U, "64 oz label")}; {A(FAQ_U, "BioOne FAQ")}; {A(IFAS_U, "UF/IFAS")}; {A(EPA_FS_U, "EPA fact sheet")}; {A(NORWECO_U, "Norweco Singulair operational guidelines (PDF)")}.</p>
 
 <h2 id="states">State rules on additives</h2>
-<p>Most states don't publish an additive list. A few do, and several advise against additives entirely. This is a summary, not legal advice. Check with your county or state before you use any septic additive.</p>
+<p>Most states don't publish an additive list. A few do, and several advise against additives entirely. This is a summary, not legal advice. Check with your county or state before you use any septic additive. Every state where we offer BioOne has its own page in the <a href="/shop/#states">BioOne by state index</a>.</p>
 <div class="tw"><table class="dose">
   <caption>Where some states stand</caption>
   <thead><tr><th scope="col">State</th><th scope="col">What the agency says</th></tr></thead>
@@ -141,6 +141,8 @@ def research_sections():
     <tr><th scope="row">Georgia</th><td>The rules ban strong acids, bases, and organic solvents in a system. Georgia DPH advises against additives, including biological ones. {A(GA_RULE_U, "Rule 511-3-1")} · {A(GA_U, "DPH advisory")}</td></tr>
     <tr><th scope="row">Michigan</th><td>EGLE: additives with bacteria or chemicals are not recommended or necessary. {A(MI_U, "EGLE")}</td></tr>
     <tr><th scope="row">North Carolina</th><td>NC State Extension: research on bacterial additives hasn't shown that they reduce the need for pumping. {A(NC_U, "NC State Extension")}</td></tr>
+    <tr><th scope="row">Washington</th><td>Additives may be used or sold only if the Department of Health has reviewed their ingredients. “BIO ONE” is on the state list. See the <a href="/shop/bioone/washington/">Washington page</a>.</td></tr>
+    <tr><th scope="row">Connecticut, Delaware, Wisconsin</th><td>We do not offer BioOne in these states. Connecticut requires state registration, Delaware prohibits septic additives, and Wisconsin requires state product approval; we found none for BioOne. We also don't sell into Suffolk County, New York.</td></tr>
     <tr><th scope="row">Pennsylvania</th><td>PA DEP: pump on a regular schedule and keep chemicals out. The tank already has living bacteria. {A(PA_U, "PA DEP")}</td></tr>
   </tbody>
 </table></div>
@@ -199,7 +201,7 @@ def faq_items(PHONE):
     ("Is it allowed in Florida?",
      f"BioOne is listed on Florida DEP's no-objection list for septic products, with a date of August 23, 2001. DEP says a no-objection letter is not an endorsement and does not certify effectiveness. So it's listed, not “approved.” {A(FL_LIST_U, 'DEP list (PDF)')} · <a href=\"/shop/bioone/florida/\">Florida page</a>"),
     ("Can I use it in other states?",
-     f"Rules vary. Massachusetts allows only listed additives, and “Bio One” is on the list, but some towns ban additives entirely. Maine CDC tells homeowners not to use additives. Georgia bans strong chemicals in systems and advises against additives. Michigan, North Carolina, and Pennsylvania discourage relying on them. Check locally. {A(MA_U, 'Mass.gov')} · {A(ME_U, 'Maine CDC')} · {A(GA_U, 'Georgia DPH')}"),
+     f"Rules vary. Massachusetts allows only listed additives, and “Bio One” is on the list, but some towns ban additives entirely. Maine CDC tells homeowners not to use additives. Georgia bans strong chemicals in systems and advises against additives. Michigan, North Carolina, and Pennsylvania discourage relying on them. We don't offer it in Connecticut, Delaware, Wisconsin, or Suffolk County, New York. Each state where we do offer it has its own page. Check locally. {A(MA_U, 'Mass.gov')} · {A(ME_U, 'Maine CDC')} · {A(GA_U, 'Georgia DPH')}"),
     ("Is it hazardous to ship or store in a truck?",
      f"The safety data sheet lists it as “Not regulated” for DOT, IATA (air), IMDG (sea), and TDG transport, and says to keep the container closed and upright. Don't let it freeze, and keep it out of the sun. {A(SB258_U, 'SDS')} · {A(LABEL_U, 'Label')}"),
     ("Who makes BioOne?",
@@ -286,7 +288,7 @@ def buyers_section(PHONE, TEL):
           <li>Add it to your next pump-out</li>
           <li>No shipping wait</li>
         </ul>
-        <a class="btn primary" href="{TEL}">Call {PHONE}</a>
+        <a class="btn primary" href="tel:{TEL}">Call {PHONE}</a>
       </div>
       <div class="wb-card">
         <p class="wb-tag">National · Anywhere in the US</p>
@@ -295,7 +297,7 @@ def buyers_section(PHONE, TEL):
           <li>Ships to you</li>
           <li>Dosing help by phone from a working septic company</li>
         </ul>
-        <a class="btn primary" href="{TEL}">Call {PHONE}</a>
+        <a class="btn primary" href="tel:{TEL}">Call {PHONE}</a>
         <p class="wb-alt">or <a href="{sms}">text {PHONE}</a></p>
       </div>
     </div>

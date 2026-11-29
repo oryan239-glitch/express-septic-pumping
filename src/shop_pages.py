@@ -6,6 +6,7 @@ buttons, reviews, ratings, or invented results. Do not mention a plumbing licens
 """
 
 import shop_research as R
+import shop_states as ST
 
 PRODUCT_PATH = "/shop/bioone-drain-septic-maintainer/"
 SHOP_PATH = "/shop/"
@@ -180,7 +181,7 @@ def product_body(PHONE, TEL):
 <h2>Who this page is for</h2>
 <p>This is a national product section on the Express Septic Tank Pumping website. Express is a pumping company based in Estero, Florida. The shop is being built so homeowners can order the 64 oz jug once wholesale supply is in place. Pumping, inspections, and other field work remain local to our Southwest Florida service area.</p>
 <p>BioOne states that the product is sold through wholesale plumbing distributors to plumbers. We have asked the manufacturer about a distributor and about the rules for selling it online. Until that is settled, we are not taking orders.</p>
-<p>If you are in Florida, read the <a href="/shop/bioone/florida/">Florida notes on septic additives, pumping, sandy soils, and a high water table</a>. That page is a sample of the state-specific guidance we plan to add if this shop goes forward.</p>
+<p>Rules and agency advice differ by state. Read the page for your state in the <a href="/shop/#states">BioOne by state index</a>, which also lists where we do not offer BioOne: Connecticut, Delaware, Wisconsin, and Suffolk County, New York.</p>
 {_notify(PHONE, TEL)}
 {_sources_product()}
 '''
@@ -214,7 +215,7 @@ def florida_body(PHONE, TEL):
 <p>A maintainer added to the tank does not make it safe to pump during a flood, and it does not restore a waterlogged drain field.</p>
 {R.state_faq_html(R.florida_faq(PHONE), "Florida")}
 <h2>Shipping to Florida</h2>
-<p>Call or text <a href="{TEL}">{PHONE}</a> to order. Express is based in Estero. We are not quoting delivery times, shipping charges, or a ship-from location for Florida addresses yet.</p>
+<p>Call or text <a href="tel:{TEL}">{PHONE}</a> to order. Express is based in Estero. We are not quoting delivery times, shipping charges, or a ship-from location for Florida addresses yet.</p>
 {_notify(PHONE, TEL)}
 <h2 id="sources">Sources</h2>
 <ul class="srcs">
@@ -290,18 +291,17 @@ def build(page, crumbs_html, crumbs_ld, faq_ld, BASE, PHONE, TEL):
                PHONE, TEL, True),
   )
 
-  # /shop/ is the same product page for this preview, canonicalized to the product URL.
+  # /shop/ = states index + the product content. Self-canonical now that it differs.
   page(
     SHOP_PATH,
     "Shop BioOne Drain and Septic Maintainer | Express Septic",
     PRODUCT_DESC,
     PRODUCT_NAME,
-    '<div class="wrap prose shop-prose">'+product_html+'</div>',
+    '<div class="wrap prose shop-prose">'+ST.index_html()+product_html+'</div>',
     extra=shop_extra,
     hero=_hero(crumbs_html(trail_s), "Shop · 64 oz jug", PRODUCT_NAME,
                "A live-bacteria maintainer for drains, septic tanks, grease traps, and drain fields. It is not a drain opener, and it does not replace pumping.",
                PHONE, TEL, True),
-    canonical=BASE+PRODUCT_PATH,
   )
 
   page(
@@ -313,5 +313,15 @@ def build(page, crumbs_html, crumbs_ld, faq_ld, BASE, PHONE, TEL):
     extra=fl_extra,
     hero=_hero(crumbs_html(trail_fl), "Shop · Florida", "BioOne for Florida septic systems",
                "Florida reviews septic additives before they may be sold or used in an onsite system. Here is where BioOne stands, and what DEP and UF/IFAS say about pumping, sandy soils, and a high water table.",
-               PHONE, TEL, False),
+               PHONE, TEL, True),
   )
+
+  for i, st in enumerate(ST.all_states()):
+    p = ST.path(st)
+    trail = [("Home", "/"), ("Shop", SHOP_PATH), ("BioOne 64 oz", PRODUCT_PATH), (st["name"], p)]
+    page(
+      p, st["title"], st["desc"], "BioOne for " + st["name"] + " septic systems",
+      '<div class="wrap prose shop-prose">' + ST.body(st, PHONE, TEL, _notify(PHONE, TEL), i) + '</div>',
+      extra=[faq_ld(ST.faq_pairs(st, PHONE, TEL)), crumbs_ld([(n, BASE+u) for n, u in trail])],
+      hero=_hero(crumbs_html(trail), "Shop · " + st["name"], "BioOne in " + st["name"], st["hero"], PHONE, TEL, True),
+    )
