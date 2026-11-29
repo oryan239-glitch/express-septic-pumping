@@ -50,6 +50,7 @@ def fill_prices(s):
   if left: raise SystemExit("unfilled price tokens: "+",".join(sorted(set(left))))
   return s
 import sys as _sys; _sys.path.insert(0, "src"); import sms_legal as SL
+import bioone_note as BN
 BR = SL.Brand("Express Septic Tank Pumping", "(239) 451-3261", "+12394513261", "expressseptictankpumping@gmail.com",
   "23357 Olde Meadowbrook Circle", "Estero", "FL", "34134", "https://expresssepticpumping.com",
   service="septic tank pumping, grease trap pumping, and related local services",
@@ -376,6 +377,8 @@ def page(path,title,desc,h1,body,extra=None,hero=None,lead="",trail=None,canonic
     mbar_book_href="/contact/#book"
   H1A=' data-sth-field="headline"' if path=="/" else ""
   if JOB_LINKS.get(path) and "/completed-jobs/#" not in body: body=body+JOB_LINKS[path]
+  _bn=BN.html(path, CITIES_ALL)
+  if _bn: body=body+(_bn if not hero else sec(_bn))
   if not hero: body=f'<div class="wrap prose">{body}</div>'
   crumb=(crumbs_html(trail, crumb_aria) if trail else "")
   canon=canonical or (BASE+path)

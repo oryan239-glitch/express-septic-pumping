@@ -362,3 +362,7 @@ p{margin:0 0 1em}
 .state-index{list-style:none;padding:0;margin:1rem 0 1.25rem;columns:2;column-gap:1.5rem}
 .state-index li{break-inside:avoid;padding:.3rem 0;border-bottom:1px solid rgba(0,0,0,.08)}
 @media (min-width:720px){.state-index{columns:4}}
+/* BioOne mention on service pages */
+.bioone-note{margin:2rem 0 1rem;padding:1rem 1.25rem;border-left:4px solid #2f7d32;background:rgba(47,125,50,.06);border-radius:6px}
+.bioone-note .eyebrow{margin:0 0 .35rem}
+.bioone-note p:last-child{margin-bottom:0}

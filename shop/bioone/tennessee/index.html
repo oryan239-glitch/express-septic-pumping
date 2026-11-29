@@ -15,12 +15,13 @@
 <link rel="stylesheet" href="../../../assets/shop-buy-box.css"><script src="../../../assets/shop-buy-box.js" defer></script>
 <div class="shop-buy">
   
-  <form data-shop-buy data-unit-cents="6999" data-ship-cents="2000" data-blocked-states="CT,DE,WI" action="/api/shop/checkout" method="post">
+  <form data-shop-buy data-unit-cents="6999" data-ship-cents="2000" data-ship-additional-cents="500" data-blocked-states="CT,DE,WI" action="/api/shop/checkout" method="post">
     <div class="price-row">
       <p class="price">$69.99</p>
       <p class="each">each, 64 oz jug</p>
     </div>
-    <p class="ship">+ $20.00 shipping &amp; handling <span>(flat per order)</span></p>
+    <p class="ship-rule">$20 shipping &amp; handling, +$5 each additional jug</p>
+    <p class="ship">Shipping &amp; handling: <span data-ship-total>$20.00</span></p>
     <div class="row">
       <label class="qty">Quantity
         <span class="qty-ctrl">
@@ -43,7 +44,7 @@
       <button class="btn primary" type="submit" name="mode" value="payment">Buy now</button>
       <button class="btn dark" type="submit" name="mode" value="subscription">Subscribe yearly</button>
     </div>
-    <p class="sub-note">Subscribe yearly to get a new jug once a year. Each year is $69.99 per jug plus $20.00 shipping &amp; handling, until you cancel. Cancel anytime by calling <a href="tel:+12394513261">(239) 451-3261</a>.</p>
+    <p class="sub-note">Subscribe yearly to get a new jug once a year. Each year is $69.99 per jug plus shipping &amp; handling ($20 for the first jug, +$5 each additional), until you cancel. Cancel anytime by calling <a href="tel:+12394513261">(239) 451-3261</a>.</p>
     <p class="limits-note">We cannot ship to Connecticut, Delaware, or Wisconsin. We cannot sell or ship BioOne to Suffolk County, New York. Shipping is inside the United States only.</p>
     <p class="call-alt">Or call or text <a href="tel:+12394513261">(239) 451-3261</a>. In Southwest Florida, you can add a jug to your next pump-out.</p>
   </form>
@@ -60,12 +61,13 @@
 
 <div class="shop-buy shop-buy-section">
   <p class="eyebrow" id="order">Order</p><h2>Order BioOne Drain & Septic System Maintainer, 64 oz</h2>
-  <form data-shop-buy data-unit-cents="6999" data-ship-cents="2000" data-blocked-states="CT,DE,WI" action="/api/shop/checkout" method="post">
+  <form data-shop-buy data-unit-cents="6999" data-ship-cents="2000" data-ship-additional-cents="500" data-blocked-states="CT,DE,WI" action="/api/shop/checkout" method="post">
     <div class="price-row">
       <p class="price">$69.99</p>
       <p class="each">each, 64 oz jug</p>
     </div>
-    <p class="ship">+ $20.00 shipping &amp; handling <span>(flat per order)</span></p>
+    <p class="ship-rule">$20 shipping &amp; handling, +$5 each additional jug</p>
+    <p class="ship">Shipping &amp; handling: <span data-ship-total>$20.00</span></p>
     <div class="row">
       <label class="qty">Quantity
         <span class="qty-ctrl">
@@ -88,7 +90,7 @@
       <button class="btn primary" type="submit" name="mode" value="payment">Buy now</button>
       <button class="btn dark" type="submit" name="mode" value="subscription">Subscribe yearly</button>
     </div>
-    <p class="sub-note">Subscribe yearly to get a new jug once a year. Each year is $69.99 per jug plus $20.00 shipping &amp; handling, until you cancel. Cancel anytime by calling <a href="tel:+12394513261">(239) 451-3261</a>.</p>
+    <p class="sub-note">Subscribe yearly to get a new jug once a year. Each year is $69.99 per jug plus shipping &amp; handling ($20 for the first jug, +$5 each additional), until you cancel. Cancel anytime by calling <a href="tel:+12394513261">(239) 451-3261</a>.</p>
     <p class="limits-note">We cannot ship to Connecticut, Delaware, or Wisconsin. We cannot sell or ship BioOne to Suffolk County, New York. Shipping is inside the United States only.</p>
     <p class="call-alt">Or call or text <a href="tel:+12394513261">(239) 451-3261</a>. In Southwest Florida, you can add a jug to your next pump-out.</p>
   </form>
