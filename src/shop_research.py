@@ -253,7 +253,7 @@ def faq_items(PHONE):
 def faq_html(items):
   rows = "".join(f'<details><summary>{q}</summary><div><p>{a}</p></div></details>' for q, a in items)
   return (f'<h2 id="questions">Questions and answers</h2>'
-          f'<p>These are {len(items)} questions buyers commonly ask. Each answer comes from the label, the SDS, the manufacturer\'s FAQ, or an agency source, linked at the end of the answer.</p>'
+          f'<p>These are {len(items)} questions buyers commonly ask. Answers are based on the label, the SDS, the manufacturer\'s FAQ, agency guidance, and, where noted, retailer reviews. Sources are linked at the end of each answer.</p>'
           f'<div class="faq shop-faq">{rows}</div>')
 
 def extra_sources():
