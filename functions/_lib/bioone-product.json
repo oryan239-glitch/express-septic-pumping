@@ -4,6 +4,7 @@
   "size": "64 oz",
   "unitPriceCents": 6999,
   "shippingCents": 2000,
+  "shippingAdditionalCents": 500,
   "currency": "usd",
   "minQty": 1,
   "maxQty": 12,

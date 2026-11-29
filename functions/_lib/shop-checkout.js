@@ -25,6 +25,15 @@ export function parseQty(raw) {
   return Math.min(product.maxQty, Math.max(product.minQty, n));
 }
 
+
+export function shippingCentsForQty(quantity) {
+  const qty = parseQty(quantity);
+  const first = Number(product.shippingCents) || 0;
+  const extra = Number(product.shippingAdditionalCents) || 0;
+  if (qty <= 0) return 0;
+  return first + Math.max(0, qty - 1) * extra;
+}
+
 export function normalizeState(raw) {
   return String(raw || "").trim().toUpperCase();
 }
@@ -104,7 +113,7 @@ export function originFrom(request) {
 export function sessionParams({ mode, quantity, state, origin, source, notSuffolk }) {
   const qty = parseQty(quantity);
   const unit = product.unitPriceCents;
-  const ship = product.shippingCents;
+  const ship = shippingCentsForQty(qty);
   const name = `${product.name}, ${product.size}`;
   const image = `${origin}/assets/img/shop/bioone-64oz.png`;
   const success = `${origin}/shop/order/success/?session_id={CHECKOUT_SESSION_ID}`;
@@ -113,6 +122,7 @@ export function sessionParams({ mode, quantity, state, origin, source, notSuffol
     sku: product.sku,
     mode,
     quantity: String(qty),
+    shipping_cents: String(ship),
     ship_state: normalizeState(state),
     source: String(source || "").slice(0, 200),
     not_suffolk: notSuffolk ? "yes" : "no",
@@ -131,7 +141,11 @@ export function sessionParams({ mode, quantity, state, origin, source, notSuffol
     price_data: {
       currency: product.currency,
       unit_amount: ship,
-      product_data: { name: "Shipping & handling" },
+      product_data: {
+        name: "Shipping & handling",
+        description: "$20 shipping & handling, +$5 each additional jug",
+        metadata: { first_cents: String(product.shippingCents), additional_cents: String(product.shippingAdditionalCents || 0), qty: String(qty) },
+      },
     },
   };
   if (mode === "subscription") {

@@ -7,14 +7,14 @@ This documents the shop buy box and Stripe Checkout work on the `shop` branch. N
 All prices live in `functions/_lib/bioone-product.json`:
 
 - Unit price: `unitPriceCents` = 6999 ($69.99 per 64 oz jug)
-- Shipping & handling: `shippingCents` = 2000 ($20 flat per order, not per jug)
-- Yearly subscription: the same unit price and the same $20 S&H, billed once a year until canceled
+- Shipping & handling: `shippingCents` = 2000 ($20 for the first jug) plus `shippingAdditionalCents` = 500 ($5 for each additional jug). Quantity 1 = $20, 2 = $25, 3 = $30, and so on.
+- Yearly subscription: the same unit price and the same tiered S&H for the subscribed quantity, billed once a year until canceled
 
 Change those two cent values to change every page, the Checkout session, and the order-email amounts. Do not hard-code $69.99 elsewhere.
 
 ## What was built
 
-- Buy box (product photo stays in the hero): $69.99, “+ $20 shipping & handling”, quantity, ship-to state, **Buy now**, **Subscribe yearly**. Shown on `/shop/`, `/shop/bioone-drain-septic-maintainer/`, `/shop/order/success/`, `/shop/order/cancel/` is confirmation only, and every allowed state page (47 states + DC, plus the existing Florida page).
+- Buy box (product photo stays in the hero): $69.99, “$20 shipping & handling, +$5 each additional jug”, a live shipping total as quantity changes, ship-to state, **Buy now**, **Subscribe yearly**. Shown on `/shop/`, `/shop/bioone-drain-septic-maintainer/`, `/shop/order/success/`, `/shop/order/cancel/` is confirmation only, and every allowed state page (47 states + DC, plus the existing Florida page).
 - `POST /api/shop/checkout` — Cloudflare Pages Function that creates a Stripe Checkout Session (payment or yearly subscription). Collects billing address, **shipping address** (US only), and **phone**.
 - `POST /api/shop/webhook` — handles `checkout.session.completed` (new one-time and first yearly payment) and `invoice.paid` with `billing_reason=subscription_cycle` (later yearly renewals). Emails **oryan239@gmail.com** with customer name, shipping address, phone, email, quantity, one-time vs yearly (or yearly renewal), amount paid, and Stripe session / payment / invoice / subscription ids.
 - Success and cancel pages at `/shop/order/success/` and `/shop/order/cancel/`.
@@ -70,5 +70,5 @@ Stripe `shipping_address_collection.allowed_countries` can only limit **countrie
 - **Refund / return policy text** to show at checkout or on the success page.
 - **Fulfillment:** the webhook email is the notification. No packing-slip flow, inventory count, or ServiceM8 job is created yet.
 - **Yearly cancellation:** customers are told to call (239) 451-3261. A Stripe Customer Portal can be added later.
-- **Price changes:** edit `unitPriceCents` / `shippingCents` in the JSON config. Existing yearly subscribers keep the Stripe price they started with unless those subscriptions are updated.
-- **Shipping per extra jug:** S&H is flat $20 per order (and per yearly renewal), not per jug. Confirm that is intended if someone orders more than one.
+- **Price changes:** edit `unitPriceCents` / `shippingCents` / `shippingAdditionalCents` in the JSON config. Existing yearly subscribers keep the Stripe price they started with unless those subscriptions are updated.
+- **Shipping:** $20 for the first jug, +$5 for each additional jug, on one-time orders and on each yearly renewal for the subscribed quantity.

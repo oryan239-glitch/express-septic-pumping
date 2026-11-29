@@ -7,6 +7,7 @@ CFG = json.loads(CONFIG_PATH.read_text())
 
 UNIT_CENTS = CFG["unitPriceCents"]
 SHIP_CENTS = CFG["shippingCents"]
+SHIP_ADDITIONAL_CENTS = CFG.get("shippingAdditionalCents", 0)
 MIN_QTY = CFG["minQty"]
 MAX_QTY = CFG["maxQty"]
 BLOCKED = CFG["blockedStates"]
@@ -23,6 +24,14 @@ def money(cents):
 
 PRICE = money(UNIT_CENTS)
 SHIP = money(SHIP_CENTS)
+SHIP_EXTRA = money(SHIP_ADDITIONAL_CENTS)
+SHIP_RULE = "$20 shipping & handling, +$5 each additional jug"
+
+def shipping_cents(qty):
+  q = max(int(qty), 0)
+  if q <= 0:
+    return 0
+  return SHIP_CENTS + max(0, q - 1) * SHIP_ADDITIONAL_CENTS
 
 def _state_options():
   blocked = set(BLOCKED)
@@ -59,12 +68,13 @@ def box(PHONE, TEL, variant="section"):
   return f'''
 <div class="{cls}">
   {heading}
-  <form data-shop-buy data-unit-cents="{UNIT_CENTS}" data-ship-cents="{SHIP_CENTS}" data-blocked-states="{blocked}" action="/api/shop/checkout" method="post">
+  <form data-shop-buy data-unit-cents="{UNIT_CENTS}" data-ship-cents="{SHIP_CENTS}" data-ship-additional-cents="{SHIP_ADDITIONAL_CENTS}" data-blocked-states="{blocked}" action="/api/shop/checkout" method="post">
     <div class="price-row">
       <p class="price">{PRICE}</p>
       <p class="each">each, {SIZE} jug</p>
     </div>
-    <p class="ship">+ {SHIP} shipping &amp; handling <span>(flat per order)</span></p>
+    <p class="ship-rule">$20 shipping &amp; handling, +$5 each additional jug</p>
+    <p class="ship">Shipping &amp; handling: <span data-ship-total>{money(shipping_cents(MIN_QTY))}</span></p>
     <div class="row">
       <label class="qty">Quantity
         <span class="qty-ctrl">
@@ -87,7 +97,7 @@ def box(PHONE, TEL, variant="section"):
       <button class="btn primary" type="submit" name="mode" value="payment">Buy now</button>
       <button class="btn dark" type="submit" name="mode" value="subscription">Subscribe yearly</button>
     </div>
-    <p class="sub-note">Subscribe yearly to get a new jug once a year. Each year is {PRICE} per jug plus {SHIP} shipping &amp; handling, until you cancel. Cancel anytime by calling <a href="tel:{TEL}">{PHONE}</a>.</p>
+    <p class="sub-note">Subscribe yearly to get a new jug once a year. Each year is {PRICE} per jug plus shipping &amp; handling ($20 for the first jug, +$5 each additional), until you cancel. Cancel anytime by calling <a href="tel:{TEL}">{PHONE}</a>.</p>
     <p class="limits-note">{_blocked_sentence()} Shipping is inside the United States only.</p>
     <p class="call-alt">Or call or text <a href="tel:{TEL}">{PHONE}</a>. In Southwest Florida, you can add a jug to your next pump-out.</p>
   </form>
@@ -95,7 +105,7 @@ def box(PHONE, TEL, variant="section"):
 '''
 
 def hero_note():
-  return f'<p class="hnote hnote-buy">{PRICE} per jug, plus {SHIP} shipping &amp; handling.</p>'
+  return f'<p class="hnote hnote-buy">{PRICE} per jug. {SHIP_RULE}.</p>'
 
 def offer_schema(url):
   return {
@@ -108,6 +118,7 @@ def offer_schema(url):
     "shippingDetails": {
       "@type": "OfferShippingDetails",
       "shippingRate": {"@type": "MonetaryAmount", "value": f"{SHIP_CENTS / 100:.2f}", "currency": CURRENCY.upper()},
+      "description": SHIP_RULE,
       "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "US"},
     },
   }
@@ -115,7 +126,7 @@ def offer_schema(url):
 def success_body(PHONE, TEL):
   return f'''
 <p class="lede">Thank you. If the payment went through, you will get a receipt from Stripe, and we will get your shipping details so we can send the jug.</p>
-<p>A yearly subscription renews once a year at {PRICE} per jug plus {SHIP} shipping &amp; handling, until you cancel. To change or cancel a yearly order, call or text <a href="tel:{TEL}">{PHONE}</a>.</p>
+<p>A yearly subscription renews once a year at {PRICE} per jug plus shipping &amp; handling ($20 for the first jug, +$5 each additional), until you cancel. To change or cancel a yearly order, call or text <a href="tel:{TEL}">{PHONE}</a>.</p>
 <p>If you used a test card on this preview, no real charge was made and nothing will ship.</p>
 <p class="cta"><a class="btn primary" href="/shop/">Back to the shop</a> <a class="btn ghost" href="tel:{TEL}">Call {PHONE}</a></p>
 '''
