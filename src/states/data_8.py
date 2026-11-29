@@ -2,6 +2,9 @@ from .common import a, LABEL, FAQ, SDS, EPA_FS, PRODUCT, POISON
 
 VT_A = "https://dec.vermont.gov/sites/dec/files/dwgwp/ro/pdf/itemsavoidonsitesewagesystem.pdf"
 VT_H = "https://www.healthvermont.gov/sites/default/files/document/env-tho-manual-wastewater.pdf"
+VT_G = "https://dec.vermont.gov/sites/dec/files/dwgwp/roed/pdf/Homeowners%20Wastewater%20System%20handout%20(004).pdf"
+VT_W = "https://dec.vermont.gov/water/ww-systems/information-landowners-and-designers/what-onsite-wastewater-system"
+VT_L = "https://dec.vermont.gov/drinking-water-and-groundwater-protection/wastewater-system-and-potable-water-supply-program-3"
 VA_O = "https://www.vdh.virginia.gov/environmental-health/onsite-sewage-system-owner-responsibilities/"
 VA_R = "https://law.lis.virginia.gov/admincode/title9/agency25/chapter830/section130/"
 WA_L = "https://www.doh.wa.gov/sites/default/files/legacy/Documents/Pubs/337-025.pdf"
@@ -16,27 +19,29 @@ WY_R = "https://rules.wyo.gov/AjaxHandler.ashx?RULE_VERSION_ID=13245&handler=Get
 STATES = [
 dict(slug="vermont", name="Vermont", abbr="VT",
  title="BioOne and Vermont Septic Systems | Express Septic",
- desc="Vermont had the highest share of homes on septic in the 1990 census. Vermont DEC lists additives among items to keep out of onsite systems.",
- hero="Vermont relies on septic more than any other state. Here is what Vermont DEC says to keep out of a system.",
- intro="In the 1990 census, 55% of Vermont housing units used a septic tank or cesspool, the highest share of any state. Vermont's Department of Environmental Conservation (DEC) regulates onsite systems, and it publishes a list of items to keep out of them.",
+ desc="Vermont DEC permits onsite wastewater systems, says additives haven't been shown to be effective, and asks owners to clean effluent filters and keep pumps running.",
+ hero="Vermont DEC permits and oversees onsite wastewater systems. Here is its homeowner advice, including what it says about additives.",
+ intro="Vermont's Department of Environmental Conservation (DEC) runs the Wastewater System and Potable Water Supply Program, which permits soil-based wastewater systems with flows under 6,500 gallons per day. Permitting staff work out of five regional offices, and DEC publishes homeowner guidance on running and maintaining a system.",
  status="<strong>Vermont status:</strong> we found no ban on septic additives in Vermont's onsite rules, but Vermont DEC's guidance advises against them. Check with DEC's regional office before using one.",
  sections=[
-  ("DEC's items to avoid", f"<p>Vermont DEC's handout on items to avoid putting in an onsite sewage system includes septic additives, alongside grease, harsh chemicals, and non-degradable items. {a(VT_A, 'Vermont DEC, Items to avoid (PDF)')}</p><p>The Vermont Department of Health's town health officer manual also covers onsite wastewater systems and when local officials get involved. {a(VT_H, 'Vermont Department of Health, THO manual (PDF)')}</p>"),
-  ("Vermont winters", f"<p>BioOne must not freeze. The manufacturer says freezing reduces bacteria viability, so keep the jug in a heated part of the house, not a mudroom or barn. {a(FAQ, 'BioOne FAQ')}</p>"),
+  ("What DEC says about additives", f"<p>Vermont DEC's handout on items to avoid putting in an onsite sewage system includes septic additives, alongside grease, harsh chemicals, and non-degradable items. {a(VT_A, 'Vermont DEC, Items to avoid (PDF)')}</p><p>DEC's Homeowners Guide to Onsite Wastewater Systems (rev. February 2025) puts it plainly: pump the tank regularly, and additives have not been shown to be effective. {a(VT_G, 'Vermont DEC, Homeowners Guide (PDF)')}</p>"),
+  ("Filters, pump tanks, and mounds", f"<p>DEC describes a typical Vermont system as a septic tank plus a leachfield that may sit below grade, at grade, or in a mound. At-grade and mound systems, and fields uphill of the tank, usually have a pump tank. DEC says effluent filters should be checked and cleaned once or twice a year for most households, pump tanks checked for solids and for control-panel and alarm operation, and innovative/alternative (I/A) systems typically need a maintenance contract. {a(VT_W, 'Vermont DEC, What is an onsite wastewater system?')}</p><p>The homeowner guide adds two cautions: don't turn off pumps or other electrical components, since they are necessary parts of the system, and don't dye test a working system, because the water from a dye test can overstress it. {a(VT_G, 'Homeowners Guide')}</p>"),
+  ("Before a Vermont winter", f"<p>Many Vermont mounds and at-grade fields depend on a pump and an alarm, so a breaker switched off for the season can matter. If you close a camp for the winter, ask your septic professional or a licensed designer how to leave the system rather than shutting the power off; DEC's guide warns against turning pumps off. DEC also recommends risers over the tank, which make measuring, pumping, and filter cleaning easier. {a(VT_G, 'Homeowners Guide')}</p>"),
  ],
  faq_intro="Vermont-specific questions. The product page covers dosing and first aid.",
  faq=[
-  ("How common are septic systems in Vermont?", "In 1990, 55% of Vermont housing units used a septic tank or cesspool, the highest share in the country."),
-  ("Does Vermont DEC recommend additives?", f"No. Its list of items to avoid in onsite systems includes additives. {a(VT_A, 'Vermont DEC')}"),
-  ("Is BioOne banned in Vermont?", "We found no ban in Vermont's onsite rules. Check with DEC's regional office for your property."),
+  ("Does Vermont DEC recommend additives?", f"No. Its list of items to avoid in onsite systems includes additives, and its homeowner guide says they haven't been shown to be effective. {a(VT_G, 'Vermont DEC')}"),
+  ("Is BioOne banned in Vermont?", "We found no ban in Vermont's onsite rules. DEC's regional office for your town can tell you more about your permit."),
+  ("How often should a Vermont effluent filter be cleaned?", f"DEC says once or twice a year for most households and filters. {a(VT_W, 'Vermont DEC')}"),
+  ("Should I dye test my Vermont system to see if it's working?", f"DEC's guide says not to: dye-test water can overstress a system that was working. Hire a licensed designer or engineer to inspect it instead. {a(VT_G, 'Homeowners Guide')}"),
   ("Who do I call about a failing Vermont system?", f"Your town health officer or DEC's regional office. The Health Department's THO manual explains the local role. {a(VT_H, 'THO manual')}"),
-  ("Can the jug stay in an unheated barn?", f"No. Freezing reduces the bacteria's viability. Keep it in a heated room. {a(FAQ, 'BioOne FAQ')}"),
-  ("Does BioOne replace pumping?", f"No. Its label begins with a dose right after a pump-out. {a(LABEL, 'Label')}"),
+  ("Can the jug spend the winter in an unheated barn?", f"No. BioOne's FAQ says freezing reduces the bacteria's viability and the product's effectiveness, so a Vermont barn in January is the wrong spot. Keep it in a heated room. {a(FAQ, 'BioOne FAQ')}"),
+  ("Will BioOne mean fewer pump-outs for my Vermont tank?", f"No. DEC tells owners to have sludge and scum pumped out when needed, and BioOne's label starts its schedule with a dose right after a pump-out. {a(VT_G, 'Homeowners Guide')} \u00b7 {a(LABEL, 'Label')}"),
   ("What's the first aid if swallowed?", f"Rinse the mouth, don't induce vomiting, and call {POISON}. Keep it from children and pets. {a(SDS, 'SDS')}"),
   ("How do I order to Vermont?", "Call or text @PHONE. Vermont shipping costs and delivery times aren't set."),
  ],
  order="Call or text <a href=\"tel:@TEL\">@PHONE</a> about ordering to Vermont. We aren't quoting delivery dates or shipping charges there.",
- sources=[(VT_A, "Vermont DEC, Items to avoid in your onsite sewage system (PDF)"), (VT_H, "Vermont Department of Health, Town Health Officer manual: onsite wastewater (PDF)")],
+ sources=[(VT_A, "Vermont DEC, Items to avoid in your onsite sewage system (PDF)"), (VT_G, "Vermont DEC, Homeowners Guide to Onsite Wastewater Systems (PDF, rev. 2-2025)"), (VT_W, "Vermont DEC, What is an onsite wastewater system?"), (VT_L, "Vermont DEC, Information for Landowners"), (VT_H, "Vermont Department of Health, Town Health Officer manual: onsite wastewater (PDF)")],
 ),
 dict(slug="virginia", name="Virginia", abbr="VA",
  title="BioOne and Virginia Septic Systems | Express Septic",
@@ -100,10 +105,10 @@ dict(slug="west-virginia", name="West Virginia", abbr="WV",
  faq=[
   ("What does West Virginia guidance say about additives?", f"That chemical and biological additives are unnecessary. {a(WV_D, 'WV DEP')}"),
   ("Who oversees septic systems in West Virginia?", f"The Office of Environmental Health Services and county health departments. {a(WV_H, 'OEHS')}"),
-  ("Is BioOne legal in West Virginia?", "We found no rule against it, but our search wasn't a full legal review."),
+  ("Is BioOne legal in West Virginia?", f"We found no West Virginia rule against it; our search wasn't a full legal review."),
   ("What warning signs does WV DEP list?", f"Soggy ground, flooding, or odors over the drain field. {a(WV_D, 'WV DEP')}"),
   ("Does BioOne fix a soggy drain field?", "No. Call your county health department or a septic professional."),
-  ("Can I use it in a West Virginia aerobic unit?", "Only if the unit's maker allows it."),
+  ("Can I use it in a West Virginia aerobic unit?", f"Use it only if the aerobic unit's manufacturer says additives are fine."),
   ("What if a child swallows some?", f"Rinse the mouth, don't induce vomiting, and call Poison Control at {POISON}. {a(SDS, 'SDS')}"),
   ("How do I order to West Virginia?", "Call or text @PHONE. West Virginia shipping costs and delivery times aren't set."),
  ],
@@ -127,7 +132,7 @@ dict(slug="wyoming", name="Wyoming", abbr="WY",
   ("How often does Wyoming require pumping?", f"As needed to prevent solids from carrying over into the absorption system. {a(WY_R, 'Section 18')}"),
   ("Who regulates small wastewater systems in Wyoming?", "WDEQ, with some counties running delegated programs."),
   ("Does BioOne replace pumping in Wyoming?", f"No. The rule requires pumping as needed, and BioOne's label starts after a pump-out. {a(LABEL, 'Label')}"),
-  ("Can I keep the jug in a ranch outbuilding over winter?", f"Not if it freezes. BioOne says freezing reduces bacteria viability. {a(FAQ, 'BioOne FAQ')}"),
+  ("Can I keep the jug in a ranch outbuilding over winter?", f"Not if it freezes out there. BioOne reports that freezing cuts its bacteria's viability. {a(FAQ, 'BioOne FAQ')}"),
   ("What's the first aid if swallowed?", f"Rinse the mouth, don't induce vomiting, and call {POISON}. Keep it from children and pets. {a(SDS, 'SDS')}"),
   ("How do I order to Wyoming?", "Call or text @PHONE. Wyoming shipping costs and delivery times aren't set."),
  ],

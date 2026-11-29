@@ -75,6 +75,18 @@ def neighbor_line(abbr, name):
   }[abbr]
   return f"<p>{t} {A(CENSUS_U, 'Census Bureau table')}</p>"
 
+# "a Ohio" -> "an Ohio". Utah keeps "a" (it starts with a "you" sound).
+_VOWEL_STATES = "Alabama|Alaska|Arizona|Arkansas|Idaho|Illinois|Indiana|Iowa|Ohio|Oklahoma|Oregon"
+def fix_articles(t):
+  import re
+  return re.sub(r"\b([Aa]) (?=(?:" + _VOWEL_STATES + r")\b)", lambda m: m.group(1) + "n ", t)
+
+def _fix_state(st):
+  for k in ("title", "desc", "hero", "intro", "status", "faq_intro", "order"):
+    if k in st: st[k] = fix_articles(st[k])
+  st["sections"] = [(fix_articles(h), fix_articles(p)) for h, p in st["sections"]]
+  st["faq"] = [(fix_articles(q), fix_articles(a)) for q, a in st["faq"]]
+
 def all_states():
   out = []
   for m in (data_1, data_2, data_3, data_4, data_5, data_6, data_7, data_8):
@@ -83,6 +95,7 @@ def all_states():
   if not getattr(all_states, "_done", False):
     for i, st in enumerate(out):
       diversify(st, i)
+      _fix_state(st)
     all_states._done = True
   return out
 
@@ -107,7 +120,7 @@ def body(s, PHONE, TEL, notify_html, idx):
   srcs += f'<li>{A(CENSUS_U, "U.S. Census Bureau, Historical Census of Housing Tables: Sewage Disposal, 1990")}</li>'
   srcs += f'<li>{A(R.LABEL_U, "BioOne, 64 oz label (PDF)")}</li><li>{A(R.FAQ_U, "BioOne, Frequently Asked Questions")}</li>'
   parts.append(f'<h2 id="sources">Sources</h2><p>Sources were read on November 29, 2026. This page summarizes them; it is not legal advice.</p><ul class="srcs">{srcs}</ul>')
-  return "\n".join(parts)
+  return fix_articles("\n".join(parts))
 
 def _strip(t):
   import re
