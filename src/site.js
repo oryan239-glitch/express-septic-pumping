@@ -41,8 +41,8 @@ document.querySelectorAll('.route').forEach((svg) => {
 });
 
 // --- GA4 lead events (uses the existing G-ESN48M0VEZ tag; adds no second tag). ---
-// phone_call_click: any tel: link. book_request_click: ServiceM8 request link (off-site; the request itself
-// can't be seen by GA4). email_click: mailto. book_section_click: on-site "Book" buttons that open the booking choices.
+// phone_call_click: any tel: link. book_request_click: on-site request form links (#quote or /contact/#quote).
+// email_click: mailto. book_section_click: on-site "Book" buttons that open the booking choices.
 (function () {
   const where = (a) => { const z = a.closest('.mbar,.top,.hero,.phead,.book,.closer,.foot,.quick,.svc,.need,.feat,.price,.process,.revsec,.areasec,.contact,.owner,.hfaq,.prose,.work,.price-panel,.priceband,.cred,.quotes,.standapart,.edu'); return z ? (z.className.split(' ')[0] || z.tagName.toLowerCase()) : 'body'; };
   document.addEventListener('click', (e) => {
@@ -51,13 +51,13 @@ document.querySelectorAll('.route').forEach((svg) => {
     const h = a.getAttribute('href') || '', p = { link_location: where(a), page_path: location.pathname, site_domain: location.hostname, transport_type: 'beacon' };
     if (h.startsWith('tel:')) gtag('event', 'phone_call_click', p);
     else if (h.startsWith('sms:')) gtag('event', 'sms_click', p);
-    else if (h.includes('book.servicem8.com')) gtag('event', 'book_request_click', p);
+    else if (h.includes('#quote') || h.includes('/contact/#quote')) gtag('event', 'book_request_click', p);
     else if (h.startsWith('mailto:')) gtag('event', 'email_click', p);
     else if (/#book$/.test(h)) gtag('event', 'book_section_click', p);
   }, { capture: true });
 })();
 
-// --- Sticky call bar: hidden while the page's own call button is on screen; never sits over a form or the booking frame. ---
+// --- Sticky call bar: hidden while the page's own call button is on screen; never sits over a form or the booking section. ---
 (function () {
   const bar = document.querySelector('.mbar'); if (!bar || !('IntersectionObserver' in window)) return;
   const anchor = document.querySelector('[data-hero-cta]') || document.querySelector('.phead .cta');

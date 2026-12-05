@@ -15,7 +15,7 @@ class Brand:
                service="septic tank pumping and related local services",
                appt="septic pumping", svc_info="property details, septic system details",
                form_where="the quote/request form", form_tech=None, hosting="Cloudflare Pages",
-               book_reply="to request service", is_llc=False, emerg="Septic backing up right now?", quote_paths=("/", "/contact/")):
+               book_reply="to request service", is_llc=False, emerg="Septic backing up right now?", quote_paths=("/", "/contact/"), lead_api=False):
     self.__dict__.update(locals()); del self.__dict__["self"]
     self.base = base.rstrip("/")
     self.aka = "" if is_llc else f" (also operating as {name})"
@@ -54,24 +54,103 @@ def consent_box(b):
           '<input type="checkbox" id="sms-consent-checkbox" name="sms_consent" value="yes">'
           f'<span>{consent_text(b)}</span></label></div>')
 
-def quote_form_html(b, services):
-  return "<style>" + FORM_CSS + "</style>" + _quote_form_html(b, services)
-def _quote_form_html(b, services):
+def quote_form_html(b, services, extra=None, heading=None, intro=None, subject="Quote request", svc_label=None):
+  return "<style>" + FORM_CSS + "</style>" + _quote_form_html(b, services, extra, heading, intro, subject, svc_label)
+def _extra_html(extra):
+  out = []
+  for x in extra or []:
+    req = " required" if x.get("required") else ""
+    opt = "" if x.get("required") else ' <span class="opt">(optional)</span>'
+    lab = f'<label for="qf-{x["name"]}">{x["label"]}{opt}</label>'
+    hint = f'<p class="qf-hint" id="qf-{x["name"]}-hint">{x["hint"]}</p>' if x.get("hint") else ""
+    desc = f' aria-describedby="qf-{x["name"]}-hint"' if x.get("hint") else ""
+    t = x.get("type", "text")
+    if t == "select":
+      ctl = f'<select id="qf-{x["name"]}" name="{x["name"]}"{req}{desc}>' + "".join(f"<option>{_e(o)}</option>" for o in x["options"]) + "</select>"
+    elif t == "textarea":
+      ctl = f'<textarea id="qf-{x["name"]}" name="{x["name"]}" rows="3"{req}{desc}></textarea>'
+    else:
+      ctl = f'<input id="qf-{x["name"]}" name="{x["name"]}" type="{t}"{req}{desc}>'
+    out.append(f'<div class="qf-row">{lab}{ctl}{hint}</div>')
+  return "".join(out)
+def _quote_form_html(b, services, extra=None, heading=None, intro=None, subject="Quote request", svc_label=None):
+  if getattr(b, "lead_api", False):
+    return _quote_form_api_html(b, services, extra, heading, intro, subject, svc_label)
+  return _quote_form_mailto_html(b, services, extra, heading, intro, subject, svc_label)
+
+def _form_fields_html(b, services, extra, svc_label):
+  opts = "".join(f'<option>{_e(s)}</option>' for s in services)
+  return f'''<div class="qf-row"><label for="qf-name">Name</label><input id="qf-name" name="name" autocomplete="name" required></div>
+<div class="qf-row"><label for="qf-phone">Mobile phone</label><input id="qf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+<div class="qf-row"><label for="qf-email">Email <span class="opt">(optional)</span></label><input id="qf-email" name="email" type="email" autocomplete="email"></div>
+<div class="qf-row"><label for="qf-addr">Service address</label><input id="qf-addr" name="address" autocomplete="street-address" required></div>
+<div class="qf-row"><label for="qf-svc">{svc_label or "What do you need?"}</label><select id="qf-svc" name="service">{opts}</select></div>{_extra_html(extra)}
+<div class="qf-row"><label for="qf-msg">Details <span class="opt">(optional)</span></label><textarea id="qf-msg" name="details" rows="4"></textarea></div>'''
+
+def _quote_form_api_html(b, services, extra=None, heading=None, intro=None, subject="Quote request", svc_label=None):
+  """Quote/request form that posts to this site's own Cloudflare Pages Function (POST /api/lead).
+  The function files the request in our scheduling software (ServiceM8 Inbox) and emails a backup copy
+  to our business inbox. No SMS is sent and no job is created by the form. Only if the function
+  fails does the page offer the phone number and a pre-filled email as a fallback."""
+  extra_attr = ",".join(x["name"] + "|" + _e(x["label"]) for x in (extra or []))
+  return f'''<div class="quote-wrap" id="quote"><div class="form-card request-card">
+<h2>{heading or "Request service or a quote"}</h2>
+<p class="form-intro">{intro or "Send us your request and we'll confirm your appointment."}</p>
+<form class="quote-form" id="quote-form" action="/api/lead" method="post" data-api="/api/lead" data-to="{b.email}" data-tel="{b.tel}" data-phone="{_e(b.phone)}" data-brand="{_e(b.name)}" data-subject="{_e(subject)}" data-extra="{extra_attr}">
+{_form_fields_html(b, services, extra, svc_label)}
+<div class="qf-hp" aria-hidden="true"><label>Leave this field empty <input name="company_website" tabindex="-1" autocomplete="off"></label></div>
+{consent_box(b)}
+<button class="btn primary qf-submit" type="submit">Send request</button>
+<p class="qf-status" role="status" aria-live="polite"></p>
+</form>
+<p class="form-note">Your request is sent straight to our office and is not a booking until we confirm a time with you. {b.emerg} Please call {b.ph} instead. See our <a href="/privacy-policy/">privacy policy</a> and <a href="/terms/">SMS terms</a>.</p>
+</div></div>
+<script>
+(function(){{var f=document.getElementById('quote-form');if(!f)return;var t0=Date.now();
+var st=f.querySelector('.qf-status'),btn=f.querySelector('.qf-submit');
+function say(h,bad){{st.className='qf-status'+(bad?' qf-err':'');st.innerHTML=h;}}
+function g(n){{var el=f.elements[n];return el?el.value.trim():'';}}
+function esc(s){{return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}}
+f.addEventListener('submit',function(ev){{
+if(!window.fetch)return;
+ev.preventDefault();
+if(f.reportValidity&&!f.reportValidity()){{say('Please fill in the highlighted fields.',1);return;}}
+var cb=document.getElementById('sms-consent-checkbox'),c=cb&&cb.checked;
+var ex={{}};(f.dataset.extra||'').split(',').filter(Boolean).forEach(function(p){{var q=p.split('|');ex[q[1]]=g(q[0]);}});
+var d={{name:g('name'),phone:g('phone'),email:g('email'),address:g('address'),service:g('service'),details:g('details'),extras:ex,
+sms_consent:!!c,sms_consent_text:document.querySelector('#sms-consent span').textContent.trim(),
+company_website:g('company_website'),elapsed_ms:Date.now()-t0,page:location.href}};
+btn.disabled=true;say('Sending your request\u2026');
+fetch(f.dataset.api,{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},body:JSON.stringify(d)}})
+.then(function(r){{return r.json().catch(function(){{return{{}};}}).then(function(j){{return{{ok:r.ok,j:j}};}});}})
+.then(function(x){{
+if(x.ok&&x.j.ok){{var first=(d.name||'').trim().split(/\\s+/)[0]||'';var card=f.closest('.request-card')||f.parentNode;var thanks=first?('Thanks '+esc(first)+', '):'Thanks, ';var box=document.createElement('div');box.className='qf-done';box.setAttribute('role','status');box.setAttribute('aria-live','polite');box.innerHTML='<p class="qf-check" aria-hidden="true">&#10003;</p><h2 tabindex="-1">Request sent!</h2><p>'+thanks+'we received your request and will reach out shortly. If it\\'s urgent, call <a href="tel:'+f.dataset.tel+'">'+esc(f.dataset.phone)+'</a>.</p>';card.innerHTML='';card.appendChild(box);var h=box.querySelector('h2');if(h)h.focus();}}
+else if(x.j&&x.j.error){{btn.disabled=false;say(esc(x.j.error)+' If you need help, call <a href="tel:'+f.dataset.tel+'">'+esc(f.dataset.phone)+'</a>.',1);}}
+else{{throw new Error('send failed');}}
+}})
+.catch(function(){{btn.disabled=false;
+var body='Name: '+d.name+'\\nMobile phone: '+d.phone+'\\nEmail: '+d.email+'\\nService address: '+d.address+'\\nService: '+d.service+'\\n'+Object.keys(ex).map(function(k){{return k+': '+ex[k];}}).join('\\n')+'\\nDetails: '+d.details+'\\nSMS consent checkbox: '+(c?'CHECKED':'not checked');
+say('We could not send your request online. Please call <a href="tel:'+f.dataset.tel+'">'+esc(f.dataset.phone)+'</a> or <a href="mailto:'+f.dataset.to+'?subject='+encodeURIComponent(f.dataset.brand+' '+f.dataset.subject)+'&amp;body='+encodeURIComponent(body)+'">email us this request</a>.',1);}});
+}});}})();
+</script>'''
+
+def _quote_form_mailto_html(b, services, extra=None, heading=None, intro=None, subject="Quote request", svc_label=None):
   """Native quote/request form. No server backend: submitting opens the visitor's email app
   addressed to the brand inbox (mailto), with the SMS consent answer written into the email."""
   opts = "".join(f'<option>{_e(s)}</option>' for s in services)
   return f'''<div class="quote-wrap" id="quote"><div class="form-card request-card">
-<h2>Request service or a quote</h2>
-<p class="form-intro">Send us your request and we'll confirm your appointment.</p>
-<form class="quote-form" id="quote-form" action="mailto:{b.email}" method="post" enctype="text/plain" data-to="{b.email}" data-brand="{_e(b.name)}">
+<h2>{heading or "Request service or a quote"}</h2>
+<p class="form-intro">{intro or "Send us your request and we'll confirm your appointment."}</p>
+<form class="quote-form" id="quote-form" action="mailto:{b.email}" method="post" enctype="text/plain" data-to="{b.email}" data-brand="{_e(b.name)}" data-subject="{_e(subject)}" data-extra="{",".join(x["name"] + "|" + _e(x["label"]) for x in (extra or []))}">
 <div class="qf-row"><label for="qf-name">Name</label><input id="qf-name" name="name" autocomplete="name" required></div>
 <div class="qf-row"><label for="qf-phone">Mobile phone</label><input id="qf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
 <div class="qf-row"><label for="qf-email">Email <span class="opt">(optional)</span></label><input id="qf-email" name="email" type="email" autocomplete="email"></div>
 <div class="qf-row"><label for="qf-addr">Service address</label><input id="qf-addr" name="address" autocomplete="street-address" required></div>
-<div class="qf-row"><label for="qf-svc">What do you need?</label><select id="qf-svc" name="service">{opts}</select></div>
+<div class="qf-row"><label for="qf-svc">{svc_label or "What do you need?"}</label><select id="qf-svc" name="service">{opts}</select></div>{_extra_html(extra)}
 <div class="qf-row"><label for="qf-msg">Details <span class="opt">(optional)</span></label><textarea id="qf-msg" name="details" rows="4"></textarea></div>
 {consent_box(b)}
-<button class="btn solid qf-submit" type="submit">Send request</button>
+<button class="btn primary qf-submit" type="submit">Send request</button>
+<p class="qf-status" role="status" aria-live="polite"></p>
 </form>
 <p class="form-note">Sending opens your email app with your request addressed to {b.mail}. {b.emerg} Please call {b.ph} instead. See our <a href="/privacy-policy/">privacy policy</a> and <a href="/terms/">SMS terms</a>.</p>
 </div></div>
@@ -79,10 +158,12 @@ def _quote_form_html(b, services):
 (function(){{var f=document.getElementById('quote-form');if(!f)return;f.addEventListener('submit',function(ev){{
 if(!f.reportValidity||f.reportValidity()){{ev.preventDefault();var g=function(n){{var el=f.elements[n];return el?el.value.trim():''}};
 var c=document.getElementById('sms-consent-checkbox').checked;
-var lines=['Name: '+g('name'),'Mobile phone: '+g('phone'),'Email: '+g('email'),'Service address: '+g('address'),'Service: '+g('service'),'Details: '+g('details'),'',
+var ex=(f.dataset.extra||'').split(',').filter(Boolean).map(function(p){{var q=p.split('|');return q[1]+': '+g(q[0]);}});
+var lines=['Name: '+g('name'),'Mobile phone: '+g('phone'),'Email: '+g('email'),'Service address: '+g('address'),'Service: '+g('service')].concat(ex).concat(['Details: '+g('details'),'']).concat([
 'SMS consent checkbox: '+(c?'CHECKED (agreed to receive text messages)':'not checked (no text messages)'),
-'Consent wording shown: '+document.querySelector('#sms-consent span').textContent.trim(),'Submitted from: '+location.href+' on '+new Date().toString()];
-location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent('Quote request - '+g('name')+' - '+f.dataset.brand)+'&body='+encodeURIComponent(lines.join('\\n'));}}}});}})();
+'Consent wording shown: '+document.querySelector('#sms-consent span').textContent.trim(),'Submitted from: '+location.href+' on '+new Date().toString()]);
+location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent((f.dataset.subject||'Quote request')+' - '+g('name')+' - '+f.dataset.brand)+'&body='+encodeURIComponent(lines.join('\\n'));
+var st=f.querySelector('.qf-status');if(st)st.innerHTML='Your email app should now be open with this request filled in. Press send there to finish. Nothing opened? Email <a href="mailto:'+f.dataset.to+'">'+f.dataset.to+'</a> or call us.';}}else{{var st2=f.querySelector('.qf-status');if(st2)st2.textContent='Please fill in the highlighted fields.';}}}});}})();
 </script>'''
 
 def privacy_body(b):
@@ -272,6 +353,15 @@ FORM_CSS = '''
 .sms-consent label{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;line-height:1.45;font-weight:400}
 .sms-consent input{margin-top:3px;width:18px;height:18px;flex:0 0 auto}
 .qf-submit{justify-self:start}
+.qf-hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.qf-status{min-height:1.3em;margin:8px 0 0}
+.qf-err{color:#a40000;font-weight:600}
+.qf-done{text-align:center;padding:12px 8px 8px}
+.qf-done .qf-check{margin:0 auto 8px;width:56px;height:56px;border-radius:50%;background:var(--accent,#2f7d32);color:#fff;font-size:32px;line-height:56px;font-weight:700}
+.qf-done h2{margin:0 0 10px;outline:none}
+.qf-done p{margin:0 auto;max-width:28rem;font-size:1.05rem;line-height:1.5;font-weight:500}
+.qf-done a{font-weight:700}
+@media (max-width:600px){.qf-done{padding:8px 0}.qf-done p{font-size:1rem}}
 .form-note{font-size:.85rem;margin-top:14px;opacity:.85}
 .express-operator{font-size:.85rem;margin:0 0 6px}
 .legal-doc h2{margin-top:1.6em}

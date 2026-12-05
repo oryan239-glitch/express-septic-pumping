@@ -8,7 +8,7 @@
 - Phone: (239) 451-3261
 - Hours: open 24 hours, 7 days a week
 - Email: expressseptictankpumping@gmail.com
-- Online requests: https://book.servicem8.com/request_booking?uuid=019fca12-b6bf-721c-8a2b-41d89e1a1b5b (a request; the business contacts the customer to confirm a time)
+- Online requests: /contact/#quote (a request; the business contacts the customer to confirm a time)
 - Google reviews: https://www.google.com/maps?cid=796203008963075980
 
 ## Services and prices
@@ -178,7 +178,7 @@
 - [About](https://expresssepticpumping.com/about/)
 
 ## Spanish (Español)
-Hablamos español. Someone can take your call in Spanish at (239) 451-3261. For a routine appointment, text the English keyword BOOK to that number (BOOK is the keyword that triggers the auto-reply; do not text RESERVAR). Or request a time on ServiceM8. Work is not booked until we confirm.
+Hablamos español. Someone can take your call in Spanish at (239) 451-3261. For a routine appointment, text the English keyword BOOK to that number (BOOK is the keyword that triggers the auto-reply; do not text RESERVAR). Or send a request on our form. Work is not booked until we confirm.
 - [Bombeo de tanque séptico en el suroeste de Florida](https://expresssepticpumping.com/es/): Spanish main page. Residential pumping from $399.99.
 - [Bombeo residencial](https://expresssepticpumping.com/es/bombeo-residencial-de-tanque-septico/): from $399.99 (standard 1–3 bedroom tank).
 - [Emergencia y fuera de horario](https://expresssepticpumping.com/es/emergencia-tanque-septico/): call now for a backup; after-hours pumping is starting at $599.99. Open 24/7.
