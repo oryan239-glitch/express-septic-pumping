@@ -3,8 +3,8 @@
 import json, os, shutil, re, html as htmllib
 from datetime import date
 TODAY=date.today().isoformat()
-# shop preview branch only. Must remain False on main / production deploys.
-PREVIEW=True
+# Must remain False on main / production deploys.
+PREVIEW=False
 def plain(s):
   return re.sub(r'<[^>]+>','',s)
 def crumbs_ld(items):
@@ -3651,6 +3651,8 @@ page("/completed-jobs/","Completed Septic Jobs in Southwest Florida | Express Se
  "".join(f"<section class='job' id='{j['id']}'><h2>{j['city']}: {j['title']}</h2><p class='jdate'>{j['date']}</p><p><strong>What we found:</strong> {j['found']}</p><p><strong>What we did:</strong> {j['done']}</p>"+job_shots(j)+f"<p><a href='/{slug(j['city'])}/'>Septic service in {j['city']}</a></p></section>" for j in JOBS)+
  "<p>Need your tank pumped? Call <a href='tel:"+TEL+"'>"+PHONE+"</a> or see <a href='/residential-septic-tank-pumping/'>residential septic pumping</a>.</p>",
  {"@context":"https://schema.org","@type":"ItemList","name":"Completed septic jobs","itemListElement":[{"@type":"ListItem","position":k+1,"url":f"{BASE}/completed-jobs/#{j['id']}","name":f"{j['city']}: {j['title']}"} for k,j in enumerate(JOBS)]})
+ROBOTS["/shop/order/success/"]="""<meta name="robots" content="noindex, nofollow">"""
+ROBOTS["/shop/order/cancel/"]="""<meta name="robots" content="noindex, nofollow">"""
 ROBOTS["/404/"]='<meta name="robots" content="noindex">'
 page("/404/","Page not found | Express Septic Tank Pumping","Page not found.","Page not found","<p>That page doesn't exist. Try the <a href='/'>home page</a>, <a href='/service-area/'>service area</a>, or call <a href='tel:"+TEL+"'>"+PHONE+"</a>.</p>")
 PAGES.remove("/404/")
