@@ -1,38 +1,28 @@
-# BioOne checkout (preview / test mode)
+# BioOne checkout (preview)
 
-This documents the shop buy box and Stripe Checkout work on the `shop` branch. Nothing here is live on production or `main`.
+This documents the shop buy box on the `shop-live-preview` branch. Nothing here is live on production or `main` until ORyan approves a production deploy.
 
 ## Price (one config)
 
 All prices live in `functions/_lib/bioone-product.json`:
 
 - Unit price: `unitPriceCents` = 6999 ($69.99 per 64 oz jug)
-- Shipping & handling: `shippingCents` = 2000 ($20 for the first jug) plus `shippingAdditionalCents` = 500 ($5 for each additional jug). Quantity 1 = $20, 2 = $25, 3 = $30, and so on.
-- Checkout is one-time only. There is no yearly or recurring subscription.
-
-Change those two cent values to change every page, the Checkout session, and the order-email amounts. Do not hard-code $69.99 elsewhere.
+- Shipping & handling: `shippingCents` = 2000 ($20 for the first jug) plus `shippingAdditionalCents` = 500 ($5 for each additional jug). Quantity 1 = $20, 2 = $25, 3 = $30, 4 = $35.
+- `maxQty` is 4. Checkout is one-time only. There is no yearly or recurring subscription.
+- `checkoutEnabled` turns the Buy now form on or off. When false, the box shows a call-or-text fallback.
+- `paymentLinks` holds the four live Stripe Payment Links (1–4 jugs) for the standalone Express Septic Shop account. Buy now goes to the matching link. No Stripe secret key is required for checkout.
 
 ## What was built
 
-- Buy box (product photo stays in the hero): $69.99, “$20 shipping & handling, +$5 each additional jug”, a live shipping total as quantity changes, ship-to state, and **Buy now** (one-time). Shown on `/shop/`, `/shop/bioone-drain-septic-maintainer/`, `/shop/order/success/`, `/shop/order/cancel/` is confirmation only, and every allowed state page (47 states + DC, plus the existing Florida page).
-- `POST /api/shop/checkout` — Cloudflare Pages Function that creates a one-time Stripe Checkout Session. Collects billing address, **shipping address** (US only), and **phone**. Yearly/recurring modes are rejected.
-- `POST /api/shop/webhook` — handles `checkout.session.completed` for one-time orders. Emails **oryan239@gmail.com** with customer name, shipping address, phone, email, quantity, amount paid, and Stripe session / payment ids.
-- Success and cancel pages at `/shop/order/success/` and `/shop/order/cancel/`.
+- Buy box: $69.99, “$20 shipping & handling, +$5 each additional jug”, live price / S&H / total as quantity changes, ship-to state, and **Buy now**. Shown on `/shop/`, `/shop/bioone-drain-septic-maintainer/`, and every allowed state page. Phone remains a secondary option.
+- Buy now sends the customer to the payment link for that quantity. The link collects US shipping and a phone number, then redirects to `/shop/order/success/?session_id={CHECKOUT_SESSION_ID}`.
+- `POST /api/shop/checkout` is a fallback that returns the same payment-link URL after the state / Suffolk checks. It does not call the Stripe API and does not need a secret key.
+- Success and cancel pages at `/shop/order/success/` and `/shop/order/cancel/` are static HTML. The success page does not call Stripe and still renders if `session_id` is missing or invalid (including `?session_id=test`).
+- `POST /api/shop/webhook` is optional, for owner email after payment. It is the only path that would use `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET`. Those keys are not required for customers to check out or to see the thank-you page.
 
-## Stripe access — what is missing
+## Stripe access
 
-No API key was found for the **Express Septic Tank Pumping** Stripe account that ServiceM8 uses. Searched: box env, `~/.config/stripe`, Pages project env vars (preview and production are empty), `/workspace` notes, ServiceTechHub / Revitalize / All-Pro Stripe work (those are other businesses), and the ServiceM8 API key on the box (it did not authenticate, and ServiceM8 Pay uses a Stripe Connect managed-account wizard). 1Password was not available. **No new Stripe account was created.**
-
-To turn checkout on in **test mode on the preview environment only**, add these as **encrypted Pages environment variables on Preview, not Production** (Workers & Pages → express-septic-pumping → Settings → Environment variables → Preview):
-
-| Variable | What it is |
-| --- | --- |
-| `STRIPE_SECRET_KEY` | Restricted **test** key (`sk_test_...`) from the Express Stripe account. Permissions: Products (write), Prices (write), Checkout Sessions (write), Customers (write), Payment Intents (read/write), Refunds (write). Payment Links and recurring Prices are not used. |
-| `STRIPE_WEBHOOK_SECRET` | Signing secret (`whsec_...`) for an endpoint pointing at `https://shop.express-septic-pumping.pages.dev/api/shop/webhook` that listens for `checkout.session.completed` and `invoice.paid`. Use the test-mode webhook. |
-
-Do **not** put a live (`sk_live_`) key on preview. Do **not** add these to Production until ORyan approves going live.
-
-If ServiceM8 Pay is only a Stripe Connect *managed* account, ORyan may need to open the Express Stripe Dashboard (the one that receives Express card payouts) and create a restricted key there. A ServiceTechHub, Revitalize, Luxury, or All-Pro key must not be reused.
+Checkout uses public payment links, not a secret key in the repo or in the buy box. Do **not** commit secret keys. The webhook and owner-email path still need Preview-only env vars if we want automatic order mail; until those are set, Stripe's own payment emails are the backup.
 
 ## Order notification email — what is missing
 

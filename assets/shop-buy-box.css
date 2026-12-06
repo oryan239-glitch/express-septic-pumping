@@ -5,7 +5,9 @@
 .shop-buy .price{font:700 2rem/1 var(--head);color:var(--ink);margin:0}
 .shop-buy .each{font-size:.95rem;color:var(--muted)}
 .shop-buy .ship-rule{margin:0 0 4px;color:var(--ink2);font-size:1rem}
-.shop-buy .ship{margin:0 0 12px;color:var(--ink2);font-size:1rem}
+.shop-buy .price-break,.shop-buy .ship{margin:0 0 4px;color:var(--ink2);font-size:1rem}
+.shop-buy .ship{margin-bottom:12px}
+.shop-buy .price-break [data-product-total]{font-weight:700;color:var(--ink)}
 .shop-buy .ship [data-ship-total]{font-weight:700;color:var(--ink)}
 .shop-buy .total{margin:8px 0 0;font-weight:700}
 .shop-buy fieldset{border:0;margin:0;padding:0}

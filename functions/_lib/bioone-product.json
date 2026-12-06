@@ -7,7 +7,7 @@
   "shippingAdditionalCents": 500,
   "currency": "usd",
   "minQty": 1,
-  "maxQty": 12,
+  "maxQty": 4,
   "blockedStates": [
     "CT",
     "DE",
@@ -226,5 +226,15 @@
       "Wyoming"
     ]
   ],
-  "checkoutEnabled": false
+  "checkoutEnabled": true,
+  "stripeAccount": "acct_1UhDz37oHlIvpRBF",
+  "stripeProductId": "prod_VlCHiKerqgswRw",
+  "stripePriceId": "price_1UjftA7oHlIvpRBFwn0PwMnt",
+  "stripeShippingProductId": "prod_VlCIMGVEM3Y0I8",
+  "paymentLinks": {
+    "1": "https://buy.stripe.com/14A3cp2aBfBY6039Hj63K00",
+    "2": "https://buy.stripe.com/dRmdR3aH7fBY9cff1D63K01",
+    "3": "https://buy.stripe.com/bJefZbg1rahE9cf9Hj63K02",
+    "4": "https://buy.stripe.com/8x24gt9D3dtQ3RV5r363K03"
+  }
 }

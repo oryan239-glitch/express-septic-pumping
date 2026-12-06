@@ -328,12 +328,12 @@ def build(page, crumbs_html, crumbs_ld, faq_ld, BASE, PHONE, TEL):
   page(
     "/shop/order/success/",
     "Order received | Express Septic",
-    "Thank you for your BioOne order. You will get a receipt from Stripe if the payment went through.",
+    "Thank you for your BioOne order. We will ship to the address you gave at checkout.",
     "Order received",
     '<div class="wrap prose shop-prose">'+BUY.success_body(PHONE, TEL)+'</div>',
     extra=[crumbs_ld([(n, BASE+u) for n,u in trail_ok])],
     hero=_hero(crumbs_html(trail_ok), "Shop · Order", "Order received",
-               "Thank you. If the payment went through, we will use the shipping details from checkout to send your jug.",
+               "Thank you. Your order was received. We will ship to the address you gave at checkout.",
                PHONE, TEL, True, buy=False),
   )
   page(

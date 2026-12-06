@@ -1,4 +1,4 @@
-/* BioOne buy box: quantity, state check, start Stripe Checkout.
+/* BioOne buy box: quantity, state check, go to the matching Stripe payment link.
    Shipping is $20 for the first jug + $5 for each additional jug. */
 (function () {
   const boxes = document.querySelectorAll("[data-shop-buy]");
@@ -14,6 +14,18 @@
     return first + Math.max(0, qty - 1) * extra;
   }
 
+  function paymentLinksFrom(form) {
+    try {
+      const raw = form.getAttribute("data-payment-links") || form.dataset.paymentLinks || "{}";
+      const parsed = JSON.parse(raw);
+      const out = {};
+      Object.keys(parsed || {}).forEach((k) => { out[String(k)] = parsed[k]; });
+      return out;
+    } catch {
+      return {};
+    }
+  }
+
   function setup(form) {
     ensureOneTimeUI(form);
     const qty = form.querySelector('[name="quantity"]');
@@ -25,6 +37,7 @@
     const unit = Number(form.dataset.unitCents || 0);
     const first = Number(form.dataset.shipCents || 0);
     const extra = Number(form.dataset.shipAdditionalCents != null ? form.dataset.shipAdditionalCents : 500);
+    const links = paymentLinksFrom(form);
 
     ensureShipUI(form);
 
@@ -32,6 +45,8 @@
       const q = clamp(qty);
       const ship = shipCentsForQty(first, extra, q);
       const live = form.querySelector("[data-ship-total]");
+      const product = form.querySelector("[data-product-total]");
+      if (product) product.textContent = money(q * unit);
       if (live) live.textContent = money(ship);
       if (total) total.textContent = money(q * unit + ship);
       if (suffolk) suffolk.classList.toggle("show", (state.value || "") === "NY");
@@ -44,15 +59,14 @@
     });
     qty.addEventListener("change", update);
     qty.addEventListener("input", update);
-    state.addEventListener("change", update);
+    if (state) state.addEventListener("change", update);
     update();
 
-    form.addEventListener("submit", async (e) => {
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
       hideErr();
-      const mode = "payment";
       const blocked = (form.dataset.blockedStates || "").split(",").filter(Boolean);
-      const st = (state.value || "").toUpperCase();
+      const st = ((state && state.value) || "").toUpperCase();
       if (!st) return showErr("Choose the US state we should ship to.");
       if (blocked.includes(st)) {
         const name = (state.options[state.selectedIndex] && state.options[state.selectedIndex].text) || st;
@@ -61,34 +75,19 @@
       if (st === "NY" && !(check && check.checked)) {
         return showErr("Please confirm this order is not going to Suffolk County, New York.");
       }
+      const q = clamp(qty);
+      const url = links[String(q)];
+      if (!url) {
+        return showErr("Checkout is not available for that quantity. Call (239) 451-3261 to order, or choose 1 to 4 jugs.");
+      }
       const buttons = form.querySelectorAll(".actions button");
       buttons.forEach((b) => { b.disabled = true; });
-      try {
-        const res = await fetch("/api/shop/checkout", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({
-            mode,
-            quantity: clamp(qty),
-            state: st,
-            notSuffolk: !!(check && check.checked),
-            source: location.pathname,
-          }),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (data.url) { location.href = data.url; return; }
-        showErr(data.message || "Checkout is not available yet. Call (239) 451-3261 to order.");
-      } catch {
-        showErr("We could not start checkout. Check your connection, or call (239) 451-3261.");
-      } finally {
-        buttons.forEach((b) => { b.disabled = false; });
-      }
+      window.location.href = url;
     });
 
     function showErr(msg) { if (!err) return; err.textContent = msg; err.classList.add("show"); }
     function hideErr() { if (!err) return; err.textContent = ""; err.classList.remove("show"); }
   }
-
 
   function ensureOneTimeUI(form) {
     form.querySelectorAll('button[value="subscription"]').forEach((b) => b.remove());
@@ -110,26 +109,27 @@
       }
     }
     rule.innerHTML = SHIP_RULE_HTML;
+    if (!form.querySelector("[data-product-total]")) {
+      const productP = document.createElement("p");
+      productP.className = "price-break";
+      productP.innerHTML = "Price: <span data-product-total></span>";
+      if (shipP && shipP.parentNode) shipP.parentNode.insertBefore(productP, shipP);
+      else rule.parentNode.insertBefore(productP, rule.nextSibling);
+    }
     if (!shipP) {
       shipP = document.createElement("p");
       shipP.className = "ship";
-      rule.parentNode.insertBefore(shipP, rule.nextSibling);
+      const productP = form.querySelector(".price-break") || rule;
+      productP.parentNode.insertBefore(shipP, productP.nextSibling);
     }
     if (!form.querySelector("[data-ship-total]")) {
       shipP.innerHTML = "Shipping &amp; handling: <span data-ship-total></span>";
-    }
-    const sub = form.querySelector(".sub-note");
-    if (sub && /flat per order|plus \$20\.00 shipping|plus \$20 shipping/.test(sub.innerHTML)) {
-      sub.innerHTML = sub.innerHTML.replace(
-        /plus [^<]*shipping(?: &amp;|&) handling(?: \([^)]*\))?/i,
-        "plus shipping &amp; handling ($20 for the first jug, +$5 each additional)"
-      );
     }
   }
 
   function clamp(input, next) {
     const min = Number(input.min || 1);
-    const max = Number(input.max || 12);
+    const max = Number(input.max || 4);
     const n = parseInt(String(next !== undefined ? next : input.value), 10);
     const v = Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : min;
     input.value = String(v);

@@ -16,14 +16,35 @@
 <div class="shop-buy">
   
   
-  <div class="price-row"><p class="price">$69.99</p><p class="each">each, 64 oz jug</p></div><p class="ship-rule">$20 shipping &amp; handling, +$5 each additional jug</p>
-  <p class="ship">Shipping &amp; handling: $20.00 for the first jug, +$5.00 each additional jug.</p>
-  <div class="actions shop-buy-fallback">
-    <a class="btn primary" href="tel:+12394513261">Call or text (239) 451-3261 to order</a>
-    <a class="btn ghost" href="sms:+12394513261?&amp;body=BIOONE">Text to order</a>
-  </div>
-  <p class="limits-note">We cannot ship to Connecticut, Delaware, or Wisconsin. We cannot sell or ship BioOne to Suffolk County, New York. Shipping is inside the United States only.</p>
-  <p class="call-alt">In Southwest Florida, you can also add a jug to your next pump-out.</p>
+  <form data-shop-buy data-unit-cents="6999" data-ship-cents="2000" data-ship-additional-cents="500" data-blocked-states="CT,DE,WI" data-payment-links='{"1":"https://buy.stripe.com/14A3cp2aBfBY6039Hj63K00","2":"https://buy.stripe.com/dRmdR3aH7fBY9cff1D63K01","3":"https://buy.stripe.com/bJefZbg1rahE9cf9Hj63K02","4":"https://buy.stripe.com/8x24gt9D3dtQ3RV5r363K03"}'>
+    <div class="price-row"><p class="price">$69.99</p><p class="each">each, 64 oz jug</p></div><p class="ship-rule">$20 shipping &amp; handling, +$5 each additional jug</p>
+    <p class="price-break">Price: <span data-product-total>$69.99</span></p>
+    <p class="ship">Shipping &amp; handling: <span data-ship-total>$20.00</span></p>
+    <div class="row">
+      <label class="qty">Quantity
+        <span class="qty-ctrl">
+          <button type="button" data-qty-step="-1" aria-label="Decrease quantity">&minus;</button>
+          <input type="number" name="quantity" value="1" min="1" max="4" inputmode="numeric" required>
+          <button type="button" data-qty-step="1" aria-label="Increase quantity">+</button>
+        </span>
+      </label>
+      <label>Ship to
+        <select name="state" required><option value="">Choose state</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut (not available)</option><option value="DC">District of Columbia</option><option value="DE">Delaware (not available)</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin (not available)</option><option value="WY">Wyoming</option></select>
+      </label>
+    </div>
+    <p class="total">Order total: <span data-total>$89.99</span></p>
+    <label class="suffolk" data-suffolk>
+      <input type="checkbox" name="notSuffolk" value="yes">
+      <span>I confirm this order is not shipping to Suffolk County, New York.</span>
+    </label>
+    <p class="err" data-buy-error role="alert"></p>
+    <div class="actions">
+      <button class="btn primary" type="submit" name="mode" value="payment">Buy now</button>
+    </div>
+    <p class="limits-note">We cannot ship to Connecticut, Delaware, or Wisconsin. We cannot sell or ship BioOne to Suffolk County, New York. Shipping is inside the United States only.</p>
+    <p class="call-alt">Or call or text <a href="tel:+12394513261">(239) 451-3261</a>. In Southwest Florida, you can add a jug to your next pump-out.</p>
+    <noscript><p class="call-alt">JavaScript is off, so open the <a href="https://buy.stripe.com/14A3cp2aBfBY6039Hj63K00">one-jug checkout</a> or call or text <a href="tel:+12394513261">(239) 451-3261</a>.</p></noscript>
+  </form>
 
 </div>
 
@@ -33,19 +54,40 @@
 <h2>K-State's look at additives</h2><p>K-State Research and Extension publication MF2877 is devoted to onsite system additives, and it is worth reading before you buy any of them, BioOne included. <a href="https://bookstore.ksre.ksu.edu/pubs/onsite-wastewater-treatment-system-additives_MF2877.pdf" rel="noopener">K-State MF2877 (PDF)</a></p><p>BioOne doesn't claim to replace pumping; its label starts with a dose after a pump-out.</p>
 <p>The Census Bureau stopped asking about sewage after 1990. That year, 17.9% of Kansas homes (187,398) were not on a public sewer but on a septic tank or cesspool. <a href="https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-sewage/sewage1990.txt" rel="noopener">Census Bureau table</a></p>
 <h2 id="questions">Kansas questions and answers</h2><p>Kansas-specific questions. See the BioOne product page for dosing details.</p><div class="faq shop-faq"><details><summary>What does KDHE say about septic additives?</summary><div><p>That they haven't shown substantial benefit and can increase solids carryover to the field. <a href="https://www.kdhe.ks.gov/DocumentCenter/View/8952/Septic-Tank-Maintenance-Updated-PDF" rel="noopener">KDHE bulletin</a></p></div></details><details><summary>Is BioOne allowed in Kansas?</summary><div><p>We found no Kansas rule against it, but we didn't review every regulation. Ask your county's sanitarian or environmental office.</p></div></details><details><summary>How often should a Kansas tank be pumped?</summary><div><p>KDHE says generally every three to five years, depending on tank size, household, water use, and disposal use. <a href="https://www.kdhe.ks.gov/DocumentCenter/View/8952/Septic-Tank-Maintenance-Updated-PDF" rel="noopener">KDHE</a></p></div></details><details><summary>Is there Kansas research on additives?</summary><div><p>K-State's MF2877 covers onsite system additives in detail. <a href="https://bookstore.ksre.ksu.edu/pubs/onsite-wastewater-treatment-system-additives_MF2877.pdf" rel="noopener">MF2877</a></p></div></details><details><summary>Who handles septic permits in Kansas?</summary><div><p>Start with your county's environmental or sanitation office, or KDHE.</p></div></details><details><summary>Does BioOne go in a Kansas lagoon system?</summary><div><p>Its directions are for drains, septic tanks, grease traps, and drain fields, not lagoons. Ask your county about lagoon care.</p></div></details><details><summary>How do I store it safely?</summary><div><p>Capped, upright, cool, dry, never frozen, and out of reach of children and pets. For a swallowed dose in a Kansas home: rinse the mouth, don't induce vomiting, and call 1-800-222-1222. <a href="https://bioonesolutions.com/BioOne%20Label_64oz_Jug_no%20bleed.pdf" rel="noopener">Label</a></p></div></details><details><summary>Is BioOne sold in Kansas stores through you?</summary><div><p>We have no Kansas storefront. Kansas orders go through the order box on this page or through (239) 451-3261, by call or text.</p></div></details></div>
-<h2>Ordering to Kansas</h2><p>Kansas buyers can call or text <a href="tel:+12394513261">(239) 451-3261</a> to order. The <a href="#order">order box</a> below shows shipping and handling. A Kansas order is a single purchase, not a repeating subscription. You'll see shipping and handling for a Kansas address in the order box, or reach us at <a href="tel:+12394513261">(239) 451-3261</a> by call or text.</p>
+<h2>Ordering to Kansas</h2><p>Kansas buyers can use Buy now in the <a href="#order">order box</a> below, or call or text <a href="tel:+12394513261">(239) 451-3261</a>. A Kansas order is a single purchase, not a repeating subscription. You'll see shipping and handling for a Kansas address in the order box, or reach us at <a href="tel:+12394513261">(239) 451-3261</a> by call or text.</p>
 
 <div class="shop-buy shop-buy-section">
   <p class="eyebrow" id="order">Order</p><h2>Order BioOne Drain & Septic System Maintainer, 64 oz</h2>
   
-  <div class="price-row"><p class="price">$69.99</p><p class="each">each, 64 oz jug</p></div><p class="ship-rule">$20 shipping &amp; handling, +$5 each additional jug</p>
-  <p class="ship">Shipping &amp; handling: $20.00 for the first jug, +$5.00 each additional jug.</p>
-  <div class="actions shop-buy-fallback">
-    <a class="btn primary" href="tel:+12394513261">Call or text (239) 451-3261 to order</a>
-    <a class="btn ghost" href="sms:+12394513261?&amp;body=BIOONE">Text to order</a>
-  </div>
-  <p class="limits-note">We cannot ship to Connecticut, Delaware, or Wisconsin. We cannot sell or ship BioOne to Suffolk County, New York. Shipping is inside the United States only.</p>
-  <p class="call-alt">In Southwest Florida, you can also add a jug to your next pump-out.</p>
+  <form data-shop-buy data-unit-cents="6999" data-ship-cents="2000" data-ship-additional-cents="500" data-blocked-states="CT,DE,WI" data-payment-links='{"1":"https://buy.stripe.com/14A3cp2aBfBY6039Hj63K00","2":"https://buy.stripe.com/dRmdR3aH7fBY9cff1D63K01","3":"https://buy.stripe.com/bJefZbg1rahE9cf9Hj63K02","4":"https://buy.stripe.com/8x24gt9D3dtQ3RV5r363K03"}'>
+    <div class="price-row"><p class="price">$69.99</p><p class="each">each, 64 oz jug</p></div><p class="ship-rule">$20 shipping &amp; handling, +$5 each additional jug</p>
+    <p class="price-break">Price: <span data-product-total>$69.99</span></p>
+    <p class="ship">Shipping &amp; handling: <span data-ship-total>$20.00</span></p>
+    <div class="row">
+      <label class="qty">Quantity
+        <span class="qty-ctrl">
+          <button type="button" data-qty-step="-1" aria-label="Decrease quantity">&minus;</button>
+          <input type="number" name="quantity" value="1" min="1" max="4" inputmode="numeric" required>
+          <button type="button" data-qty-step="1" aria-label="Increase quantity">+</button>
+        </span>
+      </label>
+      <label>Ship to
+        <select name="state" required><option value="">Choose state</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut (not available)</option><option value="DC">District of Columbia</option><option value="DE">Delaware (not available)</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin (not available)</option><option value="WY">Wyoming</option></select>
+      </label>
+    </div>
+    <p class="total">Order total: <span data-total>$89.99</span></p>
+    <label class="suffolk" data-suffolk>
+      <input type="checkbox" name="notSuffolk" value="yes">
+      <span>I confirm this order is not shipping to Suffolk County, New York.</span>
+    </label>
+    <p class="err" data-buy-error role="alert"></p>
+    <div class="actions">
+      <button class="btn primary" type="submit" name="mode" value="payment">Buy now</button>
+    </div>
+    <p class="limits-note">We cannot ship to Connecticut, Delaware, or Wisconsin. We cannot sell or ship BioOne to Suffolk County, New York. Shipping is inside the United States only.</p>
+    <p class="call-alt">Or call or text <a href="tel:+12394513261">(239) 451-3261</a>. In Southwest Florida, you can add a jug to your next pump-out.</p>
+    <noscript><p class="call-alt">JavaScript is off, so open the <a href="https://buy.stripe.com/14A3cp2aBfBY6039Hj63K00">one-jug checkout</a> or call or text <a href="tel:+12394513261">(239) 451-3261</a>.</p></noscript>
+  </form>
 
 </div>
 

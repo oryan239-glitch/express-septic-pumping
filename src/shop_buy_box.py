@@ -19,6 +19,7 @@ SIZE = CFG["size"]
 CURRENCY = CFG["currency"]
 SUFFOLK = CFG["suffolkNotice"]
 CHECKOUT_ENABLED = bool(CFG.get("checkoutEnabled"))
+PAYMENT_LINKS = {str(k): v for k, v in (CFG.get("paymentLinks") or {}).items()}
 
 def money(cents):
   return f"${cents / 100:.2f}"
@@ -65,11 +66,13 @@ def _price_block():
   )
 
 def _stripe_form(PHONE, TEL):
-  """Used when checkoutEnabled is true in bioone-product.json."""
+  """Used when checkoutEnabled is true. Buy now goes to the matching Stripe payment link."""
   blocked = ",".join(BLOCKED)
+  links = json.dumps(PAYMENT_LINKS, separators=(",", ":"))
   return f'''
-  <form data-shop-buy data-unit-cents="{UNIT_CENTS}" data-ship-cents="{SHIP_CENTS}" data-ship-additional-cents="{SHIP_ADDITIONAL_CENTS}" data-blocked-states="{blocked}" action="/api/shop/checkout" method="post">
+  <form data-shop-buy data-unit-cents="{UNIT_CENTS}" data-ship-cents="{SHIP_CENTS}" data-ship-additional-cents="{SHIP_ADDITIONAL_CENTS}" data-blocked-states="{blocked}" data-payment-links='{links}'>
     {_price_block()}
+    <p class="price-break">Price: <span data-product-total>{money(UNIT_CENTS * MIN_QTY)}</span></p>
     <p class="ship">Shipping &amp; handling: <span data-ship-total>{money(shipping_cents(MIN_QTY))}</span></p>
     <div class="row">
       <label class="qty">Quantity
@@ -94,6 +97,7 @@ def _stripe_form(PHONE, TEL):
     </div>
     <p class="limits-note">{_blocked_sentence()} Shipping is inside the United States only.</p>
     <p class="call-alt">Or call or text <a href="tel:{TEL}">{PHONE}</a>. In Southwest Florida, you can add a jug to your next pump-out.</p>
+    <noscript><p class="call-alt">JavaScript is off, so open the <a href="{PAYMENT_LINKS.get("1", "#order")}">one-jug checkout</a> or call or text <a href="tel:{TEL}">{PHONE}</a>.</p></noscript>
   </form>
 '''
 
@@ -153,9 +157,8 @@ def offer_schema(url):
 
 def success_body(PHONE, TEL):
   return f'''
-<p class="lede">Thank you. If the payment went through, you will get a receipt from Stripe, and we will get your shipping details so we can send the jug.</p>
+<p class="lede">Thank you. Your order was received. We will ship to the address you gave at checkout.</p>
 <p>Questions about the order? Call or text <a href="tel:{TEL}">{PHONE}</a>.</p>
-<p>If you used a test card on this preview, no real charge was made and nothing will ship.</p>
 <p class="cta"><a class="btn primary" href="/shop/">Back to the shop</a> <a class="btn ghost" href="tel:{TEL}">Call {PHONE}</a></p>
 '''
 
