@@ -242,7 +242,7 @@ NAVL="".join(f'<a href="{h}">{t}</a>' for h,t in NAVITEMS)
 NAV="".join(f'<a href="/{s[0]}/">{htmllib.escape(s[1])}</a>' for s in SERVICES)+'<a href="/commercial-grease-trap-service/">Commercial Grease Trap Service</a>'
 VAL="<p class='values'>Honest, reliable and fair — great customer service is our top priority.</p>"
 EMERG="Night or day, we're available for emergencies. Call (239) 451-3261. For routine service, we can often make it same day when possible."
-CTA=f'<div class="cta"><a class="btn primary" href="tel:{TEL}">Call {PHONE}</a><a class="qlink" href="/contact/#book">Book routine service</a></div>'
+CTA=f'<div class="cta"><a class="btn primary" href="tel:{TEL}">Call {PHONE}</a><a class="qlink" href="/contact/#quote">Book routine service</a></div>'
 AVAIL="Call day or night for a backup. For routine pumping, ask about same-day availability."
 PRICE_COND="Standard pricing covers a pump-out that starts before [[CUTOFF]]. After-hours / emergency (after [[CUTOFF]]) pump-out: starting at [[AH_FROM]]. A [[TRAVEL]] travel fee applies to jobs more than [[TRAVEL_MIN]] minutes from our base in Estero; dispatch tells you on the call if it applies. Locating a buried lid depends on the site and is quoted on the call."
 PRICE_TABLE=("<div class='tw'><table class='ptable'><caption>Residential septic pump-out</caption><thead><tr><th scope='col'>Home size</th><th scope='col'>Standard</th></tr></thead><tbody>"
@@ -373,9 +373,14 @@ def page(path,title,desc,h1,body,extra=None,hero=None,lead="",trail=None,canonic
     fh_svc,fh_areas,fh_info="Services","Areas","Info"
     info_links=('<a href="/">Home</a><a href="/how-it-works/">How it works</a><a href="/septic-system-maintenance/">Septic maintenance</a><a href="/septic-filter-care/">Filter care</a><a href="/septic-filter-cleaning-service-areas/">Filter care service areas</a><a href="/why-we-pump-both-tanks-service-areas/">Why we pump both tanks</a><a href="/drain-field-dos-and-donts-service-areas/">Drain field do\'s and don\'ts</a><a href="/septic-bacteria-drain-field/">Good bacteria</a><a href="/first-time-septic-owner/">First-time septic guide</a><a href="/septic-maintenance-checklist/">Maintenance checklist</a><a href="/how-often-to-pump-septic-tank/">How often to pump</a><a href="/emergency-septic-backup/">Emergency backup</a><a href="/hurricane-and-flood-septic-prep/">Hurricane and flood prep</a><a href="/sewage-smell-in-yard-or-house/">Sewage smell</a><a href="/cant-find-septic-tank-lid/">Can\'t find the lid</a><a href="/rainy-season-septic/">Rainy season</a><a href="/southwest-florida-septic-cost-guide/">Cost guide</a><a href="/septic-myths/">Septic myths</a><a href="/grease-trap-pumping-service-areas/">Grease trap service areas</a><a href="/completed-jobs/">Completed jobs</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/accessibility/">Accessibility</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">SMS Terms</a>')
     crumb_aria="Breadcrumb"
-    mbar_book_href="/contact/#book"
+    mbar_book_href="/contact/#quote"
   H1A=' data-sth-field="headline"' if path=="/" else ""
   if JOB_LINKS.get(path) and "/completed-jobs/#" not in body: body=body+JOB_LINKS[path]
+  LEGAL_NO_FORM={"/privacy-policy/","/privacy/","/terms/","/accessibility/"}
+  closer_form=""
+  if (not hero) and ("id=\"quote-form\"" not in body) and path not in LEGAL_NO_FORM:
+    closer_form=SL.sms_optin_html(BR)+SL.quote_form_html(BR, QSERV, extra=QEXTRA)
+  closer_sec="" if hero else f'<section class="band closer"><div class="wrap"><h2>{closer_h2}</h2><p>{avail}</p>{cta}{closer_form}</div></section>'
   if not hero: body=f'<div class="wrap prose">{body}</div>'
   crumb=(crumbs_html(trail, crumb_aria) if trail else "")
   canon=canonical or (BASE+path)
@@ -395,12 +400,15 @@ def page(path,title,desc,h1,body,extra=None,hero=None,lead="",trail=None,canonic
 <header class="top"><div class="wrap bar"><a class="logo" href="{logo_href}" aria-label="{logo_aria}"><span class="mark">EXPRESS</span> <span class="sub">Septic Tank Pumping</span></a>
 <nav aria-label="{nav_aria}">{navl}</nav>{switch}<a class="hcall" href="tel:{TEL}"><span class="lbl">{call_lbl}</span> {PHONE}</a>
 <details class="menu"><summary aria-label="{menu_lbl}">Menu</summary><nav aria-label="{mob_aria}">{navl}{menu_switch}<a href="{'/es/#reservar' if is_es else '/contact/'}">{'Reservar' if is_es else 'Contact'}</a><a href="tel:{TEL}">{call_lbl} {PHONE}</a></nav></details></div></header>
-<main id="main">{top}<div class="body">{body}</div>{"" if hero else rev}{"" if hero else f'<section class="band closer"><div class="wrap"><h2>{closer_h2}</h2><p>{avail}</p>{cta}</div></section>'}</main>
+<main id="main">{top}<div class="body">{body}</div>{"" if hero else rev}{closer_sec}</main>
 <footer id="contact" class="foot"><div class="wrap fgrid"><div><p class="mark">EXPRESS</p><p>{NAME} LLC<br>23357 Olde Meadowbrook Circle, Estero, FL 34134<br><a href="tel:{TEL}">{PHONE}</a><br><a data-sth-field="email" href="{"mailto:"+EMAIL if EMAIL else "/contact/"}">{EMAIL or ("Enviar una solicitud" if is_es else "Send a request")}</a></p><p>{hours_p}</p><p>{tag_p}</p><p class="dot">USDOT 6673233</p>{('<p class="license-foot">'+lic_foot+'</p>') if lic_foot else ""}{"" if is_es else SL.sms_optin_html(BR)}</div>
 <div><p class="fh">{fh_svc}</p>{nav}</div><div><p class="fh">{fh_areas}</p>{foot}</div><div><p class="fh">{fh_info}</p>{info_links}</div></div></footer>
 <div class="mbar off" role="region" aria-label="{contact_aria}"><a class="btn primary" href="tel:{TEL}" aria-label="{call_lbl} {PHONE}">{call_lbl} <span class="ac">(239)&nbsp;</span>451-3261</a><a class="btn ghost" href="sms:{TEL}?&amp;body=BOOK" aria-label="{sms_aria}">{mbar_text}</a><a class="btn ghost" href="{mbar_book_href}">{book_mbar}</a></div></body></html>'''
   doc=doc.replace("<div class=\"body\"></div>","")
-  if 'id="book"' in body: doc=doc.replace('href="/contact/#book"','href="#book"')
+  if 'id="quote"' in doc:
+    doc=doc.replace('href="/contact/#quote"','href="#quote"').replace('href="/contact/#book"','href="#quote"')
+  elif 'id="book"' in body:
+    doc=doc.replace('href="/contact/#book"','href="#book"')
   if 'id="reservar"' in body: doc=doc.replace('href="/es/#reservar"','href="#reservar"')
   pre="../"*(path.count("/")-1) or "./"
   doc=doc.replace('href="/','href="'+pre).replace('src="/','src="'+pre).replace(', /assets',', '+pre+'assets').replace('srcset="/','srcset="'+pre).replace("href='/","href='"+pre).replace('imagesrcset="'+pre,'imagesrcset="'+pre)
