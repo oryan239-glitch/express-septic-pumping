@@ -415,7 +415,8 @@ REQUEST=f'''<div class="book" id="book"><p class="eyebrow">Book or call</p><h2>R
 <li class="path"><p class="pk">Grease trap for a restaurant or kitchen</p><p>One-time pump-outs or a recurring schedule. Call to set it up.</p><a class="btn ghost" href="tel:{TEL}">Call {PHONE}</a> <a class="txtlink" href="/commercial-grease-trap-service/">Grease trap service</a></li>
 </ol></div>'''
 QSERV=["Septic tank pumping","Emergency / after-hours backup","Grease trap & interceptor pumping","Filter cleaning","Septic inspection","Riser installation","Repair or drain field (quote)","Something else / not sure"]
-REQUEST=REQUEST+(SL.sms_optin_html(BR)+SL.quote_form_html(BR, QSERV))
+QEXTRA=[{"name":"bedrooms","label":"Number of bedrooms","type":"select","required":True,"placeholder":"Choose…","options":["1–3 bedrooms","4 bedrooms","5 bedrooms","6+ bedrooms","Not sure"]}]
+REQUEST=REQUEST+(SL.sms_optin_html(BR)+SL.quote_form_html(BR, QSERV, extra=QEXTRA))
 ZIPBOX='''<div class="zip" data-zip><h3>Check your ZIP</h3><form data-zipform novalidate><label for="zipin">5-digit ZIP code</label><div class="zrow"><input id="zipin" inputmode="numeric" maxlength="5" autocomplete="postal-code" pattern="[0-9]{5}"><button class="btn primary" type="submit">Check</button></div></form><p class="zres" aria-live="polite"></p></div>'''
 ROUTE='<svg class="route" viewBox="0 0 600 160" aria-hidden="true" focusable="false"><path d="M10 140 C 90 140, 110 40, 200 60 S 330 140, 400 90 S 520 20, 590 30"/><circle cx="10" cy="140" r="5"/><circle cx="590" cy="30" r="5"/></svg>'
 HERO_PIC=('<picture><source media="(max-width:959px)" srcset="/assets/img/home/hero-truck-m-480.webp 480w, /assets/img/home/hero-truck-m-780.webp 780w, /assets/img/home/hero-truck-m-1170.webp 1170w" sizes="100vw" width="1170" height="731">'

@@ -37,7 +37,7 @@ async function readBody(request) {
   if (ct.includes('application/json')) { return await request.json(); }
   if (ct.includes('application/x-www-form-urlencoded') || ct.includes('multipart/form-data')) {
     const fd = await request.formData(); const o = {}; const extras = {};
-    const known = new Set(['name', 'phone', 'email', 'address', 'service', 'details', 'sms_consent', 'company_website']);
+    const known = new Set(['name', 'phone', 'email', 'address', 'bedrooms', 'service', 'details', 'sms_consent', 'company_website']);
     for (const [k, v] of fd.entries()) { if (typeof v !== 'string') continue; if (known.has(k)) o[k] = v; else extras[k] = v; }
     o.sms_consent = o.sms_consent === 'yes' || o.sms_consent === 'on' || o.sms_consent === 'true';
     o.extras = extras; o.page = request.headers.get('referer') || ''; o.nojs = true;
@@ -86,9 +86,13 @@ export async function onRequestPost({ request, env }) {
   if (name.length < 2) bad.push('name');
   if (digits.length < 10 || digits.length > 15) bad.push('phone');
   if (address.length < 5) bad.push('address');
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) bad.push('email');
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) bad.push('email');
+  const BEDROOM_OPTS = ['1–3 bedrooms', '4 bedrooms', '5 bedrooms', '6+ bedrooms', 'Not sure'];
+  const extrasIn = (d.extras && typeof d.extras === 'object' && !Array.isArray(d.extras)) ? d.extras : {};
+  const bedrooms = clean(d.bedrooms || extrasIn['Number of bedrooms'] || extrasIn.bedrooms || '', 40);
+  if (!BEDROOM_OPTS.includes(bedrooms)) bad.push('bedrooms');
   if (bad.length) {
-    const labels = { name: 'your name', phone: 'a valid phone number', address: 'the service address', email: 'a valid email address (or leave it blank)' };
+    const labels = { name: 'your name', phone: 'a valid phone number', address: 'the service address', email: 'a valid email address', bedrooms: 'the number of bedrooms' };
     return fail(400, 'Please check ' + bad.map((b) => labels[b]).join(', ') + '.', { fields: bad });
   }
   const extras = {};
@@ -96,6 +100,7 @@ export async function onRequestPost({ request, env }) {
     let n = 0;
     for (const [k, v] of Object.entries(d.extras)) { if (n++ >= 10) break; const kk = clean(k, 60); const vv = clean(typeof v === 'string' ? v : '', 300); if (kk && vv) extras[kk] = vv; }
   }
+  if (bedrooms) extras['Number of bedrooms'] = bedrooms;
   let pageUrl = clean(d.page, 300);
   const submittedAt = nyTime();
 
@@ -103,8 +108,8 @@ export async function onRequestPost({ request, env }) {
   const subject = `${CFG.brand} website quote request - ${name}`;
   const lines = [
     `Brand: ${CFG.brand}`, `Website: ${CFG.site}`, `Page: ${pageUrl || '(unknown)'}`, `Submitted: ${submittedAt}`, '',
-    `Name: ${name}`, `Mobile phone: ${phone}`, `Email: ${email || '(not given)'}`, `Service address: ${address}`, `Service: ${service || '(not selected)'}`,
-    ...Object.entries(extras).map(([k, v]) => `${k}: ${v}`),
+    `Name: ${name}`, `Mobile phone: ${phone}`, `Email: ${email}`, `Service address: ${address}`, `Number of bedrooms: ${bedrooms}`, `Service: ${service || '(not selected)'}`,
+    ...Object.entries(extras).filter(([k]) => k !== 'Number of bedrooms').map(([k, v]) => `${k}: ${v}`),
     `Details: ${details || '(none)'}`, '',
     `SMS consent checkbox: ${consent ? 'CHECKED (agreed to receive text messages)' : 'not checked (no text messages)'}`,
     ...(consentText ? [`Consent wording shown: ${consentText}`] : []),
@@ -114,8 +119,8 @@ export async function onRequestPost({ request, env }) {
   const smBody = {
     subject, message_text: messageText, from_name: name,
     ...(email ? { from_email: email } : {}),
-    json_data: { brand: CFG.brand, source: 'website-form', site: CFG.site, page: pageUrl, submitted_at: submittedAt, name, phone, email, address, service, details, extras, sms_consent: consent ? 'yes' : 'no', sms_consent_text: consentText },
-    jobData: { contact_first: first, contact_last: last, ...(email ? { email } : {}), mobile: phone, job_address: address, job_description: [service, details].filter(Boolean).join(' - ') },
+    json_data: { brand: CFG.brand, source: 'website-form', site: CFG.site, page: pageUrl, submitted_at: submittedAt, name, phone, email, address, bedrooms, service, details, extras, sms_consent: consent ? 'yes' : 'no', sms_consent_text: consentText },
+    jobData: { contact_first: first, contact_last: last, ...(email ? { email } : {}), mobile: phone, job_address: address, job_description: [service, bedrooms, details].filter(Boolean).join(' - ') },
   };
 
   const results = { servicem8: false, email: false, confirm: false };

@@ -43,11 +43,12 @@
 </style><div class="quote-wrap" id="quote"><div class="form-card request-card">
 <h2>Request service or a quote</h2>
 <p class="form-intro">Send us your request and we'll confirm your appointment.</p>
-<form class="quote-form" id="quote-form" action="/api/lead" method="post" data-api="/api/lead" data-to="expressseptictankpumping@gmail.com" data-tel="+12394513261" data-phone="(239) 451-3261" data-brand="Express Septic Tank Pumping" data-subject="Quote request" data-extra="">
+<form class="quote-form" id="quote-form" action="/api/lead" method="post" data-api="/api/lead" data-to="expressseptictankpumping@gmail.com" data-tel="+12394513261" data-phone="(239) 451-3261" data-brand="Express Septic Tank Pumping" data-subject="Quote request" data-extra="bedrooms|Number of bedrooms">
 <div class="qf-row"><label for="qf-name">Name</label><input id="qf-name" name="name" autocomplete="name" required></div>
 <div class="qf-row"><label for="qf-phone">Mobile phone</label><input id="qf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-<div class="qf-row"><label for="qf-email">Email <span class="opt">(optional)</span></label><input id="qf-email" name="email" type="email" autocomplete="email"></div>
+<div class="qf-row"><label for="qf-email">Email</label><input id="qf-email" name="email" type="email" autocomplete="email" required></div>
 <div class="qf-row"><label for="qf-addr">Service address</label><input id="qf-addr" name="address" autocomplete="street-address" required></div>
+<div class="qf-row"><label for="qf-bedrooms">Number of bedrooms</label><select id="qf-bedrooms" name="bedrooms" required><option value="" selected disabled>Choose…</option><option>1–3 bedrooms</option><option>4 bedrooms</option><option>5 bedrooms</option><option>6+ bedrooms</option><option>Not sure</option></select></div>
 <div class="qf-row"><label for="qf-svc">What do you need?</label><select id="qf-svc" name="service"><option>Septic tank pumping</option><option>Emergency / after-hours backup</option><option>Grease trap &amp; interceptor pumping</option><option>Filter cleaning</option><option>Septic inspection</option><option>Riser installation</option><option>Repair or drain field (quote)</option><option>Something else / not sure</option></select></div>
 <div class="qf-row"><label for="qf-msg">Details <span class="opt">(optional)</span></label><textarea id="qf-msg" name="details" rows="4"></textarea></div>
 <div class="qf-hp" aria-hidden="true"><label>Leave this field empty <input name="company_website" tabindex="-1" autocomplete="off"></label></div>
@@ -69,7 +70,7 @@ ev.preventDefault();
 if(f.reportValidity&&!f.reportValidity()){say('Please fill in the highlighted fields.',1);return;}
 var cb=document.getElementById('sms-consent-checkbox'),c=cb&&cb.checked;
 var ex={};(f.dataset.extra||'').split(',').filter(Boolean).forEach(function(p){var q=p.split('|');ex[q[1]]=g(q[0]);});
-var d={name:g('name'),phone:g('phone'),email:g('email'),address:g('address'),service:g('service'),details:g('details'),extras:ex,
+var d={name:g('name'),phone:g('phone'),email:g('email'),address:g('address'),bedrooms:g('bedrooms'),service:g('service'),details:g('details'),extras:ex,
 sms_consent:!!c,sms_consent_text:document.querySelector('#sms-consent span').textContent.trim(),
 company_website:g('company_website'),elapsed_ms:Date.now()-t0,page:location.href};
 btn.disabled=true;say('Sending your request…');

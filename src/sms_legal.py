@@ -66,7 +66,9 @@ def _extra_html(extra):
     desc = f' aria-describedby="qf-{x["name"]}-hint"' if x.get("hint") else ""
     t = x.get("type", "text")
     if t == "select":
-      ctl = f'<select id="qf-{x["name"]}" name="{x["name"]}"{req}{desc}>' + "".join(f"<option>{_e(o)}</option>" for o in x["options"]) + "</select>"
+      ph = x.get("placeholder")
+      ph_html = f'<option value="" selected disabled>{_e(ph)}</option>' if ph else ""
+      ctl = f'<select id="qf-{x["name"]}" name="{x["name"]}"{req}{desc}>' + ph_html + "".join(f"<option>{_e(o)}</option>" for o in x["options"]) + "</select>"
     elif t == "textarea":
       ctl = f'<textarea id="qf-{x["name"]}" name="{x["name"]}" rows="3"{req}{desc}></textarea>'
     else:
@@ -82,9 +84,10 @@ def _form_fields_html(b, services, extra, svc_label):
   opts = "".join(f'<option>{_e(s)}</option>' for s in services)
   return f'''<div class="qf-row"><label for="qf-name">Name</label><input id="qf-name" name="name" autocomplete="name" required></div>
 <div class="qf-row"><label for="qf-phone">Mobile phone</label><input id="qf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-<div class="qf-row"><label for="qf-email">Email <span class="opt">(optional)</span></label><input id="qf-email" name="email" type="email" autocomplete="email"></div>
+<div class="qf-row"><label for="qf-email">Email</label><input id="qf-email" name="email" type="email" autocomplete="email" required></div>
 <div class="qf-row"><label for="qf-addr">Service address</label><input id="qf-addr" name="address" autocomplete="street-address" required></div>
-<div class="qf-row"><label for="qf-svc">{svc_label or "What do you need?"}</label><select id="qf-svc" name="service">{opts}</select></div>{_extra_html(extra)}
+{_extra_html(extra)}
+<div class="qf-row"><label for="qf-svc">{svc_label or "What do you need?"}</label><select id="qf-svc" name="service">{opts}</select></div>
 <div class="qf-row"><label for="qf-msg">Details <span class="opt">(optional)</span></label><textarea id="qf-msg" name="details" rows="4"></textarea></div>'''
 
 def _quote_form_api_html(b, services, extra=None, heading=None, intro=None, subject="Quote request", svc_label=None):
@@ -117,7 +120,7 @@ ev.preventDefault();
 if(f.reportValidity&&!f.reportValidity()){{say('Please fill in the highlighted fields.',1);return;}}
 var cb=document.getElementById('sms-consent-checkbox'),c=cb&&cb.checked;
 var ex={{}};(f.dataset.extra||'').split(',').filter(Boolean).forEach(function(p){{var q=p.split('|');ex[q[1]]=g(q[0]);}});
-var d={{name:g('name'),phone:g('phone'),email:g('email'),address:g('address'),service:g('service'),details:g('details'),extras:ex,
+var d={{name:g('name'),phone:g('phone'),email:g('email'),address:g('address'),bedrooms:g('bedrooms'),service:g('service'),details:g('details'),extras:ex,
 sms_consent:!!c,sms_consent_text:document.querySelector('#sms-consent span').textContent.trim(),
 company_website:g('company_website'),elapsed_ms:Date.now()-t0,page:location.href}};
 btn.disabled=true;say('Sending your request\u2026');
