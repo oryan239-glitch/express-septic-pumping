@@ -3,6 +3,8 @@
 import json, os, shutil, re, html as htmllib
 from datetime import date
 TODAY=date.today().isoformat()
+# shop preview branch only. Must remain False on main / production deploys.
+PREVIEW=True
 def plain(s):
   return re.sub(r'<[^>]+>','',s)
 def crumbs_ld(items):
@@ -48,6 +50,7 @@ def fill_prices(s):
   if left: raise SystemExit("unfilled price tokens: "+",".join(sorted(set(left))))
   return s
 import sys as _sys; _sys.path.insert(0, "src"); import sms_legal as SL
+import bioone_note as BN
 BR = SL.Brand("Express Septic Tank Pumping", "(239) 451-3261", "+12394513261", "expressseptictankpumping@gmail.com",
   "23357 Olde Meadowbrook Circle", "Estero", "FL", "34134", "https://expresssepticpumping.com",
   service="septic tank pumping, grease trap pumping, and related local services",
@@ -237,7 +240,7 @@ def photo(sid,alt):
   if os.path.exists(f"assets/img/{sid}.jpg"):
     return f'<figure class="shot" data-photo-slot="{sid}"><img src="/assets/img/{sid}.jpg" alt="{alt}" loading="lazy" width="1600" height="1000"></figure>'
   return ""
-NAVITEMS=[("/residential-septic-tank-pumping/","Residential"),("/commercial-grease-trap-service/","Grease traps"),("/septic-tank-riser-installation/","Risers"),("/septic-repair/","Repairs"),("/service-area/","Service area"),("/about/","About"),("/faq/","FAQ")]
+NAVITEMS=[("/residential-septic-tank-pumping/","Residential"),("/commercial-grease-trap-service/","Grease traps"),("/septic-tank-riser-installation/","Risers"),("/septic-repair/","Repairs"),("/service-area/","Service area"),("/about/","About"),("/faq/","FAQ"),("/shop/","Shop")]
 NAVL="".join(f'<a href="{h}">{t}</a>' for h,t in NAVITEMS)
 NAV="".join(f'<a href="/{s[0]}/">{htmllib.escape(s[1])}</a>' for s in SERVICES)+'<a href="/commercial-grease-trap-service/">Commercial Grease Trap Service</a>'
 VAL="<p class='values'>Honest, reliable and fair — great customer service is our top priority.</p>"
@@ -295,6 +298,7 @@ ES_NAVITEMS=[
   ("/es/reemplazo-campo-de-drenaje/","Campo de drenaje"),
   ("/es/cuidado-filtro-septico/","Filtro"),
   ("/es/guia-primeros-duenos-tanque-septico/","Guía"),
+  ("/shop/","Shop"),
 ]
 NAVL_ES="".join(f'<a href="{h}">{t}</a>' for h,t in ES_NAVITEMS)
 NAV_ES=(
@@ -346,7 +350,7 @@ def page(path,title,desc,h1,body,extra=None,hero=None,lead="",trail=None,canonic
     hours_p="Abierto las 24 horas, los 7 días de la semana."
     tag_p="Empresa de dueño operador y asegurada. Vamos a su casa o negocio."
     fh_svc,fh_areas,fh_info="Servicios","Áreas","Información"
-    info_links=('<a href="/es/">Inicio</a>'
+    info_links=('<a href="/es/">Inicio</a><a href="/shop/">Shop BioOne (en inglés)</a>'
       '<a href="/es/bombeo-residencial-de-tanque-septico/">Bombeo residencial</a>'
       '<a href="/es/emergencia-tanque-septico/">Emergencias</a>'
       '<a href="/es/inspeccion-con-bombeo-de-tanque-septico/">Inspección con bombeo</a>'
@@ -371,11 +375,13 @@ def page(path,title,desc,h1,body,extra=None,hero=None,lead="",trail=None,canonic
     hours_p="Open 24 hours, 7 days a week."
     tag_p="Owner-operated and insured. We come to you."
     fh_svc,fh_areas,fh_info="Services","Areas","Info"
-    info_links=('<a href="/">Home</a><a href="/how-it-works/">How it works</a><a href="/septic-system-maintenance/">Septic maintenance</a><a href="/septic-filter-care/">Filter care</a><a href="/septic-filter-cleaning-service-areas/">Filter care service areas</a><a href="/why-we-pump-both-tanks-service-areas/">Why we pump both tanks</a><a href="/drain-field-dos-and-donts-service-areas/">Drain field do\'s and don\'ts</a><a href="/septic-bacteria-drain-field/">Good bacteria</a><a href="/first-time-septic-owner/">First-time septic guide</a><a href="/septic-maintenance-checklist/">Maintenance checklist</a><a href="/how-often-to-pump-septic-tank/">How often to pump</a><a href="/emergency-septic-backup/">Emergency backup</a><a href="/hurricane-and-flood-septic-prep/">Hurricane and flood prep</a><a href="/sewage-smell-in-yard-or-house/">Sewage smell</a><a href="/cant-find-septic-tank-lid/">Can\'t find the lid</a><a href="/rainy-season-septic/">Rainy season</a><a href="/southwest-florida-septic-cost-guide/">Cost guide</a><a href="/septic-myths/">Septic myths</a><a href="/grease-trap-pumping-service-areas/">Grease trap service areas</a><a href="/completed-jobs/">Completed jobs</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/accessibility/">Accessibility</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">SMS Terms</a>')
+    info_links=('<a href="/">Home</a><a href="/shop/">Shop BioOne</a><a href="/how-it-works/">How it works</a><a href="/septic-system-maintenance/">Septic maintenance</a><a href="/septic-filter-care/">Filter care</a><a href="/septic-filter-cleaning-service-areas/">Filter care service areas</a><a href="/why-we-pump-both-tanks-service-areas/">Why we pump both tanks</a><a href="/drain-field-dos-and-donts-service-areas/">Drain field do\'s and don\'ts</a><a href="/septic-bacteria-drain-field/">Good bacteria</a><a href="/first-time-septic-owner/">First-time septic guide</a><a href="/septic-maintenance-checklist/">Maintenance checklist</a><a href="/how-often-to-pump-septic-tank/">How often to pump</a><a href="/emergency-septic-backup/">Emergency backup</a><a href="/hurricane-and-flood-septic-prep/">Hurricane and flood prep</a><a href="/sewage-smell-in-yard-or-house/">Sewage smell</a><a href="/cant-find-septic-tank-lid/">Can\'t find the lid</a><a href="/rainy-season-septic/">Rainy season</a><a href="/southwest-florida-septic-cost-guide/">Cost guide</a><a href="/septic-myths/">Septic myths</a><a href="/grease-trap-pumping-service-areas/">Grease trap service areas</a><a href="/completed-jobs/">Completed jobs</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/accessibility/">Accessibility</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">SMS Terms</a>')
     crumb_aria="Breadcrumb"
     mbar_book_href="/contact/#quote"
   H1A=' data-sth-field="headline"' if path=="/" else ""
   if JOB_LINKS.get(path) and "/completed-jobs/#" not in body: body=body+JOB_LINKS[path]
+  _bn=BN.page_append(path, CITIES_ALL)
+  if _bn: body=body+(_bn if not hero else sec(_bn))
   LEGAL_NO_FORM={"/privacy-policy/","/privacy/","/terms/","/accessibility/"}
   closer_form=""
   if (not hero) and ("id=\"quote-form\"" not in body) and path not in LEGAL_NO_FORM:
@@ -388,10 +394,13 @@ def page(path,title,desc,h1,body,extra=None,hero=None,lead="",trail=None,canonic
   pnote=("Abierto las 24 horas, los 7 días · Despacho confirma cada cita por teléfono o mensaje de texto." if is_es else "Open 24 hours, 7 days · Owner-operated from Estero · Dispatch confirms every appointment by phone or text.")
   top=hero if hero else f'<section class="phead"><div class="wrap">{crumb}<p class="eyebrow">Express Septic Tank Pumping</p><h1>{eh}</h1>{lead}{cta}<p class="pnote">{pnote}</p></div></section>'
   if hero: top=top.replace("<h1>",f"<h1{H1A}>",1)
+  robots_meta=ROBOTS.get(path,"")
+  if PREVIEW and "noindex" not in robots_meta:
+    robots_meta='<meta name="robots" content="noindex, nofollow">'
   menu_switch=(f'<a href="{ES_PAIRS[path]}" lang="es" hreflang="es">Español</a>' if (path in ES_PAIRS and not is_es) else (f'<a href="{EN_PAIRS[path]}" lang="en" hreflang="en">English</a>' if (path in EN_PAIRS and is_es) else ""))
   doc=f'''<!doctype html><html lang="{html_lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ESN48M0VEZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-ESN48M0VEZ');</script>
-<title>{et}</title><meta name="description" content="{ed}"><link rel="canonical" href="{canon}">{hreflang_html}{ROBOTS.get(path,"")}<meta name="theme-color" content="#faf8f4">
+<title>{et}</title><meta name="description" content="{ed}"><link rel="canonical" href="{canon}">{hreflang_html}{robots_meta}<meta name="theme-color" content="#faf8f4">
 <meta property="og:title" content="{et}"><meta property="og:description" content="{ed}"><meta property="og:url" content="{BASE}{path}"><meta property="og:type" content="website"><meta property="og:image" content="{BASE}/assets/img/truck-wide-1536.webp">
 {('<link rel="preload" as="image" media="(max-width:959px)" href="/assets/img/home/hero-truck-m-780.webp" imagesrcset="/assets/img/home/hero-truck-m-480.webp 480w, /assets/img/home/hero-truck-m-780.webp 780w, /assets/img/home/hero-truck-m-1170.webp 1170w" imagesizes="100vw">'
      '<link rel="preload" as="image" media="(min-width:960px)" href="/assets/img/home/hero-truck-1200.webp" imagesrcset="/assets/img/home/hero-truck-800.webp 800w, /assets/img/home/hero-truck-1200.webp 1200w, /assets/img/home/hero-truck-1600.webp 1600w" imagesizes="55vw">') if hero else ''}
@@ -615,7 +624,7 @@ def city_plus_page(c,county,a,b):
    f"For a backup, call <a href='tel:{TEL}'>{PHONE}</a> day or night. For routine pumping, request a time online and we'll contact you to confirm.</p>"
    f"<ul class='facts'><li><b>Services:</b> residential and commercial septic pumping, septic repairs, drain field replacement, <a href='/lift-station-pumping/'>lift station pumping</a>, septic tank risers, <a href='/grease-trap-pumping/'>grease trap and interceptor pumping</a>, septic inspections</li><li><b>Price:</b> residential pumping from [[STD1]]; after-hours pumping [[AH_RANGE]]; septic inspection with pump-out [[INSPECT]]; 6-inch risers [[RISER]] each; buried-lid locating/digging quoted on the call</li><li><b>Hours:</b> open 24 hours, 7 days a week</li><li><b>Based in:</b> Estero, serving {c} and the rest of {county}</li><li><b>Credentials:</b> pumping by Express's own crew; plumbing and drain field work under a contracted Florida Certified Plumbing Contractor (<a href='/about/#credentials'>who holds which credential</a>)</li></ul></div>"))
   body=(quick+photo(slug(c),f"Septic tank pumping job in {c}, FL")+cp["local"]+jobs_block(c)+
-   f"<h2>What septic pumping costs in {c}</h2>"+PRICE_PANEL+LID_ASK+
+   f"<h2>What septic pumping costs in {c}</h2>"+PRICE_PANEL+BN.after_pricing(path, c, abs(hash(c)) % 10)+LID_ASK+
    (cp["svc_cards"] if "svc_cards" in cp else city_svc_cards(c) if cp.get("svc_enriched") else (f"<h2>Septic services in {c}</h2><ul class='cards'>"+"".join(f'<li><a href="/{s[0]}/">{htmllib.escape(s[1])}</a></li>' for s in SERVICES)+"<li><a href='/commercial-grease-trap-service/'>Commercial Grease Trap Service</a></li></ul>"))
    +f"<h2>Signs your tank needs pumping</h2><p>Slow drains, gurgling pipes, sewage odors outside, or soggy, extra-green grass over the drain field. If it's been 3 to 5 years since your last pump-out, or you don't know, it's time to call.</p>"
    +REQUEST+f"<h2>{c} septic questions</h2>"+"".join(f"<h3>{q}</h3><p>{x}</p>" for q,x in faq)+
@@ -704,14 +713,14 @@ HOME_FAQ_HTML=("<div class='faq'><p class='eyebrow'>FAQ</p><h2>Common questions<
 page("/","Septic Tank Pumping Southwest Florida | Bonita Springs, Estero, Fort Myers | Express Septic",
  "Owner-operated septic tank pumping in Southwest Florida: Bonita Springs, Estero, Naples, Fort Myers, Cape Coral & Lehigh Acres. Grease trap service too. Call (239) 451-3261.",
  "Septic tank pumping in Southwest Florida",
- sec(NEED,"svc")+sec(FEAT,"alt work")+sec(PRICE_SEC,"priceband")+sec(PROCESS,"process")+sec(REVS_SEC,"alt revsec")+sec(AREAS_SEC,"areasec")
+ sec(NEED,"svc")+sec(BN.home(),"bioone")+sec(FEAT,"alt work")+sec(PRICE_SEC,"priceband")+sec(PROCESS,"process")+sec(REVS_SEC,"alt revsec")+sec(AREAS_SEC,"areasec")
  +sec(REQUEST,"bookband")+sec(OWNER_SEC,"warm")+sec(HOME_FAQ_HTML,"hfaq"),hero=HERO,extra=faq_ld(HOME_FAQ))
 RES_EXTRA=("<h2>What happens during a visit</h2>"+LIDS+"<ol><li><strong>We locate the tank.</strong> We find the tank and its lid or access port. If the lid is buried, we dig to reach it, and that work is quoted on the call.</li><li><strong>We pump it out.</strong> The truck pumps the liquid, sludge and scum out of the tank.</li><li><strong>We tell you what we saw.</strong> You'll hear about anything that looks like it needs attention.</li></ol>"
  "<h2>How to prepare</h2><ul><li>If you know where the lid is, mark it or tell us when you call.</li><li>Make sure the truck can get close: clear the driveway and keep vehicles off the drain field.</li><li>Keep pets inside and unlock any gates.</li><li>Have your last pumping date handy if you know it.</li></ul>"
  "<h2>What affects the price</h2><ul><li>Tank size and how full it is</li><li>Access: how far the truck has to reach and whether the lid is buried and needs locating or digging</li><li>Location within our service area</li><li>After-hours pumping: [[AH_RANGE]]</li></ul>"
  "<div class='price-slot'><p class='pp'>Residential septic pumping starting at [[STD1]]</p><p>Your final quote depends on tank size, tank access, and whether the lid needs locating or digging. After-hours pumping is [[AH_RANGE]]. Call to confirm for your tank.</p></div>"
  "<p>Call <a href='tel:"+TEL+"'>"+PHONE+"</a> to confirm pricing for your tank.</p>")
-EXTRA["residential-septic-tank-pumping"]="<div class='price-slot'><p class='pp'>Residential septic pumping starting at [[STD1]]</p><p>Your final quote depends on tank size, tank access, and whether the lid needs locating or digging. After-hours pumping is [[AH_RANGE]]. Call to confirm for your tank.</p></div>"+RES_EXTRA+EXTRA.get("residential-septic-tank-pumping","")
+EXTRA["residential-septic-tank-pumping"]="<div class='price-slot'><p class='pp'>Residential septic pumping starting at [[STD1]]</p><p>Your final quote depends on tank size, tank access, and whether the lid needs locating or digging. After-hours pumping is [[AH_RANGE]]. Call to confirm for your tank.</p></div>"+BN.after_pricing("/residential-septic-tank-pumping/")+RES_EXTRA+EXTRA.get("residential-septic-tank-pumping","")
 
 LIFT_FAQ=[
  ("Do you pump lift stations?","Yes. Lift station work is quoted after we inspect the system. Call (239) 451-3261."),
@@ -919,6 +928,7 @@ for c,(county,a,b) in CITY.items():
    f"<h2>Septic Tank Cleaning {c}</h2><p>Septic tank cleaning in {c} removes the sludge and scum that build up over time and helps protect your drain field.</p><h2>Septic Service in {c}, FL</h2><p>For septic service in {c}, FL, tap to call, or book routine pumping online.</p>"
    f"<h2>Septic Services in {c}</h2><ul class='cards'>"+"".join(f'<li><a href="/{s[0]}/">{s[1]} in {c}</a></li>' for s in SERVICES)+"</ul>"
    f"<h2>Signs Your {c} Septic Tank Needs Pumping</h2><p>Slow drains, gurgling, odors outside, or soggy ground over the drain field. If it's been 3–5 years since your last pump-out, it's time to call.</p>"
+   +BN.after_pricing(f"/{slug(c)}/", c, abs(hash(c)) % 10)+
    f"<p><a href='/'>Back to Express Septic Tank Pumping home</a> · Call <a href='tel:{TEL}'>{PHONE}</a> for a quote in {c}.</p>"
    +GREASE_SEE.get(c,"")+FILTER_SEE.get(c,"")+BOTH_SEE.get(c,"")+DRAIN_SEE.get(c,"")+
    "<h2>Nearby Areas We Serve</h2><ul class='cards'>"+"".join(f'<li><a href="/{slug(x)}/">{x}</a></li>' for x in near)+"</ul>")
@@ -942,7 +952,7 @@ for c,(county,a,b) in CITY.items():
      "<p>Our crew reaches Captiva from the mainland by the Sanibel Causeway, then continues north from <a href='/septic-tank-pumping-sanibel-fl/'>Sanibel</a> across the Blind Pass Bridge. This page covers Captiva Island, the island connected by road from Sanibel.</p>"
      "<h2>Do you offer 24-hour septic pumping on Captiva?</h2>"
      f"<p>Yes. Express is open 24 hours, 7 days a week. For a backup, call <a href='tel:{TEL}'>{PHONE}</a> day or night and stop running water until we arrive. After-hours pumping is [[AH_RANGE]].</p>"
-     +f"<h2>What septic pumping costs on Captiva</h2>"+PRICE_PANEL
+     +f"<h2>What septic pumping costs on Captiva</h2>"+PRICE_PANEL+BN.after_pricing(cap_path, "Captiva", 1)
      +city_svc_cards("Captiva")
      +"<h2>Captiva septic questions</h2>"+"".join(f"<h3>{q}</h3><p>{x}</p>" for q,x in cap_faq)
      +"<h2>Nearby areas we serve</h2><ul class='cards'>"
@@ -4311,7 +4321,7 @@ es_page("/es/bombeo-residencial-de-tanque-septico/",
  "<p>Si conoce la tapa, márquela o cuéntenoslo cuando llame. Deje el camino despejado para el camión y no deje vehículos sobre el campo de drenaje. Meta a perros y gatos, y deje abiertos los portones que tengamos que cruzar. Si recuerda la fecha del último bombeo, téngala a mano. Eso agiliza la visita; no es un requisito para pedirnos el servicio.</p>"
  "<h2>¿Qué hace que el precio suba o baje?</h2>"
  "<p>Cuentan el tamaño del tanque y qué tan lleno está, la distancia que debe alcanzar la manguera, y si hay que buscar o excavar una tapa enterrada. También influye si la visita es fuera de horario: ese bombeo es [[AH_RANGE_ES]]. El punto de partida residencial es [[STD1]]; se lo confirmamos por teléfono para su tanque, no con una calculadora en la página.</p>"
- +PRICE_TABLE_ES+
+ +PRICE_TABLE_ES+BN.after_pricing("/es/bombeo-residencial-de-tanque-septico/")+
  "<h2>¿De qué tamaño suele ser el tanque de una casa?</h2>"
  "<p>En muchas viviendas de aquí el tanque anda entre unos 750 y 1,500 galones. Eso no es una medida de su predio: el tamaño real se confirma en la visita o con un permiso o plano, si lo tiene. Un tanque más grande, o uno al que cuesta llegar, puede cambiar el total. El [[STD1]] publicado es el punto de partida para el tanque residencial típico de una a tres recámaras, no una tarifa plana para cualquier depósito.</p>"
  "<h2>¿Este precio cubre un tanque comercial grande?</h2>"
@@ -4538,11 +4548,19 @@ es_page("/es/guia-primeros-duenos-tanque-septico/",
  "<div class='book' id='reservar'><p><a class='btn primary' href='tel:"+TEL+"'>Llamar "+PHONE+"</a> <a class='btn ghost' href='"+BOOK+"'>Solicitar el primer bombeo</a></p></div>",
  ESFT_FAQ, "Guía para dueños nuevos")
 
+# Preview shop pages (BioOne product + Florida sample only).
+import shop_pages
+shop_pages.build(page, crumbs_html, crumbs_ld, faq_ld, BASE, PHONE, TEL)
+
 open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{BASE}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in PAGES)+"</urlset>\n")
 
 # Sitemap index: static pages + ServiceTechHub Project Showcase (served by functions/ once configured)
 open("sitemap-index.xml","w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>{BASE}/sitemap.xml</loc></sitemap></sitemapindex>\n')
-open("robots.txt","w").write("User-agent: *\nAllow: /\n\n""User-agent: GPTBot\nAllow: /\n\n""User-agent: PerplexityBot\nAllow: /\n\n""User-agent: ClaudeBot\nAllow: /\n\n""User-agent: Google-Extended\nAllow: /\n\n""User-agent: OAI-SearchBot\nAllow: /\n\n"f"Sitemap: {BASE}/sitemap-index.xml\nSitemap: {BASE}/sitemap.xml\n")
+if PREVIEW:
+  open("robots.txt","w").write("User-agent: *\nDisallow: /\n")
+  open("_headers","w").write("/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Robots-Tag: noindex, nofollow\n")
+else:
+  open("robots.txt","w").write("User-agent: *\nAllow: /\n\n""User-agent: GPTBot\nAllow: /\n\n""User-agent: PerplexityBot\nAllow: /\n\n""User-agent: ClaudeBot\nAllow: /\n\n""User-agent: Google-Extended\nAllow: /\n\n""User-agent: OAI-SearchBot\nAllow: /\n\n"f"Sitemap: {BASE}/sitemap-index.xml\nSitemap: {BASE}/sitemap.xml\n")
 print("\n".join(PAGES))
 # llms.txt: plain-text facts for AI assistants (same NAP and prices as the pages).
 LL=[f"# {NAME}","",f"> Owner-operated septic tank pumping company based in Estero, Florida, serving Lee, Collier and Charlotte County plus LaBelle (Hendry County). Residential septic pumping starts at [[STD1]].","",

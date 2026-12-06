@@ -1,0 +1,163 @@
+from .common import a, LABEL, FAQ, SDS, EPA_FS, PRODUCT, POISON
+
+IA_T = "https://www.iowadnr.gov/environmental-protection/water-quality/private-sewage-disposal-and-septage/time-transfer"
+IA_N = "https://www.iowadnr.gov/news-release/2026-09-17/celebrate-septicsmart-week-identifying-harmful-products-they-go-down-drain-and-performing-routine"
+IA_C = "https://www.legis.iowa.gov/docs/iac/chapter/12-10-2025.567.69.pdf"
+KS_B = "https://www.kdhe.ks.gov/DocumentCenter/View/8952/Septic-Tank-Maintenance-Updated-PDF"
+KS_X = "https://bookstore.ksre.ksu.edu/pubs/onsite-wastewater-treatment-system-additives_MF2877.pdf"
+KY_R = "https://apps.legislature.ky.gov/law/kar/titles/902/010/170/"
+KY_G = "https://eec.ky.gov/Environmental-Protection/Water/GW/Documents/GenericGPP-ResidentialSeptic.pdf"
+KY_X = "https://water.ca.uky.edu/sites/water.ca.uky.edu/files/HENV505.pdf"
+LA_S = "https://ldh.la.gov/assets/oph/Center-EH/sanitarian/onsitewastewater/ServiceRequirementsforATUs.pdf"
+LA_H = "https://ldh.la.gov/assets/oph/Center-EH/sanitarian/onsitewastewater/HomeownerCertificationPacket-MaintenanceClass.pdf"
+ME_C = "https://www.maine.gov/dhhs/mecdc/services/business-services/hydrology-and-wastewater/a-b-c-d-resources"
+ME_L = "https://legislature.maine.gov/legis/statutes/38/title38sec1602.html"
+MD_B = "https://mde.maryland.gov/programs/water/bayrestorationfund/onsitedisposalsystems/pages/onsitesystems.aspx"
+MD_X = "https://www.extension.umd.edu/programs/environment-natural-resources/program-areas/wells-septics-and-water-quality/septicsunderstandingmaintaining/faqs-septic-systems"
+
+STATES = [
+dict(slug="iowa", name="Iowa", abbr="IA",
+ title="BioOne and Iowa Septic Systems | Express Septic",
+ desc="Iowa requires a DNR-certified septic inspection before most property transfers. What that means for homeowners and where BioOne fits.",
+ hero="Selling a home in Iowa means a certified septic inspection first. Here is what Iowa DNR requires and recommends.",
+ intro="Iowa is one of the states that ties septic systems to real estate. Before most homes with a private sewage system are sold, Iowa's Department of Natural Resources (DNR) requires an inspection by a DNR-certified Time of Transfer inspector. That rule shapes how Iowa owners think about maintenance.",
+ status="<strong>Iowa status:</strong> we found no Iowa rule against selling a bacterial septic additive. That's from a search, not a full review of Iowa's administrative code. Your county sanitarian can answer questions about your system.",
+ sections=[
+  ("Time of Transfer inspections", f"<p>Iowa DNR requires a private sewage disposal system to be inspected by a certified Time of Transfer inspector before the property is sold or transferred. A system that fails must be brought up to current standards. The rules are in chapter 69 of DNR's administrative rules. {a(IA_T, 'Iowa DNR, Time of Transfer')} · {a(IA_C, 'IAC 567, chapter 69 (PDF)')}</p><p>An additive does not help a system pass that inspection. What the inspector looks at is the tank, its baffles, and whether the system is treating wastewater as designed.</p>"),
+  ("Routine care in Iowa", f"<p>In its 2026 SepticSmart Week release, DNR advised having the system serviced every one to three years and the tank pumped every three to five years, and keeping harmful products out of drains. {a(IA_N, 'Iowa DNR news release, September 17, 2026')}</p>"),
+ ],
+ faq_intro="Questions for Iowa homeowners and buyers. General product information is on the BioOne product page.",
+ faq=[
+  ("Do I need a septic inspection to sell my Iowa house?", f"In most cases, yes. DNR requires an inspection by a certified Time of Transfer inspector before the sale or transfer. {a(IA_T, 'Iowa DNR')}"),
+  ("Will adding BioOne help my Iowa system pass inspection?", "No. A Time of Transfer inspection checks the condition and function of the system. An additive doesn't repair a failing system or replace a pump-out."),
+  ("How often does Iowa DNR suggest pumping?", f"Every three to five years, with servicing every one to three years. {a(IA_N, 'DNR, 2026')}"),
+  ("Is BioOne legal to use in Iowa?", "Our search found no Iowa rule against it. It wasn't a full legal review, so check with your county if you're unsure."),
+  ("Where should the jug go during an Iowa winter?", f"Somewhere heated. According to BioOne, a frozen jug has less viable bacteria. Store it capped, beyond the reach of children and pets. {a(FAQ, 'BioOne FAQ')}"),
+  ("My Iowa system has a pump or aerobic unit. Can I use BioOne?", f"Check the manufacturer's manual first; for any mechanical Iowa system, it decides whether an additive belongs."),
+  ("What do I do if it gets in someone's eyes?", f"Rinse with water for at least 15 minutes. If swallowed, rinse the mouth, don't induce vomiting, and call {POISON}. {a(SDS, 'SDS')}"),
+  ("How do I order for an Iowa address?", "Call or text @PHONE. We're not quoting Iowa shipping charges or delivery times."),
+ ],
+ order="Call or text <a href=\"tel:@TEL\">@PHONE</a> to ask about ordering to Iowa. We have not set Iowa delivery dates or shipping costs.",
+ sources=[(IA_T, "Iowa DNR, Time of Transfer"), (IA_C, "Iowa Administrative Code 567, chapter 69 (PDF)"), (IA_N, "Iowa DNR, SepticSmart Week news release (September 17, 2026)")],
+),
+dict(slug="kansas", name="Kansas", abbr="KS",
+ title="BioOne and Kansas Septic Systems | Express Septic",
+ desc="KDHE's septic maintenance bulletin says to pump every three to five years and that additives haven't shown substantial benefit. Where BioOne fits.",
+ hero="The Kansas Department of Health and Environment has a bulletin on septic upkeep. Here is what it says about pumping and additives.",
+ intro="The Kansas Department of Health and Environment (KDHE) sets the state's onsite wastewater guidance, and counties handle most permits. KDHE's septic tank maintenance bulletin and a K-State Research and Extension publication on additives are the two Kansas sources we used.",
+ status="<strong>Kansas status:</strong> our search did not find a Kansas rule against selling a bacterial septic additive, though it wasn't a legal review. KDHE says additives haven't shown substantial benefit. Check with your county sanitarian before using one.",
+ sections=[
+  ("KDHE's maintenance bulletin", f"<p>KDHE's bulletin advises pumping regularly, generally every three to five years, adjusted for tank size, household size, water use, and garbage-disposal use. Pumping removes the sludge and scum that would otherwise clog the soil absorption field. On additives, KDHE says they have not shown substantial benefit and can make solids carryover worse. {a(KS_B, 'KDHE, Septic Tank Maintenance (PDF)')}</p>"),
+  ("K-State's look at additives", f"<p>K-State Research and Extension publication MF2877 is devoted to onsite system additives, and it is worth reading before you buy any of them, BioOne included. {a(KS_X, 'K-State MF2877 (PDF)')}</p><p>BioOne doesn't claim to replace pumping; its label starts with a dose after a pump-out.</p>"),
+ ],
+ faq_intro="Kansas-specific questions. See the BioOne product page for dosing details.",
+ faq=[
+  ("What does KDHE say about septic additives?", f"That they haven't shown substantial benefit and can increase solids carryover to the field. {a(KS_B, 'KDHE bulletin')}"),
+  ("Is BioOne allowed in Kansas?", f"We found no Kansas rule against it, but we didn't review every regulation. Ask your county's sanitarian or environmental office."),
+  ("How often should a Kansas tank be pumped?", f"KDHE says generally every three to five years, depending on tank size, household, water use, and disposal use. {a(KS_B, 'KDHE')}"),
+  ("Is there Kansas research on additives?", f"K-State's MF2877 covers onsite system additives in detail. {a(KS_X, 'MF2877')}"),
+  ("Who handles septic permits in Kansas?", "Start with your county's environmental or sanitation office, or KDHE."),
+  ("Does BioOne go in a Kansas lagoon system?", "Its directions are for drains, septic tanks, grease traps, and drain fields, not lagoons. Ask your county about lagoon care."),
+  ("How do I store it safely?", f"Capped, upright, cool, dry, never frozen, and out of reach of children and pets. For a swallowed dose in a Kansas home: rinse the mouth, don't induce vomiting, and call {POISON}. {a(LABEL, 'Label')}"),
+  ("Can I order to Kansas?", "Call or text @PHONE to ask. Kansas delivery times and shipping costs aren't set."),
+ ],
+ order="Kansas orders: call or text <a href=\"tel:@TEL\">@PHONE</a>. We aren't quoting shipping charges or delivery times for Kansas.",
+ sources=[(KS_B, "KDHE, Septic Tank Maintenance bulletin (PDF)"), (KS_X, "K-State Research and Extension, MF2877 Onsite Wastewater Treatment System Additives (PDF)")],
+),
+dict(slug="kentucky", name="Kentucky", abbr="KY",
+ title="BioOne and Kentucky Septic Systems | Express Septic",
+ desc="Kentucky bars licensed septic servicers from adding biological cleaners or starters during service unless the Cabinet has approved them. What that means for BioOne.",
+ hero="Kentucky has an unusual rule for septic pumpers: no biological starters during service without Cabinet approval. Here is what it says.",
+ intro="Kentucky's onsite sewage program runs through the Cabinet for Health and Family Services and local health departments. One Kentucky regulation speaks directly to products like BioOne, but it is aimed at septic service companies rather than homeowners.",
+ status=f"<strong>Kentucky status:</strong> we found no Kentucky rule against a homeowner buying a bacterial additive. We did find that 902 KAR 10:170 bars a licensed septic servicer from using chemical or biological cleaners or starters as part of a service unless the Cabinet has approved the material. We have not found a Cabinet approval for BioOne. {a(KY_R, '902 KAR 10:170')}",
+ sections=[
+  ("The servicer rule", f"<p>Kentucky's regulation for septic tank servicing lists what a licensed servicer must do, and one item says they must “Not use chemicals or biological cleaners, starters, or other agents as part of the service unless the material has been approved by the cabinet.” It adds that an additive may be approved if it is shown to have a positive benefit and no adverse effect on an onsite system. {a(KY_R, '902 KAR 10:170')}</p><p>In practice, that means a Kentucky pumper should not pour BioOne into your tank during a pump-out. The rule we read does not address what a homeowner adds afterward.</p>"),
+  ("Kentucky guidance on pumping and additives", f"<p>Kentucky's homeowner septic guide says to pump as needed, generally every three to five years, and to inspect the system each year. {a(KY_G, 'Kentucky homeowner septic guide (PDF)')} University of Kentucky publication HENV-505 reviews research on additives and finds little benefit and some potential for harm. {a(KY_X, 'UK HENV-505 (PDF)')}</p>"),
+ ],
+ faq_intro="Answers that apply in Kentucky. For dosing and first aid, see the BioOne product page.",
+ faq=[
+  ("Can my Kentucky septic pumper add BioOne during a pump-out?", f"Not unless the Cabinet has approved it, under 902 KAR 10:170, and we haven't found an approval. {a(KY_R, '902 KAR 10:170')}"),
+  ("Can I add it myself afterward?", "The servicer rule doesn't address homeowners, and we found no rule against homeowner use. Ask your local health department to be sure."),
+  ("What does the University of Kentucky say about additives?", f"HENV-505 reviews the research and finds little benefit, with some potential for harm. {a(KY_X, 'HENV-505')}"),
+  ("How often should a Kentucky tank be pumped?", f"Generally every three to five years, with yearly inspections, according to the state homeowner guide. {a(KY_G, 'Kentucky guide')}"),
+  ("How could an additive get Cabinet approval?", f"The rule says one may be approved if it's shown to have a positive benefit and no adverse effect on the system. {a(KY_R, '902 KAR 10:170')}"),
+  ("Is BioOne safe for an aerobic unit in Kentucky?", "Use it only if the unit's maker allows it."),
+  ("What should I do if a child swallows some?", f"Rinse the mouth, don't induce vomiting, and call Poison Control at {POISON}. {a(SDS, 'SDS')}"),
+  ("How do I order to Kentucky?", "Call or text @PHONE. We haven't set Kentucky shipping costs or delivery times."),
+ ],
+ order="For a Kentucky address, call or text <a href=\"tel:@TEL\">@PHONE</a> to ask about ordering. Shipping prices and delivery dates aren't set for Kentucky.",
+ sources=[(KY_R, "902 KAR 10:170, Septic tank servicing"), (KY_G, "Kentucky Homeowner's Septic System Guide and Record Keeping Folder (PDF)"), (KY_X, "University of Kentucky, HENV-505 Impacts of Additives on Septic System Performance (PDF)")],
+),
+dict(slug="louisiana", name="Louisiana", abbr="LA",
+ title="BioOne and Louisiana Septic and Aerobic Systems | Express Septic",
+ desc="Louisiana requires routine maintenance of aerobic treatment units every six months. What that means before adding BioOne to a Louisiana system.",
+ hero="Louisiana requires six-month service for aerobic treatment units. Here is how that affects an additive.",
+ intro="The Louisiana Department of Health (LDH) regulates individual sewage systems under the state Sanitary Code. The Sanitary Code includes detailed rules for mechanical aerobic treatment units, which must be serviced on a regular schedule by a maintenance provider or a certified homeowner.",
+ status="<strong>Louisiana status:</strong> we found no Louisiana rule against selling a bacterial septic additive. Our search was not a legal review. If your system is an aerobic unit, follow its maker's instructions before adding anything.",
+ sections=[
+  ("Six-month service for aerobic units", f"<p>LDH's service requirements say an aerobic treatment unit gets routine maintenance at least every six months. The installer provides a two-year service policy with four six-month inspections; after that, the owner needs an extended maintenance contract or must maintain the unit themselves after LDH homeowner certification. {a(LA_S, 'LDH, Service requirements for ATUs (PDF)')} · {a(LA_H, 'LDH homeowner maintenance certification (PDF)')}</p>"),
+  ("BioOne and Louisiana aerobic plants", f"<p>Our rule for aerobic units is simple: use BioOne only if the unit's manufacturer allows it. Your maintenance provider will know the maker's position. For a conventional septic tank, the label's post-pump and monthly doses are on the {a(PRODUCT, 'product page')}.</p>"),
+ ],
+ faq_intro="Louisiana-specific questions. General product details are on the BioOne product page.",
+ faq=[
+  ("How often must a Louisiana aerobic unit be serviced?", f"At least every six months, according to LDH's service requirements. {a(LA_S, 'LDH')}"),
+  ("Can I maintain my own aerobic unit in Louisiana?", f"Yes, for your own primary residence, after completing LDH's homeowner maintenance certification and filing the required reports. {a(LA_H, 'LDH')}"),
+  ("Can BioOne go in my Louisiana aerobic plant?", f"Ask your maintenance provider and check what the plant's manufacturer allows before adding anything."),
+  ("Is BioOne allowed in Louisiana?", "We found no Louisiana rule against it, in a search that wasn't a full legal review. Your parish health unit can confirm."),
+  ("What happens after the installer's two-year policy ends?", f"You need an extended maintenance contract or homeowner certification. {a(LA_S, 'LDH')}"),
+  ("Does Louisiana heat matter for storage?", f"Yes. BioOne puts the upper limit for its bacteria at 105°F, so don't leave the jug in a hot truck or in the sun. {a(FAQ, 'BioOne FAQ')}"),
+  ("What's the first aid if it's swallowed?", f"Rinse the mouth, don't induce vomiting, and call {POISON}. Keep it out of reach of children and pets. {a(SDS, 'SDS')}"),
+  ("How do I order to Louisiana?", "Call or text @PHONE. We are not quoting Louisiana delivery times or shipping charges."),
+ ],
+ order="Call or text <a href=\"tel:@TEL\">@PHONE</a> about an order to Louisiana. We haven't set shipping costs or delivery dates for Louisiana.",
+ sources=[(LA_S, "Louisiana Department of Health, Service-related obligations for ATUs (PDF)"), (LA_H, "LDH, Homeowner certification packet, maintenance class (PDF)")],
+),
+dict(slug="maine", name="Maine", abbr="ME",
+ title="BioOne and Maine Septic Systems | Express Septic",
+ desc="Maine CDC tells homeowners not to put special additives into septic systems. Here is what Maine's agencies say, and how often they say to pump.",
+ hero="Maine CDC's top septic tips say: pump every two to five years, and don't use special additives. Here is the Maine picture.",
+ intro="More than half of Maine homes were on septic in the 1990 census, the highest share outside Vermont. Maine CDC's Subsurface Wastewater program publishes ten tips for septic owners, and one of them is not to use special additives. We list that first.",
+ status=f"<strong>Maine status:</strong> we checked Maine law. 38 M.R.S. section 1602 bans only halogenated-hydrocarbon solvent cleaners in septic systems, and BioOne contains none. So it is legal to sell, but Maine CDC advises against additives. {a(ME_L, '38 M.R.S. § 1602')} · {a(ME_C, 'Maine CDC')}",
+ sections=[
+  ("Maine CDC's advice", f"<p>Maine CDC's tip reads: “Do not put special additives into your septic system.” It explains that products that remove solids from the tank move them to the disposal field, where they can seal it off, and that seeding a new system isn't needed because normal waste has enough bacteria. The same list says to pump every two to five years, and every year if you use a garbage grinder. {a(ME_C, 'Maine CDC, Ten Tips')}</p>"),
+  ("Records and local inspectors", f"<p>Maine CDC says towns keep septic design records (the HHE-200 form) for systems installed after the Subsurface Wastewater Disposal Rules took effect in July 1974, and that your Local Plumbing Inspector is the contact for permits. {a(ME_C, 'Maine CDC')}</p>"),
+ ],
+ faq_intro="Questions specific to Maine. Dosing and safety details are on the BioOne product page.",
+ faq=[
+  ("Does Maine CDC recommend additives like BioOne?", f"No. Its tips say not to put special additives into a septic system. {a(ME_C, 'Maine CDC')}"),
+  ("Is BioOne against the law in Maine?", f"No. The Maine statute bans halogenated-hydrocarbon solvent cleaners, and BioOne isn't one. {a(ME_L, '38 M.R.S. § 1602')}"),
+  ("How often should I pump my Maine tank?", f"Maine CDC says every two to five years depending on use, and yearly with a garbage grinder. {a(ME_C, 'Maine CDC')}"),
+  ("Why does Maine CDC say additives can hurt?", f"Products that clear solids from the tank can carry them into the disposal field and seal it. {a(ME_C, 'Maine CDC')}"),
+  ("Where do I find my Maine septic design?", f"Ask your town office for the HHE-200 form. Records generally exist for systems installed after July 1974. {a(ME_C, 'Maine CDC')}"),
+  ("Can the jug sit in a Maine camp over winter?", f"Not if the camp freezes. Freezing lowers the bacteria's viability, BioOne says, so take the jug home, capped, and keep it from children and pets. {a(FAQ, 'BioOne FAQ')}"),
+  ("What if it's swallowed?", f"Rinse the mouth, don't induce vomiting, and call Poison Control at {POISON}. {a(SDS, 'SDS')}"),
+  ("Do you ship to Maine?", "Call or text @PHONE to ask. We haven't set Maine delivery times or shipping costs."),
+ ],
+ order="To ask about ordering to Maine, call or text <a href=\"tel:@TEL\">@PHONE</a>. Maine shipping charges and delivery dates aren't set.",
+ sources=[(ME_C, "Maine CDC, Subsurface Wastewater resources and Ten Tips"), (ME_L, "38 M.R.S. § 1602")],
+),
+dict(slug="maryland", name="Maryland", abbr="MD",
+ title="BioOne and Maryland Septic Systems | Express Septic",
+ desc="Maryland funds nitrogen-reducing septic upgrades through the Bay Restoration Fund. What that means for homeowners, and where BioOne does and doesn't fit.",
+ hero="Maryland's septic story is about the Chesapeake Bay and nitrogen. Here is what MDE's Bay Restoration Fund covers, and what an additive can't do.",
+ intro="In Maryland, septic policy is tied to the Chesapeake Bay. The Maryland Department of the Environment (MDE) uses the Bay Restoration Fund to help owners upgrade to Best Available Technology (BAT) units that remove nitrogen. University of Maryland Extension answers homeowner questions about upkeep.",
+ status="<strong>Maryland status:</strong> our search found no Maryland rule against selling a bacterial septic additive. It wasn't a legal review. Ask your county health department, and if you have a BAT unit, follow its maker's instructions.",
+ sections=[
+  ("BAT units and the Bay Restoration Fund", f"<p>MDE's onsite systems page describes Bay Restoration Fund grants for upgrading septic systems to BAT units that reduce nitrogen, under COMAR 26.04.02.07. BAT units have their own operation and maintenance requirements, so the service provider and the unit's maker set the rules for what goes into them. {a(MD_B, 'MDE, Onsite Disposal Systems')}</p><p>BioOne doesn't remove nitrogen and is not a substitute for a BAT upgrade. In a BAT unit, use it only if the manufacturer allows it.</p>"),
+  ("Conventional tanks", f"<p>University of Maryland Extension's septic FAQ covers pumping, inspection, and other homeowner questions. {a(MD_X, 'UMD Extension FAQ')} For a conventional tank, BioOne's label calls for a dose after a pump-out and monthly after that.</p>"),
+ ],
+ faq_intro="Maryland questions. General dosing and safety are on the BioOne product page.",
+ faq=[
+  ("Will BioOne reduce nitrogen from my Maryland septic system?", "No. It isn't a nitrogen-removal product. Maryland's approach to nitrogen is BAT units, which the Bay Restoration Fund helps pay for."),
+  ("What is the Bay Restoration Fund?", f"An MDE program that funds septic upgrades to nitrogen-reducing BAT units. {a(MD_B, 'MDE')}"),
+  ("Can I add BioOne to a BAT unit in Maryland?", f"Ask your certified service provider, and follow the BAT manufacturer's instructions on additives."),
+  ("Is BioOne allowed in Maryland?", "Our search found no Maryland rule against it. That isn't a full legal review, so check with your county."),
+  ("Where can I read Maryland septic FAQs?", f"University of Maryland Extension keeps a septic FAQ for homeowners. {a(MD_X, 'UMD Extension')}"),
+  ("Does BioOne replace pumping?", f"No. The label's first dose follows a pump-out. {a(LABEL, 'Label')}"),
+  ("What if it gets on skin?", f"Wash with soap and water. If swallowed, rinse the mouth, don't induce vomiting, and call {POISON}. Keep it away from kids and pets. {a(SDS, 'SDS')}"),
+  ("Can I order to Maryland?", "Call or text @PHONE. We're not quoting Maryland shipping costs or delivery times."),
+ ],
+ order="Maryland orders: call or text <a href=\"tel:@TEL\">@PHONE</a> to ask. We have not set delivery times or shipping prices for Maryland.",
+ sources=[(MD_B, "Maryland Department of the Environment, Onsite Disposal Systems (Bay Restoration Fund)"), (MD_X, "University of Maryland Extension, FAQs on Septic Systems")],
+),
+]

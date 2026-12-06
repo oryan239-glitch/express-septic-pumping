@@ -269,3 +269,100 @@ p{margin:0 0 1em}
 @media (prefers-reduced-motion:no-preference){.js .rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}.js .rv.in{opacity:1;transform:none}}
 @media print{.mbar,.menu,.top nav{display:none}body{padding:0}}
 @media (max-width:399px){.mbar .ac{display:none}}
+
+/* ---------- BioOne shop (preview) ---------- */
+.shop-hero{min-height:0}
+.shop-hero .hcopy{padding-top:36px;padding-bottom:40px}
+.shop-hero h1{max-width:18ch;font-size:clamp(2.2rem,4vw,3.5rem)}
+.shop-hero .hphoto{background:var(--sand);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:28px}
+.shop-hero .hphoto img{width:min(100%,420px);height:auto;object-fit:contain;object-position:center;max-height:520px}
+.shop-hero .hphoto figcaption,.shop-ph figcaption{font-size:.9rem;color:var(--muted);max-width:36em;margin:12px 0 0;text-align:center}
+.shop-hero-text{grid-template-columns:1fr;min-height:0}
+.shop-hero-text .hcopy{max-width:48rem;padding-bottom:28px}
+@media (max-width:959px){
+  .shop-hero .hphoto img{height:auto;max-height:360px;width:min(100%,280px)}
+  .shop-hero .hphoto{padding:18px 18px 8px;order:0}
+  .shop-hero{display:flex;flex-direction:column}
+}
+.shop-prose{max-width:800px}
+.shop-prose .lede{font-size:1.12rem;color:var(--ink2)}
+.limits{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);padding:20px 22px;margin:28px 0}
+.limits h2{margin-top:0;font-size:1.4rem}
+.limits ul{margin:0}
+.dose{width:100%;border-collapse:collapse;font-size:1rem;background:var(--surface);border-radius:var(--r)}
+.dose caption{text-align:left;font:600 1.15rem/1.2 var(--head);padding:0 0 10px;color:var(--ink)}
+.dose th,.dose td{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top;white-space:normal;font-weight:400}
+.dose thead th{font-size:.88rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700;background:var(--canvas);white-space:nowrap}
+.dose tbody th{font-weight:700;width:28%}
+.shop-cta{background:var(--accent-tint);border:1px solid var(--line);border-radius:var(--r);padding:28px 26px;margin:40px 0 28px}
+.shop-cta h2{margin-top:0}
+.shop-cta .cta{margin:18px 0 0}
+.shop-prose .srcs{list-style:none;padding:0}
+.shop-prose .srcs li{margin:.55em 0;padding-left:0;line-height:1.45}
+.shop-prose .tm{font-size:.92rem;color:var(--muted)}
+
+.how-steps{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:28px}
+.how-steps>li{display:grid;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 20px}
+.how-steps figure{margin:0}
+.how-steps img{width:100%;height:auto;display:block;border-radius:6px;background:var(--sand);border:1px solid var(--line)}
+.how-steps figcaption{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.how-steps h3{margin-top:0;font-size:1.25rem}
+.how-steps p{margin:0;color:var(--ink2)}
+@media (min-width:800px){
+  .how-steps>li{grid-template-columns:1.15fr 1fr;align-items:center;gap:22px;padding:18px 20px}
+}
+.ratings{padding-left:1.2em}
+.quotes{margin:24px 0;display:grid;gap:16px}
+.quotes blockquote{margin:0;background:var(--sand);border-left:4px solid var(--accent);border-radius:var(--r);padding:16px 18px}
+.quotes blockquote p{margin:0 0 8px;font:600 1.05rem/1.4 var(--head);color:var(--ink)}
+.quotes footer{font-size:.9rem;color:var(--muted)}
+/* BioOne research + Q&A (preview) */
+.shop-toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:24px 0}
+.shop-toc .eyebrow{margin:0 0 6px}
+.shop-toc ol{margin:0;padding-left:1.3em;columns:2;column-gap:28px;font-size:1rem}
+.shop-toc li{margin:.25em 0;break-inside:avoid}
+.spec tbody th{width:24%}
+.spec td a{white-space:nowrap;font-size:.92rem}
+.sys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+.sys{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--r);padding:16px 18px}
+.sys.warn{border-top-color:#b7791f}
+.sys h3{margin:0 0 4px;font-size:1.2rem}
+.sys .fit{margin:0 0 8px;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent-d)}
+.sys.warn .fit{color:#8a5a12}
+.sys p{margin:0 0 6px;font-size:1rem}
+.conflicts{padding-left:1.1em}
+.conflicts li{margin:.7em 0}
+.conflicts a{font-size:.92rem}
+.shop-faq{margin:12px 0 28px}
+.shop-faq summary{font-size:1.1rem}
+.shop-faq details>div p{margin:0}
+.shop-faq details>div a{font-size:.92rem}
+@media (max-width:640px){.shop-toc ol{columns:1}.spec tbody th{width:34%}.dose th,.dose td{padding:10px 10px}}
+.shop-hero .shop-photo img{width:min(100%,300px);max-height:none}
+.shop-hero .shop-photo figcaption{font-size:.8rem}
+@media (max-width:900px){.shop-hero .shop-photo img{width:min(70%,240px)}}
+/* Reviews + why buy (preview) */
+.buy-wrap{position:relative;left:50%;transform:translateX(-50%);width:min(1120px,calc(100vw - 48px));display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start;margin:24px 0}
+.buy-quotes{margin:0;grid-template-columns:1fr 1fr}
+.why-buy{position:sticky;top:84px;background:var(--accent-tint);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.why-buy .eyebrow{margin:0 0 4px}
+.why-buy h3{margin:0 0 14px;font-size:1.35rem}
+.wb-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wb-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column}
+.wb-tag{margin:0 0 6px;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent-d)}
+.wb-card ul{margin:0 0 14px;padding-left:1.1em;font-size:1rem;flex:1}
+.wb-card li{margin:.3em 0}
+.wb-card .btn{text-align:center;white-space:nowrap}
+.wb-alt{margin:8px 0 0;font-size:.92rem;text-align:center}
+@media (max-width:1100px){.buy-quotes{grid-template-columns:1fr}}
+@media (max-width:860px){.buy-wrap{left:auto;transform:none;width:auto;grid-template-columns:1fr}.why-buy{position:static}}
+@media (max-width:520px){.wb-cards{grid-template-columns:1fr}}
+.shop-hero .shop-photo picture{display:flex;justify-content:center;align-items:center;width:100%;height:auto}
+/* BioOne states index */
+.state-index{list-style:none;padding:0;margin:1rem 0 1.25rem;columns:2;column-gap:1.5rem}
+.state-index li{break-inside:avoid;padding:.3rem 0;border-bottom:1px solid rgba(0,0,0,.08)}
+@media (min-width:720px){.state-index{columns:4}}
+/* BioOne mention on service pages */
+.bioone-note{margin:2rem 0 1rem;padding:1rem 1.25rem;border-left:4px solid #2f7d32;background:rgba(47,125,50,.06);border-radius:6px}
+.bioone-note .eyebrow{margin:0 0 .35rem}
+.bioone-note p:last-child{margin-bottom:0}
