@@ -29,6 +29,7 @@ AFTER_HOURS_FROM=599.99  # ORyan 2026-11-26 (t373u): starting-at after-hours rat
 GREASE_1000=695
 INSPECT_PRICE=549.99   # confirmed by ORyan 2026-11-26
 RISER_PRICE=299.99     # confirmed by ORyan 2026-11-26
+PUMP_INSTALL=1295      # ORyan 2026-12-09 (t626u): septic pump installation; inclusions not yet specified
 def _m(x): return f"${x:,.2f}" if x!=int(x) else f"${int(x):,}"
 PRICE_TOKENS={
  "[[STD1]]":_m(PRICE_TIERS[0][1]),"[[STD4]]":_m(PRICE_TIERS[1][1]),"[[STD5]]":_m(PRICE_TIERS[2][1]),
@@ -39,6 +40,7 @@ PRICE_TOKENS={
  "[[AH_RANGE_ES]]":f"desde {_m(AFTER_HOURS_FROM)}",
  "[[CUTOFF]]":AFTER_CUTOFF,"[[TRAVEL]]":_m(TRAVEL_FEE),"[[TRAVEL_MIN]]":str(TRAVEL_MINUTES),
  "[[INSPECT]]":_m(INSPECT_PRICE),"[[RISER]]":_m(RISER_PRICE),"[[GREASE]]":_m(GREASE_1000),
+ "[[PUMP]]":_m(PUMP_INSTALL),"[[RISER1]]":_m(RISER_PRICE),"[[RISER2]]":_m(round(RISER_PRICE*2,2)),"[[RISER3]]":_m(round(RISER_PRICE*3,2)),
 }
 PRICE_TOKENS["[[STD_TIERS]]"]=f"{PRICE_TOKENS['[[STD1]]']} for a 1–3 bedroom / 1–2 bath home, {PRICE_TOKENS['[[STD4]]']} for 4 bedrooms, {PRICE_TOKENS['[[STD5]]']} for 5 bedrooms"
 PRICE_TOKENS["[[AH_TIERS]]"]=f"starting at {PRICE_TOKENS['[[AH_FROM]]']}"
@@ -51,6 +53,7 @@ def fill_prices(s):
   return s
 import sys as _sys; _sys.path.insert(0, "src"); import sms_legal as SL
 import bioone_note as BN
+import audience_pages as AP
 BR = SL.Brand("Express Septic Tank Pumping", "(239) 451-3261", "+12394513261", "expressseptictankpumping@gmail.com",
   "23357 Olde Meadowbrook Circle", "Estero", "FL", "34134", "https://expresssepticpumping.com",
   service="septic tank pumping, grease trap pumping, and related local services",
@@ -380,6 +383,8 @@ def page(path,title,desc,h1,body,extra=None,hero=None,lead="",trail=None,canonic
     mbar_book_href="/contact/#quote"
   H1A=' data-sth-field="headline"' if path=="/" else ""
   if JOB_LINKS.get(path) and "/completed-jobs/#" not in body: body=body+JOB_LINKS[path]
+  _ap=AP.page_append(path)
+  if _ap: body=body+_ap
   _bn=BN.page_append(path, CITIES_ALL)
   if _bn: body=body+(_bn if not hero else sec(_bn))
   LEGAL_NO_FORM={"/privacy-policy/","/privacy/","/terms/","/accessibility/"}
@@ -4550,6 +4555,8 @@ es_page("/es/guia-primeros-duenos-tanque-septico/",
  "<div class='book' id='reservar'><p><a class='btn primary' href='tel:"+TEL+"'>Llamar "+PHONE+"</a> <a class='btn ghost' href='"+BOOK+"'>Solicitar el primer bombeo</a></p></div>",
  ESFT_FAQ, "Guía para dueños nuevos")
 
+# Phase 1 audience pages: property manager/rental and builder city pages, riser pages, pump installation page.
+AP.build(page,crumbs_ld,faq_ld,faq_html,BASE,PROV,{"RISER_FIG":RISER,"LIDS":LIDS,"RISER_PRICE":RISER_PRICE,"PUMP_PRICE":PUMP_INSTALL})
 # Preview shop pages (BioOne product + Florida sample only).
 import shop_pages
 shop_pages.build(page, crumbs_html, crumbs_ld, faq_ld, BASE, PHONE, TEL)
@@ -4725,4 +4732,5 @@ f"- [Campo de drenaje]({BASE}/es/reemplazo-campo-de-drenaje/): quoted after insp
 f"- [Cuidado del filtro]({BASE}/es/cuidado-filtro-septico/): effluent filter cleaned at every pump-out and whenever drains slow; no standalone filter-cleaning price.",
 f"- [Guía para dueños nuevos]({BASE}/es/guia-primeros-duenos-tanque-septico/): first-time septic owner guide in Spanish.",
 ""]
+LL+=AP.llms_lines(BASE)
 open("llms.txt","w").write(fill_prices("\n".join(LL)))
