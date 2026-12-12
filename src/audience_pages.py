@@ -92,7 +92,9 @@ def build(page,crumbs_ld,faq_ld,faq_html,BASE,PROV,PRICES):
     extra=[faq_ld(d["faq"]),crumbs_ld([("Home",BASE+"/"),(d["crumb"],BASE+path)])]
     if d.get("offer"):
       off=dict(d["offer"]); off["price"]=PRICES["RISER_PRICE"] if key=="cost" else PRICES["PUMP_PRICE"]
-      extra.insert(0,_svc_ld(d["svc"],path,BASE,PROV,offer=off))
+      svc=_svc_ld(d["svc"],path,BASE,PROV,offer=off)
+      svc["areaServed"]=[{"@type":"AdministrativeArea","name":"Lee County, FL"},{"@type":"AdministrativeArea","name":"Collier County, FL"}]
+      extra.insert(0,svc)
     page(path,d["title"],d["desc"],d["h1"],body,extra,trail=[("Home","/"),(d["crumb"],path)])
     made.append(path)
   return made
@@ -118,6 +120,14 @@ def page_append(path):
               f"<a href='{pm_path(s)}'>septic service for property managers and rental owners in {c}</a>. Working on a job site? See "
               f"<a href='{bu_path(s)}'>septic service for builders and contractors in {c}</a>.</p>")
   return ""
+
+def home_links():
+  """Homepage block linking the 16 phase-1 pages."""
+  def cards(items): return "<ul class='cards'>"+"".join(f"<li><a href='{u}'>{t}</a></li>" for t,u in items)+"</ul>"
+  return ("<div class='shead'><p class='eyebrow'>More ways we help</p><h2>Property managers, builders, risers and pump installation</h2></div>"
+    "<h3>Property managers and rental owners</h3>"+cards([(c,pm_path(s)) for c,s in CITIES])
+    +"<h3>Builders and contractors</h3>"+cards([(c,bu_path(s)) for c,s in CITIES])
+    +"<h3>Risers and septic pumps</h3>"+cards(RISER_LINKS+[("Septic pump installation ([[PUMP]])",PUMP)]))
 
 def llms_lines(BASE):
   L=["","## Property managers, builders, risers and pumps (phase 1)"]

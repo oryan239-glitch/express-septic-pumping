@@ -165,6 +165,7 @@ FAQ=[("How often should I pump my septic tank?","Most homes need septic tank pum
 ("What shouldn't go into a septic system?","Avoid grease, wipes (even 'flushable'), paper towels, feminine products, harsh chemicals and medications. They can clog the system or harm the bacteria that break down waste."),
 ("What is a septic tank riser?","A riser is an extension installed on top of the tank's access opening that brings the lid up to ground level, so future pump-outs don't need digging to find and open the tank. Express installs 6-inch risers for [[RISER]] each. Call (239) 451-3261 to confirm what your tank needs."),
 ("How much does it cost to find and dig up a buried lid?","Locating and digging up a buried lid is quoted on the call. A riser avoids digging on future visits."),
+("How much does septic pump installation cost?","Septic pump installation is [[PUMP]]. Installing a pump is a different job from pumping the tank. See <a href='/septic-pump-installation/'>septic pump installation</a> or call (239) 451-3261."),
 ("How often should I clean my septic effluent filter?","If your tank has an effluent filter, it should be checked and cleaned at every pump-out and whenever drains slow. Express can advise on a schedule for your system. See <a href='/septic-filter-care/'>effluent filter care</a>. Call (239) 451-3261."),
 ("Where is the septic effluent filter?","The effluent filter is in the outlet side of the tank, under the lid. A <a href='/septic-tank-riser-installation/'>6-inch riser</a> ([[RISER]] each) brings the lid up to ground level so the filter is easier to reach. Call (239) 451-3261."),
 ("What happens if the effluent filter is dirty?","A dirty filter can cause backups or slow drains, and wastewater can be pushed back into the house. Express cleans your filter on pump-outs and can show you how to keep it clean. See <a href='/septic-filter-care/'>effluent filter care</a>."),
@@ -176,7 +177,7 @@ EXTRA={
 "septic-tank-pumping":"<h2>Septic Pumping Near Me</h2><p>We provide septic pumping and septic tank cleaning across Lee and Collier County. Residential septic tank pumping starts at [[STD1]]. After-hours pumping is [[AH_RANGE]]. Call to confirm for your tank. Your final quote depends on tank size, tank access, and whether the lid needs locating or digging.</p><h2>Emergency Septic Service</h2><p>Sewage backing up or a tank overflowing? Call <a href='tel:+12394513261'>(239) 451-3261</a> right away and avoid running water until we get there. Night or day, we're available for emergencies. For routine service, we can often make it same day when possible.</p>",
 "residential-septic-tank-pumping":"<h2>Residential Septic Service Near Me</h2><p>Residential septic tank cleaning removes built-up sludge and scum so your home's system keeps working.</p><h2>Tank Size FAQs</h2><h3>What size is my septic tank?</h3><p>Many homes have tanks around 750 to 1,500 gallons; larger homes generally have larger tanks. Your permit records or our crew can help confirm the size.</p><h3>Does tank size change how often I pump?</h3><p>Yes. Smaller tanks and larger households need pumping more often. See <a href='/how-often-to-pump-septic-tank/'>how often to pump your septic tank</a>.</p>",
 "commercial-septic-tank-pumping":"<h2>Commercial Septic Pumping Near Me</h2><p>Need commercial septic service in Lee or Collier County? Call to discuss your property. Restaurants with grease traps should mention them when you call so we can talk through your needs.</p>",
-"septic-tank-riser-installation":"<div class='price-slot'><p class='pp'>Riser installation: [[RISER]] per riser (6-inch)</p><p>How many risers you need depends on how many access openings your tank has. Call to confirm for your tank.</p></div>@@RISER@@<h2>Why add a riser?</h2><ul><li>No digging to reach the lid on future pump-outs</li><li>You can see where the tank is, so it's easier to keep vehicles and heavy equipment off it</li><li>Easier access for inspections</li></ul><h2>Riser questions</h2><h3>Can you install a riser when you pump my tank?</h3><p>Yes, ask when you call or book. The lid is already uncovered during a pump-out.</p><h3>How many risers do I need?</h3><p>It depends on how many access openings your tank has. Many tanks have more than one. We'll tell you what we see.</p>",
+"septic-tank-riser-installation":"<div class='price-slot'><p class='pp'>Riser installation: [[RISER]] per riser (6-inch)</p><p>How many risers you need depends on how many access openings your tank has. Call to confirm for your tank.</p></div>@@RISER@@<h2>Why add a riser?</h2><ul><li>No digging to reach the lid on future pump-outs</li><li>You can see where the tank is, so it's easier to keep vehicles and heavy equipment off it</li><li>Easier access for inspections</li></ul>",
 "septic-inspections":"<h2>Septic Inspection for Home Purchase</h2><p>A real estate septic inspection gives buyers and sellers a clearer picture of the system before closing. We serve Fort Myers, Naples and the surrounding area.</p><h2>Septic Inspection Cost</h2><div class='price-slot'><p class='pp'>Septic inspection with pump-out: [[INSPECT]]</p><p>Call (239) 451-3261 to schedule or to ask about your property.</p></div>",
 }
 CRED_SHORT="Pumping, filter cleaning, lid locating and grease trap pumping are done by Express's own owner-operated crew. Septic repairs and drain field replacement are performed under a contracted Florida Certified Plumbing Contractor; the license is his, not Express's. <a class='txtlink' href='/about/#credentials'>Who holds which credential</a>."
@@ -193,10 +194,24 @@ CRED_FULL=("<h2 id='credentials'>Who holds which credential</h2><ul>"
  "<li><strong>Septic pumping, filter cleaning, lid locating, inspection with pump-out, lift station and grease trap pumping:</strong> done by Express Septic Tank Pumping LLC's own owner-operated crew and truck (USDOT 6673233). Express Septic Tank Pumping LLC does not hold a plumbing contractor license itself. If a lender, buyer or county needs a specific kind of inspection report, tell us on the call and we'll say whether our inspection with pump-out fits before you book.</li>"
  "<li><strong>Septic repairs and drain field replacement:</strong> performed under a contracted Florida Certified Plumbing Contractor. His name, license number and a link to verify it with the state are on our <a href='/drain-field-replacement/'>drain field replacement</a> page. The license is his, not Express's.</li>"
  "<li><strong>Grease traps and interceptors:</strong> Express pumps them. Express is not a licensed grease hauler and does not provide manifests or compliance reporting.</li></ul>")
+# Verified 2026-12-12: each profile loads and is Express Septic Tank Pumping's own listing.
+SAME_AS=[REVIEWS_READ,
+ "https://www.facebook.com/profile.php?id=61573670252154",
+ "https://www.youtube.com/@expressseptictankpumping",
+ "https://www.yelp.com/biz/express-septic-tank-pumping-bonita-springs",
+ "https://maps.apple.com/place?place-id=IC7B210B66EBCF554"]
+# U.S. Census Bureau geocoder match for 23357 Olde Meadowbrook Cir, Estero, FL 34134 (address-range interpolation).
+GEO={"@type":"GeoCoordinates","latitude":26.39919,"longitude":-81.82611}
+KNOWS_ABOUT=["Septic tank pumping","Septic tank cleaning","Residential septic service","Commercial septic tank pumping",
+ "Septic tank riser installation","Locating buried septic tank lids","Septic effluent filter cleaning","Septic inspection with pump-out",
+ "Septic pump installation","Lift station pumping","Grease trap and interceptor pumping","Drain field care","Southwest Florida septic systems"]
+AEO_MODIFIED="2026-12-12"  # dateModified for pages substantively updated in the AEO upgrade (fixed, not TODAY, so rebuilds don't churn)
+def faq_ld_m(items):
+  d=faq_ld(items); d["dateModified"]=AEO_MODIFIED; return d
 BID=BASE+"/#business"
 PROV={"@id":BID}
 def schema(extra=None):
-  s={"@context":"https://schema.org","@type":["LocalBusiness","Plumber"],"@id":BID,"name":NAME,"legalName":NAME+" LLC","url":BASE+"/","telephone":TEL,"email":EMAIL,"priceRange":"[[STD1]]+","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"}],"image":BASE+"/assets/img/truck-wide-1536.webp","hasMap":REVIEWS_READ,"sameAs":[REVIEWS_READ],
+  s={"@context":"https://schema.org","@type":["LocalBusiness","HomeAndConstructionBusiness"],"@id":BID,"name":NAME,"legalName":NAME+" LLC","url":BASE+"/","telephone":TEL,"email":EMAIL,"priceRange":"[[STD1]]+","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"}],"image":BASE+"/assets/img/truck-wide-1536.webp","hasMap":REVIEWS_READ,"sameAs":SAME_AS,"geo":GEO,"knowsAbout":KNOWS_ABOUT,
    "brand":[{"@type":"Brand","name":n,"url":u} for n,_,_,_,_,u in LOCAL_SITES[1:]],
    "address":{"@type":"PostalAddress","streetAddress":"23357 Olde Meadowbrook Circle","addressLocality":"Estero","addressRegion":"FL","postalCode":"34134","addressCountry":"US"},
    "areaServed":[{"@type":"City","name":c+", FL"} for c in CITIES_ALL],
@@ -395,7 +410,8 @@ def page(path,title,desc,h1,body,extra=None,hero=None,lead="",trail=None,canonic
   if not hero: body=f'<div class="wrap prose">{body}</div>'
   crumb=(crumbs_html(trail, crumb_aria) if trail else "")
   canon=canonical or (BASE+path)
-  et,ed,eh=htmllib.escape(title,True),htmllib.escape(desc,True),htmllib.escape(h1)
+  # Unescape first so a value that already contains an entity (e.g. '&amp;') is not double-escaped to '&amp;amp;'.
+  et,ed,eh=htmllib.escape(htmllib.unescape(title),True),htmllib.escape(htmllib.unescape(desc),True),htmllib.escape(htmllib.unescape(h1))
   pnote=("Abierto las 24 horas, los 7 días · Despacho confirma cada cita por teléfono o mensaje de texto." if is_es else "Open 24 hours, 7 days · Owner-operated from Estero · Dispatch confirms every appointment by phone or text.")
   top=hero if hero else f'<section class="phead"><div class="wrap">{crumb}<p class="eyebrow">Express Septic Tank Pumping</p><h1>{eh}</h1>{lead}{cta}<p class="pnote">{pnote}</p></div></section>'
   if hero: top=top.replace("<h1>",f"<h1{H1A}>",1)
@@ -465,9 +481,24 @@ SRC={
 def S(k): return A(*SRC[k])
 CITY_PLUS={
 "Lehigh Acres":dict(
- title="Septic Tank Cleaning & Pumping Lehigh Acres FL | Express Septic",
- desc="Septic tank cleaning and pumping in Lehigh Acres, FL. Residential pumping from [[STD1]]. Call (239) 451-3261 day or night, or request routine service online.",
- h1="Septic Tank Cleaning &amp; Pumping in Lehigh Acres, FL",
+ title="Septic Tank Pumping in Lehigh Acres, FL | Express Septic",
+ desc="Septic tank pumping and cleaning in Lehigh Acres, FL. Residential pumping from [[STD1]] (standard 1–3 bed); we pump both compartments and clean the filter. Open 24 hours. Call (239) 451-3261.",
+ h1="Septic Tank Pumping in Lehigh Acres, FL",
+ trail=[("Home","/"),("Service area","/service-area/"),("Lehigh Acres","/septic-tank-pumping-lehigh-acres-fl/")],
+ price_a=f"A standard residential pump-out is [[STD_TIERS]]. {PRICE_COND} Call (239) 451-3261 to confirm the price for your tank.",
+ quick=(f"<div class='quick'><p class='eyebrow'>Quick answer</p><p><strong>Express Septic Tank Pumping pumps septic tanks for homes in Lehigh Acres, FL, and also serves rental and commercial properties here.</strong> Lehigh Acres is part of our Lee County service area. We are based in Estero and come to you; we do not have an office in Lehigh Acres. Our phone is answered 24 hours, 7 days a week. That is when you can reach us, not a promised arrival time: dispatch confirms every appointment time by phone or text.</p>"
+  f"<p class='cta'><a class='btn primary' href='tel:{TEL}'>Call {PHONE}</a> <a class='qlink' href='#quote'>Request routine service</a></p>"
+  "<h2>What does a pump-out cost, and what's included?</h2>"
+  "<p>A standard residential pump-out is [[STD_TIERS]]. <strong>Included:</strong> we locate the tank, pump both compartments (inlet and outlet), clean the effluent filter if the tank has one, and tell you what we saw.</p>"
+  "<p><strong>What can change the quote:</strong> a larger home and tank (the 4- and 5-bedroom prices), a buried lid that has to be located and dug up (quoted on the call), an emergency or a pump-out that starts after [[CUTOFF]] ([[AH_RANGE]]), and a [[TRAVEL]] travel fee for jobs more than [[TRAVEL_MIN]] minutes from our base in Estero. Dispatch tells you on the call whether the travel fee applies, before we schedule.</p>"
+  "<ul class='facts'><li><b>Services:</b> residential septic pumping and cleaning; <a href='/septic-for-property-managers-and-rentals-lehigh-acres-fl/'>rental properties</a> and <a href='/commercial-septic-tank-pumping/'>commercial septic pumping</a> (commercial tanks are quoted); septic tank risers; septic inspections; <a href='/septic-filter-cleaning-lehigh-acres-fl/'>effluent filter cleaning</a></li><li><b>Other published prices:</b> septic inspection with pump-out [[INSPECT]]; 6-inch risers [[RISER]] each</li><li><b>Hours:</b> open 24 hours, 7 days a week</li><li><b>Service area:</b> Lehigh Acres and the rest of Lee County, from our base in Estero</li><li><b>Credentials:</b> pumping by Express's own crew; plumbing and drain field work under a contracted Florida Certified Plumbing Contractor (<a href='/about/#credentials'>who holds which credential</a>)</li></ul></div>"),
+ faq_extra=[
+  ("Do you do septic tank cleaning in Lehigh Acres?","Yes. Septic tank cleaning and septic tank pumping are the same service: we empty the tank of sludge and scum. Residential pumping starts at [[STD1]] (standard 1–3 bed). Call (239) 451-3261."),
+  ("Do you pump both compartments of a Lehigh Acres tank?","Yes. We pump both the inlet and the outlet compartments. See <a href='/why-we-pump-both-tanks-lehigh-acres-fl/'>why we pump both compartments in Lehigh Acres</a>."),
+  ("Do you clean the effluent filter when you pump a Lehigh Acres tank?","Yes. We clean your filter on pump-outs and can show you how to keep it clean. See <a href='/septic-filter-cleaning-lehigh-acres-fl/'>septic filter cleaning in Lehigh Acres</a>."),
+  ("Are you open 24 hours in Lehigh Acres?","Yes. Express is open 24 hours, 7 days a week, so you can call (239) 451-3261 day or night for a backup. Arrival time depends on the schedule; dispatch confirms the time by phone or text. After-hours pumping is [[AH_RANGE]]."),
+ ],
+ svc_enriched=True,
  near=["Fort Myers","Gateway","Buckingham","Alva","Fort Myers Shores","Tice"],
  local=f"<h2>Septic in Lehigh Acres: most homes have a tank</h2><p>Central water and sewer in Lehigh Acres is run by the Florida Governmental Utility Authority (FGUA), which reports about 10,420 wastewater customers here ({S('fgua')}). Lee County has counted 32,879 permitted septic tanks in Lehigh Acres ({S('leelehigh')}). So most Lehigh homes use a septic tank, often alongside a private well.</p><p>Not sure which you have? If you don't pay a sewer charge to FGUA, your home most likely has a septic tank.</p><p>Lee County notes that many Lehigh Acres homes were built from the 1960s through the early 1980s ({S('leelehigh')}). If you own an older home and don't know when the tank was last pumped, start with a pump-out so you know where things stand.</p><p>On a well-and-septic lot, the drain field and your well share the same ground. Pumping on schedule keeps solids out of the drain field. Lehigh is flat, and the summer rainy season raises the water table, so pumping before summer gives the system more room.</p>",
  sewer_q="Is my Lehigh Acres home on septic or sewer?",
@@ -718,7 +749,7 @@ HOME_FAQ_HTML=("<div class='faq'><p class='eyebrow'>FAQ</p><h2>Common questions<
 page("/","Septic Tank Pumping Southwest Florida | Bonita Springs, Estero, Fort Myers | Express Septic",
  "Owner-operated septic tank pumping in Southwest Florida: Bonita Springs, Estero, Naples, Fort Myers, Cape Coral & Lehigh Acres. Grease trap service too. Call (239) 451-3261.",
  "Septic tank pumping in Southwest Florida",
- sec(NEED,"svc")+sec(BN.home(),"bioone")+sec(FEAT,"alt work")+sec(PRICE_SEC,"priceband")+sec(PROCESS,"process")+sec(REVS_SEC,"alt revsec")+sec(AREAS_SEC,"areasec")
+ sec(NEED,"svc")+sec(AP.home_links(),"audlinks")+sec(BN.home(),"bioone")+sec(FEAT,"alt work")+sec(PRICE_SEC,"priceband")+sec(PROCESS,"process")+sec(REVS_SEC,"alt revsec")+sec(AREAS_SEC,"areasec")
  +sec(REQUEST,"bookband")+sec(OWNER_SEC,"warm")+sec(HOME_FAQ_HTML,"hfaq"),hero=HERO,extra=faq_ld(HOME_FAQ))
 RES_EXTRA=("<h2>What happens during a visit</h2>"+LIDS+"<ol><li><strong>We locate the tank.</strong> We find the tank and its lid or access port. If the lid is buried, we dig to reach it, and that work is quoted on the call.</li><li><strong>We pump it out.</strong> The truck pumps the liquid, sludge and scum out of the tank.</li><li><strong>We tell you what we saw.</strong> You'll hear about anything that looks like it needs attention.</li></ol>"
  "<h2>How to prepare</h2><ul><li>If you know where the lid is, mark it or tell us when you call.</li><li>Make sure the truck can get close: clear the driveway and keep vehicles off the drain field.</li><li>Keep pets inside and unlock any gates.</li><li>Have your last pumping date handy if you know it.</li></ul>"
@@ -815,6 +846,48 @@ EXTRA["grease-trap-pumping"]=(
  '<p class="srcs">Sources: '+LEE_ORD+'; '+FL_STATUTE+'.</p>'
 )
 
+SVC_FAQ={
+ "septic-tank-pumping":[
+  ("How much does septic tank pumping cost?",f"A standard residential pump-out is [[STD_TIERS]]. {PRICE_COND} Call (239) 451-3261 to confirm for your tank."),
+  ("Is septic tank cleaning the same as septic tank pumping?","Yes. Both mean emptying the sludge and scum from the tank so solids do not flow into the drain field."),
+  ("Do you pump both compartments?","Yes. We pump both the inlet and the outlet compartments, and we clean the effluent filter on pump-outs. See <a href='/why-we-pump-both-tanks-service-areas/'>why we pump both compartments</a>."),
+  ("How often should I pump my septic tank?","The U.S. EPA recommends pumping most household tanks every 3 to 5 years. Tank size, household size and water use change that. See <a href='/how-often-to-pump-septic-tank/'>how often to pump</a>."),
+  ("Do you offer emergency septic pumping?","Yes. Express is open 24 hours, 7 days a week. For a backup, call (239) 451-3261 and stop running water. After-hours pumping is [[AH_RANGE]]."),
+ ],
+ "residential-septic-tank-pumping":[
+  ("How much does residential septic tank pumping cost?","A standard residential pump-out is [[STD_TIERS]]. Standard pricing covers a pump-out that starts before [[CUTOFF]]; after-hours pumping is [[AH_RANGE]]."),
+  ("What can change the price?","Tank size, access to the tank, whether a buried lid has to be located and dug up (quoted on the call), after-hours timing, and a [[TRAVEL]] travel fee for jobs more than [[TRAVEL_MIN]] minutes from our base in Estero. Dispatch tells you before we schedule."),
+  ("How should I prepare for a pump-out?","Mark the lid if you know where it is, clear the driveway so the truck can get close, keep vehicles off the drain field, keep pets inside, unlock gates, and have your last pumping date handy."),
+  ("Can I book residential pumping online?","Yes, for routine pumping. Send a request on our <a href='/contact/#quote'>request form</a> and we'll contact you to confirm a time. For a backup, call (239) 451-3261."),
+ ],
+ "commercial-septic-tank-pumping":[
+  ("How much does commercial septic pumping cost?","Commercial septic pumping is quoted for your tank and how the property uses it. The residential starting price of [[STD1]] does not automatically apply to large commercial tanks. Call (239) 451-3261."),
+  ("What kinds of properties do you pump?","Offices, retail sites, churches, rental properties, farms and other commercial properties on septic."),
+  ("Can you set up a regular pumping schedule?","Yes. Call us to set up a schedule that fits your usage."),
+  ("Do you also pump grease traps?","Yes. We pump grease traps and interceptors for restaurants and food service. [[GREASE]] for a 1,000-gallon grease trap or interceptor; other sizes are quoted. See <a href='/grease-trap-pumping/'>grease trap and interceptor pumping</a>."),
+ ],
+ "septic-tank-riser-installation":[
+  ("How much does septic riser installation cost?","6-inch risers are [[RISER]] each, installed. The total depends on how many access openings your tank has. Locating and digging a buried lid is quoted on the call."),
+  ("Can you install a riser when you pump my tank?","Yes, ask when you call or book. The lid is already uncovered during a pump-out."),
+  ("How many risers do I need?","It depends on how many access openings your tank has. Many tanks have more than one. We'll tell you what we see."),
+  ("Does a riser change how often I need to pump?","No. A riser changes access, not how fast the tank fills. The EPA's general range is every 3 to 5 years for household tanks."),
+ ],
+ "septic-repair":[
+  ("How much does septic repair cost?","We look at the system first, then quote the repair before any work starts. Call (239) 451-3261 to set up a visit."),
+  ("Who performs septic repairs that need a license?","Work that needs a plumbing contractor's license is performed under a contracted Florida Certified Plumbing Contractor. His name, license number and a state verification link are on our <a href='/drain-field-replacement/'>drain field replacement</a> page."),
+  ("My septic is backing up. What should I do?","Stop running water and call (239) 451-3261. Express is open 24 hours, 7 days a week. After-hours pumping is [[AH_RANGE]]."),
+ ],
+ "septic-inspections":[
+  ("How much does a septic inspection cost?","A septic inspection with pump-out is [[INSPECT]]."),
+  ("Do you do septic inspections for buying or selling a home?","Yes. We offer septic inspections for buyers, sellers and homeowners."),
+  ("Will your inspection meet my lender's requirement?","Express does not decide loan eligibility. If a lender, buyer or county needs a specific kind of inspection report, tell us on the call and we'll say whether our inspection with pump-out fits before you book. See <a href='/fha-va-lender-septic-requirements/'>FHA, VA and lender septic requirements</a>."),
+ ],
+ "drain-field-replacement":[
+  ("How much does drain field replacement cost?","Drain field replacement is quoted after we inspect the system. We do not publish a typical replacement total. Call (239) 451-3261 to set up a visit."),
+  ("Who performs drain field replacement?","The work is performed under FL Certified Plumbing Contractor Raymond F. Dibble, License #CFC020332."),
+  ("Will pumping fix a failing drain field?","Pumping removes solids from the tank, which helps protect a drain field, but it does not repair a field that has already failed. See <a href='/pumping-vs-drain-field-replacement/'>septic pumping versus drain field replacement</a>."),
+ ],
+}
 for s in SERVICES:
   intro="" if s[0] in ("lift-station-pumping","grease-trap-pumping") else VAL
   no_generic_price=s[0] in ("septic-tank-riser-installation","residential-septic-tank-pumping","septic-inspections","lift-station-pumping","grease-trap-pumping")
@@ -828,6 +901,10 @@ for s in SERVICES:
   elif s[0]=="grease-trap-pumping":
     extra=[svc,faq_ld(GREASE_FAQ),crumbs_ld([("Home",BASE+"/"),("Grease Trap & Interceptor Pumping",BASE+"/grease-trap-pumping/")])]
     trail=[("Home","/"),("Grease Trap & Interceptor Pumping","/grease-trap-pumping/")]
+  elif s[0] in SVC_FAQ:
+    trail=[("Home","/"),(s[1],f"/{s[0]}/")]
+    extra=[svc,faq_ld_m(SVC_FAQ[s[0]]),crumbs_ld([(n,BASE+u) for n,u in trail])]
+    body=body.replace("<h2>Service Areas</h2>","<h2>"+htmllib.escape(s[1])+" questions</h2>"+faq_html(SVC_FAQ[s[0]])+"<h2>Service Areas</h2>",1)
   page(f"/{s[0]}/",s[2],s[3],s[1]+" in Southwest Florida",body,extra,trail=trail)
 
 GREASE_SEE={
@@ -927,14 +1004,26 @@ DRAIN_SEE={
 for c,(county,a,b) in CITY.items():
   if c in CITY_PLUS: city_plus_page(c,county,a,b); continue
   near=[x for x in CITIES_ALL if x!=c]
-  body=(photo(slug(c),f"Septic tank pumping job in {c}, FL")+VAL+f"<p>Need septic tank pumping in {c}, FL? Express Septic Tank Pumping serves homes and businesses in {c} and across {county}. {a}</p><p>{b}</p>"
+  std_quick=(f"<div class='quick'><p class='eyebrow'>Quick answer</p><p><strong>Express Septic Tank Pumping provides septic tank pumping and septic tank cleaning in {c}, FL.</strong> {c} is in {county}, part of our service area. Residential pumping starts at [[STD1]] (standard 1–3 bed). We are open 24 hours, 7 days a week. For a backup or after-hours emergency, call <a href='tel:{TEL}'>{PHONE}</a>; after-hours pumping is [[AH_RANGE]]. For routine pumping, request a time online and we'll contact you to confirm.</p>"
+   f"<ul class='facts'><li><b>Services:</b> residential and commercial septic pumping, septic repairs, drain field replacement, <a href='/lift-station-pumping/'>lift station pumping</a>, septic tank risers, <a href='/grease-trap-pumping/'>grease trap and interceptor pumping</a>, septic inspections, <a href='/septic-filter-care/'>effluent filter care</a></li><li><b>Price:</b> residential pumping [[STD1]] (1–3 bed / 1–2 bath), [[STD4]] (4 bed), [[STD5]] (5 bed); [[AH_LINE]]; [[TRAVEL]] travel fee more than [[TRAVEL_MIN]] minutes from our base in Estero; septic inspection with pump-out [[INSPECT]]; 6-inch risers [[RISER]] each; buried-lid locating quoted on the call</li><li><b>Hours:</b> open 24 hours, 7 days a week</li><li><b>Based in:</b> Estero, serving {c} and the rest of {county}</li><li><b>Credentials:</b> pumping by Express's own crew; plumbing and drain field work under a contracted Florida Certified Plumbing Contractor (<a href='/about/#credentials'>who holds which credential</a>)</li></ul></div>")
+  std_faq=[(f"How much does septic tank pumping cost in {c}?",f"Residential pumping with Express starts at [[STD1]] (standard 1–3 bed / 1–2 bath); [[STD4]] for 4 bedrooms and [[STD5]] for 5 bedrooms. {PRICE_COND} Call (239) 451-3261 to confirm the price for your tank."),
+   (f"Do you do septic tank cleaning in {c}?","Yes. Septic tank cleaning and septic tank pumping are the same service: we empty the tank of sludge and scum. Residential pumping starts at [[STD1]] (standard 1–3 bed). Call (239) 451-3261."),
+   (f"Do you offer 24-hour emergency pumping in {c}?","Yes. Express is open 24 hours, 7 days a week. For a backup, call (239) 451-3261 day or night. After-hours pumping is [[AH_RANGE]]."),
+   ("How often should I pump my septic tank?","The U.S. EPA recommends pumping most household tanks every 3 to 5 years. Tank size, household size and water use change that. Pumping before Florida's summer rainy season gives the drain field more room."),
+   ("How much does it cost to find and dig up a buried lid?","Locating and digging up a buried lid is quoted on the call. A riser avoids digging on future visits."),
+   RISER_QA,
+   (f"Do you clean the effluent filter when you pump a {c} tank?","Yes. We clean your filter on pump-outs and can show you how to keep it clean. See <a href='/septic-filter-care/'>effluent filter care</a>."),
+   ("Can I book online?","Yes, for routine pumping. Send a request through our website request form and we'll contact you to confirm a time. It isn't a confirmed appointment until we confirm. For a backup, call (239) 451-3261 day or night.")]
+  body=(std_quick+photo(slug(c),f"Septic tank pumping job in {c}, FL")+VAL+f"<p>Need septic tank pumping in {c}, FL? Express Septic Tank Pumping serves homes and businesses in {c} and across {county}. {a}</p><p>{b}</p>"
    f"<p class='emerg'><strong>Septic emergency in {c}?</strong> "+"Night or day, we\'re available for emergencies. For routine service, we can often make it same day when possible. Call <a href='tel:"+TEL+"'>"+PHONE+"</a>.</p>"
    +CITY_NOTES.get(c,"")+(f"<p><strong>Recent work:</strong> we've done septic tank pumping jobs in {c} recently.</p>" if c in SERVED_RECENTLY else "")+
    f"<h2>Septic Tank Cleaning {c}</h2><p>Septic tank cleaning in {c} removes the sludge and scum that build up over time and helps protect your drain field.</p><h2>Septic Service in {c}, FL</h2><p>For septic service in {c}, FL, tap to call, or book routine pumping online.</p>"
    f"<h2>Septic Services in {c}</h2><ul class='cards'>"+"".join(f'<li><a href="/{s[0]}/">{s[1]} in {c}</a></li>' for s in SERVICES)+"</ul>"
    f"<h2>Signs Your {c} Septic Tank Needs Pumping</h2><p>Slow drains, gurgling, odors outside, or soggy ground over the drain field. If it's been 3–5 years since your last pump-out, it's time to call.</p>"
+   +f"<h2>What septic pumping costs in {c}</h2>"+PRICE_PANEL
    +BN.after_pricing(f"/{slug(c)}/", c, abs(hash(c)) % 10)+
    f"<p><a href='/'>Back to Express Septic Tank Pumping home</a> · Call <a href='tel:{TEL}'>{PHONE}</a> for a quote in {c}.</p>"
+   +f"<h2>{c} septic questions</h2>"+"".join(f"<h3>{q}</h3><p>{x}</p>" for q,x in std_faq)
    +GREASE_SEE.get(c,"")+FILTER_SEE.get(c,"")+BOTH_SEE.get(c,"")+DRAIN_SEE.get(c,"")+
    "<h2>Nearby Areas We Serve</h2><ul class='cards'>"+"".join(f'<li><a href="/{slug(x)}/">{x}</a></li>' for x in near)+"</ul>")
   if c=="Lehigh Acres":
@@ -971,9 +1060,13 @@ for c,(county,a,b) in CITY.items():
      [cap_svc,faq_ld(cap_faq),cap_crumbs],
      trail=[("Home","/"),("Service area","/service-area/"),("Captiva","/septic-tank-pumping-captiva-fl/")])
     continue
-  page(f"/{slug(c)}/",f"Septic Tank Pumping {c}, FL | Express Septic Tank Pumping",
+  std_path=f"/{slug(c)}/"
+  std_svc={"@context":"https://schema.org","@type":"Service","name":f"Septic tank pumping in {c}, FL","serviceType":"Septic tank pumping","url":BASE+std_path,"provider":PROV,"areaServed":{"@type":"City","name":f"{c}, FL","containedInPlace":{"@type":"AdministrativeArea","name":f"{county}, FL"}},"offers":{"@type":"Offer","priceSpecification":{"@type":"PriceSpecification","minPrice":PRICE_TIERS[0][1],"priceCurrency":"USD"}}}
+  std_trail=[("Home","/"),("Service area","/service-area/"),(c,std_path)]
+  page(std_path,f"Septic Tank Pumping {c}, FL | Express Septic Tank Pumping",
    f"Septic tank pumping in {c}, FL for homes & businesses. Residential, commercial pumping & septic inspections. Call (239) 451-3261 or book online.",
-   f"Septic Tank Pumping in {c}, FL",body)
+   f"Septic Tank Pumping in {c}, FL",body,
+   [std_svc,faq_ld_m(std_faq),crumbs_ld([(n,BASE+u) for n,u in std_trail])],trail=std_trail)
 
 page("/septic-system-maintenance/","Septic System Maintenance Tips | Southwest Florida | Express Septic","Septic system maintenance guide: how often to pump, what not to flush, water use, drain field care and warning signs. Call (239) 451-3261.","Septic System Maintenance Guide",
  photo("septic-system-maintenance","Septic system maintenance")+
@@ -1987,6 +2080,7 @@ CG_FAQ=[
  ("What is the starting price for residential septic pumping?","A planned residential pump-out starts at [[STD1]] for a standard 1–3 bedroom home. Call (239) 451-3261 or send a request on our form."),
  ("What does after-hours pumping cost?","After-hours pumping is [[AH_RANGE]]. Call (239) 451-3261. Do not use the online booking form during an active backup."),
  ("How much is a septic inspection with pump-out?","[[INSPECT]]. That visit includes pumping the tank and a look at the system so you hear what we saw."),
+ ("How much does septic pump installation cost?","Septic pump installation is [[PUMP]]. See <a href='/septic-pump-installation/'>septic pump installation</a>."),
  ("Do you publish a price for drain field replacement or lift station pumping?","No. Those are quoted after we inspect the system. We also do not publish prices we have not been given, such as a typical replacement total."),
 ]
 guide("/southwest-florida-septic-cost-guide/","Southwest Florida Septic Service Cost Guide | Express Septic",
@@ -2002,6 +2096,8 @@ guide("/southwest-florida-septic-cost-guide/","Southwest Florida Septic Service 
  "<p>A septic inspection with pump-out is [[INSPECT]]. That is the visit buyers, sellers, and some lenders ask for when they want the tank emptied and a report of what we saw. It is still not a general home inspection or an FHA or VA certification; see <a href='/fha-va-lender-septic-requirements/'>FHA, VA, and lender septic requirements</a> and <a href='/septic-inspections/'>septic inspections</a>. Choose this when records are thin or a contract deadline is in play, not only when the tank is due.</p>"
  "<h2>What do risers and buried-lid locating cost?</h2>"
  "<p>A 6-inch riser is [[RISER]] each. A riser brings the lid up to ground level so later visits do not start with a shovel. Locating and digging a buried lid is quoted on the call. Those access prices are in addition to the pump-out or inspection when both are needed. The longer explanation of buried lids is at <a href='/cant-find-septic-tank-lid/'>can't find the septic tank lid</a>, and riser work is described on <a href='/septic-tank-riser-installation/'>septic tank riser installation</a>.</p>"
+ "<h2>What does septic pump installation cost?</h2>"
+ "<p>Septic pump installation is [[PUMP]]. Some systems, such as raised mound drain fields, use a pump to move effluent where gravity cannot. Installing a pump is a different job from pumping the tank. Details are on <a href='/septic-pump-installation/'>septic pump installation</a>.</p>"
  "<h2>What does grease trap or interceptor pumping cost?</h2>"
  "<p>[[GREASE]] pumps a 1,000-gallon grease trap or interceptor. Other sizes are quoted. We can set a recurring schedule. We do not extrapolate a per-gallon rate from that number. Restaurant and food-service details, including Lee County timing rules, are on <a href='/grease-trap-pumping/'>grease trap and interceptor pumping</a>. Food trucks and commissaries can start at <a href='/septic-for-food-trucks-and-commissary-kitchens/'>food trucks and commissary kitchens</a>.</p>"
  "<h2>What work is only quoted after an inspection?</h2>"
@@ -4561,7 +4657,7 @@ AP.build(page,crumbs_ld,faq_ld,faq_html,BASE,PROV,{"RISER_FIG":RISER,"LIDS":LIDS
 import shop_pages
 shop_pages.build(page, crumbs_html, crumbs_ld, faq_ld, BASE, PHONE, TEL)
 
-open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{BASE}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in PAGES)+"</urlset>\n")
+open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{BASE}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in PAGES if "noindex" not in ROBOTS.get(p,""))+"</urlset>\n")
 
 # Sitemap index: static pages + ServiceTechHub Project Showcase (served by functions/ once configured)
 open("sitemap-index.xml","w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>{BASE}/sitemap.xml</loc></sitemap></sitemapindex>\n')
@@ -4733,4 +4829,7 @@ f"- [Cuidado del filtro]({BASE}/es/cuidado-filtro-septico/): effluent filter cle
 f"- [Guía para dueños nuevos]({BASE}/es/guia-primeros-duenos-tanque-septico/): first-time septic owner guide in Spanish.",
 ""]
 LL+=AP.llms_lines(BASE)
+LL+=["","## Shop",
+f"- [Shop]({BASE}/shop/): Express sells BioOne Drain and Septic System Maintainer online, with state pages on septic additive rules.",
+f"- [BioOne Drain and Septic System Maintainer, 64 oz]({BASE}/shop/bioone-drain-septic-maintainer/): $69.99 per 64 oz jug, plus $20 shipping and handling (+$5 each additional jug). A live-bacteria drain and septic maintainer with no added enzymes, emulsifiers, or caustics; it carries the EPA Safer Choice label. The label calls for 32 oz right after a pump-out, then 4 oz a month. It is a maintainer, not a drain opener, and it does not replace pumping. BioOne is on the Florida DEP list of septic additives (listed, not a state approval)."]
 open("llms.txt","w").write(fill_prices("\n".join(LL)))

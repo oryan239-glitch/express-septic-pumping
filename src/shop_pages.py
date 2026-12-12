@@ -279,7 +279,7 @@ def build(page, crumbs_html, crumbs_ld, faq_ld, BASE, PHONE, TEL):
   page(
     PRODUCT_PATH,
     "BioOne Drain and Septic Maintainer (64 oz) | Express Septic",
-    PRODUCT_DESC,
+    "BioOne Drain and Septic System Maintainer, 64 oz jug, $69.99: live bacteria with no added enzymes, emulsifiers, or caustics, and the EPA Safer Choice label. Not a drain opener; it does not replace pumping.",
     PRODUCT_NAME,
     '<div class="wrap prose shop-prose">'+product_html+'</div>',
     extra=product_extra,
@@ -292,7 +292,7 @@ def build(page, crumbs_html, crumbs_ld, faq_ld, BASE, PHONE, TEL):
   page(
     SHOP_PATH,
     "Shop BioOne Drain and Septic Maintainer | Express Septic",
-    PRODUCT_DESC,
+    "Order BioOne Drain and Septic System Maintainer (64 oz jug, $69.99) from Express Septic Tank Pumping, with state pages on septic additive rules. A maintainer, not a drain opener; it does not replace pumping.",
     PRODUCT_NAME,
     '<div class="wrap prose shop-prose">'+ST.index_html()+product_html+'</div>',
     extra=shop_extra,

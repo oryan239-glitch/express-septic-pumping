@@ -110,7 +110,7 @@ PAGES["pump"]=dict(
  h1="Septic pump installation in Lee and Collier County",
  svc="Septic Pump Installation",
  offer={"@type":"Offer","name":"Septic pump installation","price":1295,"priceCurrency":"USD"},
- lead=("<div class='price-slot'><p class='pp'>Septic pump installation: [[PUMP]]</p><p>Call (239) 451-3261 to schedule, or to ask about your setup.</p></div>"
+ lead=("<div class='quick'><p class='eyebrow'>Quick answer</p><p><strong>Septic pump installation from Express Septic Tank Pumping is [[PUMP]].</strong> We install septic pumps for homes in Lee and Collier County. Call <a href='tel:+12394513261'>(239) 451-3261</a> to schedule, or to ask about your setup. If the tank is also due, residential pumping starts at [[STD1]] (standard 1–3 bed).</p></div>"
        "<p><strong>Some septic systems use a pump to move effluent where gravity cannot, and when that pump stops, the system backs up or sounds an alarm.</strong> Express installs septic pumps for homes in Lee and Collier County. Pump installation is [[PUMP]].</p>"),
  sections=[
   ("Which systems have a pump",
