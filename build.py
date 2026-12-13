@@ -54,6 +54,7 @@ def fill_prices(s):
 import sys as _sys; _sys.path.insert(0, "src"); import sms_legal as SL
 import bioone_note as BN
 import audience_pages as AP
+import videos as VID
 BR = SL.Brand("Express Septic Tank Pumping", "(239) 451-3261", "+12394513261", "expressseptictankpumping@gmail.com",
   "23357 Olde Meadowbrook Circle", "Estero", "FL", "34134", "https://expresssepticpumping.com",
   service="septic tank pumping, grease trap pumping, and related local services",
@@ -397,6 +398,7 @@ def page(path,title,desc,h1,body,extra=None,hero=None,lead="",trail=None,canonic
     crumb_aria="Breadcrumb"
     mbar_book_href="/contact/#quote"
   H1A=' data-sth-field="headline"' if path=="/" else ""
+  if path in VID.PAGE_VIDEO and "data-yt=" not in body: body=body+VID.page_block(VID.PAGE_VIDEO[path])
   if JOB_LINKS.get(path) and "/completed-jobs/#" not in body: body=body+JOB_LINKS[path]
   _ap=AP.page_append(path)
   if _ap: body=body+_ap
@@ -419,6 +421,8 @@ def page(path,title,desc,h1,body,extra=None,hero=None,lead="",trail=None,canonic
   if PREVIEW and "noindex" not in robots_meta:
     robots_meta='<meta name="robots" content="noindex, nofollow">'
   menu_switch=(f'<a href="{ES_PAIRS[path]}" lang="es" hreflang="es">Español</a>' if (path in ES_PAIRS and not is_es) else (f'<a href="{EN_PAIRS[path]}" lang="en" hreflang="en">English</a>' if (path in EN_PAIRS and is_es) else ""))
+  _vld=VID.ld_for(body)
+  if _vld: extra=(list(extra) if isinstance(extra,list) else ([extra] if extra else []))+_vld
   doc=f'''<!doctype html><html lang="{html_lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ESN48M0VEZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-ESN48M0VEZ');</script>
 <title>{et}</title><meta name="description" content="{ed}"><link rel="canonical" href="{canon}">{hreflang_html}{robots_meta}<meta name="theme-color" content="#faf8f4">
@@ -749,7 +753,7 @@ HOME_FAQ_HTML=("<div class='faq'><p class='eyebrow'>FAQ</p><h2>Common questions<
 page("/","Septic Tank Pumping Southwest Florida | Bonita Springs, Estero, Fort Myers | Express Septic",
  "Owner-operated septic tank pumping in Southwest Florida: Bonita Springs, Estero, Naples, Fort Myers, Cape Coral & Lehigh Acres. Grease trap service too. Call (239) 451-3261.",
  "Septic tank pumping in Southwest Florida",
- sec(NEED,"svc")+sec(AP.home_links(),"audlinks")+sec(BN.home(),"bioone")+sec(FEAT,"alt work")+sec(PRICE_SEC,"priceband")+sec(PROCESS,"process")+sec(REVS_SEC,"alt revsec")+sec(AREAS_SEC,"areasec")
+ sec(NEED,"svc")+sec(AP.home_links(),"audlinks")+sec(BN.home(),"bioone")+sec(FEAT,"alt work")+'<section class="sec videos" id="videos"><div class="wrap">'+VID.home_section()+'</div></section>'+sec(PRICE_SEC,"priceband")+sec(PROCESS,"process")+sec(REVS_SEC,"alt revsec")+sec(AREAS_SEC,"areasec")
  +sec(REQUEST,"bookband")+sec(OWNER_SEC,"warm")+sec(HOME_FAQ_HTML,"hfaq"),hero=HERO,extra=faq_ld(HOME_FAQ))
 RES_EXTRA=("<h2>What happens during a visit</h2>"+LIDS+"<ol><li><strong>We locate the tank.</strong> We find the tank and its lid or access port. If the lid is buried, we dig to reach it, and that work is quoted on the call.</li><li><strong>We pump it out.</strong> The truck pumps the liquid, sludge and scum out of the tank.</li><li><strong>We tell you what we saw.</strong> You'll hear about anything that looks like it needs attention.</li></ol>"
  "<h2>How to prepare</h2><ul><li>If you know where the lid is, mark it or tell us when you call.</li><li>Make sure the truck can get close: clear the driveway and keep vehicles off the drain field.</li><li>Keep pets inside and unlock any gates.</li><li>Have your last pumping date handy if you know it.</li></ul>"
