@@ -97,3 +97,21 @@ document.querySelectorAll('.route').forEach((svg) => {
     var w=document.createElement('div'); w.className='yt yt-on'; w.appendChild(f); a.replaceWith(w); f.focus();
   });
 })();
+
+// --- Homepage complete pump-out cutaway: highlight a part of the diagram. ---
+(function(){
+  var root=document.querySelector('.pc[data-focus]');
+  if(!root) return;
+  var tabs=[].slice.call(root.querySelectorAll('.pc-tab'));
+  function set(part){
+    var cur=root.getAttribute('data-focus');
+    var next=(cur===part)?'all':part;
+    root.setAttribute('data-focus',next);
+    tabs.forEach(function(t){t.setAttribute('aria-pressed',t.getAttribute('data-part')===next?'true':'false');});
+  }
+  root.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-part]'):null;
+    if(!b||!root.contains(b)||b.classList.contains('pc-pill')) return;
+    set(b.getAttribute('data-part'));
+  });
+})();
